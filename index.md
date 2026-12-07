@@ -14,6 +14,7 @@ I serve on the program committees of top security conferences such as USENIX Sec
 ## News
 
 <div class="news" markdown="1">
+- **[Oct. 2026]** Our work on neural network verification has been accepted to ICSE’27.
 - **[Sep. 2026]** 🏆 Catch-Only-One was accepted to NeurIPS’26 <span class="honor">(Oral, top 0.4%)</span>!
 - **[Sep. 2026]** 🏆 Our NTE work won the <span class="honor">Best Paper Award (Runner-Up)</span> at ECCV’26 LifeGenIP!
 - **[Jul. 2026]** I will serve as a PC member for <a href="https://www.ndss-symposium.org/ndss2027" target="_blank"><u>NDSS’27</u></a> and <a href="https://www.usenix.org/conference/usenixsecurity27" target="_blank"><u>USENIX Security’27</u></a>.
@@ -61,7 +62,7 @@ I serve on the program committees of top security conferences such as USENIX Sec
 </details>
 
 <details class="project">
-  <summary>Neural Network Verification<span class="venues"> (OOPSLA’25)</span></summary>
+  <summary>Neural Network Verification<span class="venues"> (OOPSLA’25, ICSE’27)</span></summary>
   <a href="assets/img/wracct.png" target="_blank">
     <img src="assets/img/wracct.png" alt="Convex hull approximation for activation functions in neural network verification" style="width:100%; height:auto; display:block; border:1px solid rgba(140,140,140,0.25); border-radius:6px;">
   </a>

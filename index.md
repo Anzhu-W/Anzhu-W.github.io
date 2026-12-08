@@ -14,6 +14,7 @@ I serve on the program committees of top security conferences such as USENIX Sec
 ## News
 
 <div class="news" markdown="1">
+- **[Nov. 2026]** Awarded an EMCR Intra-faculty Collaboration Research Grant with UQ Civil ($19,774).
 - **[Oct. 2026]** Our work on neural network verification has been accepted to ICSE’27.
 - **[Sep. 2026]** 🏆 Catch-Only-One was accepted to NeurIPS’26 <span class="honor">(Oral, top 0.4%)</span>!
 - **[Sep. 2026]** 🏆 Our NTE work won the <span class="honor">Best Paper Award (Runner-Up)</span> at ECCV’26 LifeGenIP!

@@ -142,13 +142,13 @@
     </footer>
   </div>
   <script>
-    // News box: shows the three latest items, grows while the reader scrolls it,
-    // and settles back to three once the pointer (or focus) leaves.
+    // News box: shows the four latest items, grows while the reader scrolls it,
+    // and settles back to four once the pointer (or focus) leaves.
     (function () {
       var box = document.querySelector('.news');
       if (!box) return;
       var items = box.querySelectorAll('li');
-      var COLLAPSED = 3, EXPANDED = 8;
+      var COLLAPSED = 4, EXPANDED = 8;
       var open = false, rewinding = false;
 
       function heightFor(n) {

@@ -14,7 +14,7 @@ I serve on the program committees of top security conferences such as USENIX Sec
 ## News
 
 <div class="news" markdown="1">
-- **[Dec. 2026]** Won the UQ Dean’s Award for HDR Excellence: Outstanding Research Thesis.
+- **[Dec. 2026]** Won the UQ Dean’s Award for Research Excellence (Outstanding Thesis).
 - **[Dec. 2026]** Our paper on purpose-limited model training has been accepted to IEEE TIFS.
 - **[Nov. 2026]** Awarded an EMCR Intra-faculty Collaboration Grant with UQ Civil ($19,774).
 - **[Oct. 2026]** Our work on neural network verification has been accepted to ICSE’27.

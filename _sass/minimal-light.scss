@@ -224,12 +224,12 @@ papertitle {
   white-space: nowrap;
 }
 
-// News: scroll box sized to the four latest items; it grows while being
+// News: scroll box sized to the six latest items; it grows while being
 // scrolled (see _layouts/homepage.html). A soft fade marks any edge with more.
 .news {
   --fade-top: 0px;
   --fade-bottom: 1.4em;
-  max-height: 7em;
+  max-height: 9.8em;
   overflow-y: auto;
   transition: max-height 0.35s ease;
   margin-bottom: 20px;

@@ -46,7 +46,7 @@ I serve on the program committees of top security conferences such as USENIX Sec
 ## Selected Projects
 
 <details class="project">
-  <summary>Data Purpose Limitation<span class="venues"> (USENIX Security’24, NeurIPS’26, TIFS)</span></summary>
+  <summary>Data Purpose Limitation<span class="venues"> (USENIX Security’24, NeurIPS’26, TIFS’27)</span></summary>
   <a href="assets/img/catch11_demo.png" target="_blank">
     <img src="assets/img/catch11_demo.png" alt="Model-specific data authorization: recoding preserves authorized utility while degrading unauthorized models" style="width:100%; height:auto; display:block; border:1px solid rgba(140,140,140,0.25); border-radius:6px;">
   </a>

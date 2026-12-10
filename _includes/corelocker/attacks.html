@@ -1,0 +1,195 @@
+<section id="attacks" class="cl-section attacks" data-tone="vault" data-chapter="6" aria-labelledby="attacks-title">
+  <div class="tone-bridge" data-from="porcelain" data-to="vault" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">VI.3 · Robustness</p>
+    <h2 class="h2" id="attacks-title">Now try to pick the lock.</h2>
+
+    <div class="split attacks__split">
+      <aside class="attacks__dossier rv" aria-labelledby="attacks-dossier-k">
+        <div class="attacks__dhead">
+          <p class="attacks__dk" id="attacks-dossier-k">The attacker</p>
+          <button class="rcpt" type="button" data-src="p3">p.3</button>
+        </div>
+        <ul class="attacks__list"><!-- p.3 -->
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#cube"></use></svg><span>Wants the complete model.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#cloud"></use></svg><span>Has white-box access to the weights, through a public cloud platform, malware or an insider.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#layers"></use></svg><span>Knows the architecture.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#select"></use></svg><span>Owns a little training data from the same distribution, but not enough to train a competitive model.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#warning"></use></svg><span>May detect the manipulation.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#pick"></use></svg><span>Tries to undo it by fine-tuning or pruning.</span></li>
+        </ul>
+      </aside>
+      <div class="attacks__closing rv" data-d="1">
+        <p class="attacks__close-text">Fine-tuning does win back accuracy, and more with more data. But even 10% of the training data, a scenario the paper calls often unrealistic, leaves every model far below its original. Pruning, known as the most effective attack against encryption-based or noise-based protection, recovers less than 1% accuracy on average even at a 40% pruning ratio, because the important parameters have already been excluded.</p><!-- p.12 -->
+        <button class="rcpt" type="button" data-src="p12 t2 t3">Tables 2, 3 · p.12</button>
+      </div>
+    </div>
+
+    <figure class="instrument attacks__console" aria-labelledby="attacks-cap">
+      <p class="plate" data-kind="paper">paper · Tables 2 and 3 · p.12 · replayed, not re-run</p>
+      <div class="attacks__controls js-only">
+        <div class="attacks__ctl">
+          <span class="attacks__ctl-l" id="attacks-l-attack">Attack</span>
+          <div class="seg attacks__seg" role="radiogroup" aria-labelledby="attacks-l-attack" data-seg="attack">
+            <button type="button" role="radio" aria-checked="false" data-value="ft5">Fine-tune, 5% of data</button>
+            <button type="button" role="radio" aria-checked="true" data-value="ft10">Fine-tune, 10% of data</button>
+            <button type="button" role="radio" aria-checked="false" data-value="pr20">Prune 20%</button>
+            <button type="button" role="radio" aria-checked="false" data-value="pr40">Prune 40%</button>
+          </div>
+        </div>
+        <div class="attacks__ctl">
+          <span class="attacks__ctl-l" id="attacks-l-model">Model</span>
+          <div class="seg attacks__seg" role="radiogroup" aria-labelledby="attacks-l-model" data-seg="model">
+            <button type="button" role="radio" aria-checked="false" data-value="DenseNet-40">DenseNet-40</button>
+            <button type="button" role="radio" aria-checked="false" data-value="ResNet-164">ResNet-164</button>
+            <button type="button" role="radio" aria-checked="false" data-value="VGG-19">VGG-19</button>
+            <button type="button" role="radio" aria-checked="true" data-value="all">All three</button>
+          </div>
+        </div>
+        <button class="btn btn--primary attacks__run" type="button"><svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#play"></use></svg>Run the attack</button>
+      </div>
+
+      <div class="attacks__body" data-attack="ft10">
+        <div class="attacks__cyl">
+          <svg class="attacks__svg" viewBox="-24 14 384 290" role="img" aria-labelledby="attacks-cyl-t" focusable="false">
+          <title id="attacks-cyl-t">A pin-tumbler lock in section, with a lock pick in its keyway. Every pin stack still crosses the shear line, so the cylinder cannot turn.</title>
+          <defs><clipPath id="attacks-kclip"><rect x="-24" y="14" width="384" height="290"/></clipPath><pattern id="attacks-hatch-a" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="attacks__hl" x1="0" y1="0" x2="0" y2="7"/></pattern><pattern id="attacks-hatch-b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line class="attacks__hl attacks__hl--b" x1="0" y1="0" x2="0" y2="5"/></pattern></defs>
+          <g class="attacks__face" transform="translate(28 62)">
+          <circle class="attacks__fh" r="33"/>
+          <g class="attacks__fplug"><circle class="attacks__fp" r="22"/><path class="attacks__fk" d="M-2.6 -13h5.2v9.5l2.4 2.4v14.6h-10v-14.6l2.4 -2.4Z"/></g>
+          <rect class="attacks__fpin" x="-4" y="-33" width="8" height="15" rx="1.5"/>
+          <text class="attacks__lbl" y="49" text-anchor="middle">face</text>
+          </g>
+          <rect class="attacks__hous" x="88" y="38" width="268" height="250" rx="14"/>
+          <rect class="attacks__hatch" x="88" y="38" width="268" height="250" rx="14" fill="url(#attacks-hatch-a)"/>
+          <rect class="attacks__plug" x="96" y="140" width="252" height="136" rx="6"/>
+          <rect class="attacks__hatch" x="96" y="140" width="252" height="136" rx="6" fill="url(#attacks-hatch-b)"/>
+          <rect class="attacks__way" x="96" y="198" width="246" height="70" rx="3"/>
+          <rect class="attacks__bore" x="117.23" y="46" width="24" height="188" rx="3"/>
+          <rect class="attacks__bore" x="165.29" y="46" width="24" height="188" rx="3"/>
+          <rect class="attacks__bore" x="213.35" y="46" width="24" height="188" rx="3"/>
+          <rect class="attacks__bore" x="261.4" y="46" width="24" height="188" rx="3"/>
+          <rect class="attacks__bore" x="309.46" y="46" width="24" height="188" rx="3"/>
+          <g class="attacks__kclip" clip-path="url(#attacks-kclip)"><g class="attacks__keymove"><g class="attacks__keyg" transform="translate(3 307) scale(1 -1)"><svg class="attacks__key" x="0" y="0" width="350.4" height="116.8" viewBox="0 0 240 80" aria-hidden="true"></svg></g></g></g>
+          <g class="attacks__stack" data-i="0">
+          <g class="attacks__spr" transform="translate(129.23 50) scale(1 73.43)"><polyline points="0,0 -6,0.11 6,0.22 -6,0.33 6,0.44 -6,0.56 6,0.67 -6,0.78 6,0.89 0,1"/></g>
+          <rect class="attacks__drv" x="120.73" y="123.43" width="17" height="46" rx="3"/>
+          <path class="attacks__kp" d="M120.73 169.43h17v56.57l-4.76 6h-7.48l-4.76 -6Z"/>
+          </g>
+          <g class="attacks__stack" data-i="1">
+          <g class="attacks__spr" transform="translate(177.29 50) scale(1 68.44)"><polyline points="0,0 -6,0.11 6,0.22 -6,0.33 6,0.44 -6,0.56 6,0.67 -6,0.78 6,0.89 0,1"/></g>
+          <rect class="attacks__drv" x="168.79" y="118.44" width="17" height="46" rx="3"/>
+          <path class="attacks__kp" d="M168.79 164.44h17v61.56l-4.76 6h-7.48l-4.76 -6Z"/>
+          </g>
+          <g class="attacks__stack" data-i="2">
+          <g class="attacks__spr" transform="translate(225.35 50) scale(1 65.99)"><polyline points="0,0 -6,0.11 6,0.22 -6,0.33 6,0.44 -6,0.56 6,0.67 -6,0.78 6,0.89 0,1"/></g>
+          <rect class="attacks__drv" x="216.85" y="115.99" width="17" height="46" rx="3"/>
+          <path class="attacks__kp" d="M216.85 161.99h17v64.01l-4.76 6h-7.48l-4.76 -6Z"/>
+          </g>
+          <g class="attacks__stack" data-i="3">
+          <g class="attacks__spr" transform="translate(273.4 50) scale(1 64.19)"><polyline points="0,0 -6,0.11 6,0.22 -6,0.33 6,0.44 -6,0.56 6,0.67 -6,0.78 6,0.89 0,1"/></g>
+          <rect class="attacks__drv" x="264.9" y="114.19" width="17" height="46" rx="3"/>
+          <path class="attacks__kp" d="M264.9 160.19h17v65.81l-4.76 6h-7.48l-4.76 -6Z"/>
+          </g>
+          <g class="attacks__stack" data-i="4">
+          <g class="attacks__spr" transform="translate(321.46 50) scale(1 62.84)"><polyline points="0,0 -6,0.11 6,0.22 -6,0.33 6,0.44 -6,0.56 6,0.67 -6,0.78 6,0.89 0,1"/></g>
+          <rect class="attacks__drv" x="312.96" y="112.84" width="17" height="46" rx="3"/>
+          <path class="attacks__kp" d="M312.96 158.84h17v67.16l-4.76 6h-7.48l-4.76 -6Z"/>
+          </g>
+          <line class="attacks__shear" x1="-20" y1="140" x2="356" y2="140"/>
+          <text class="attacks__lbl" x="-20" y="133">shear line</text>
+          <text class="attacks__state" x="356" y="28" text-anchor="end">locked</text>
+          <g class="attacks__pick">
+          <path class="attacks__wrench" d="M-14 300V262H150"/>
+          <path class="attacks__rod" d="M-24 240H286q10 0 12 -10l2 -8"/>
+          <rect class="attacks__handle" x="-24" y="232" width="92" height="16" rx="8"/>
+          <g class="attacks__badge" transform="translate(-4 206)"><circle r="15"/><use class="attacks__glyph" href="/assets/corelocker/img/icons.svg#sliders" x="-9" y="-9" width="18" height="18"/></g>
+          </g>
+          </svg>
+          <p class="attacks__cyl-k" aria-hidden="true"><span class="attacks__cyl-st">Locked</span><span class="attacks__cyl-sl">shear line</span></p>
+        </div>
+        <div class="attacks__gauges">
+          <div class="attacks__axis" aria-hidden="true"><span style="--attacks-t: 0">0</span><span style="--attacks-t: 20">20</span><span style="--attacks-t: 40">40</span><span style="--attacks-t: 60">60</span><span style="--attacks-t: 80">80</span><span style="--attacks-t: 100">100%</span></div>
+          <ul class="attacks__rows" aria-label="Top-1 accuracy after the attack, from the locked start to the original">
+          <li class="attacks__g is-on" data-model="DenseNet-40" style="--attacks-s: 10.01; --attacks-m: 23.90; --attacks-sd: 6.09; --attacks-o: 94.04; --attacks-k: 0">
+            <span class="attacks__gname">DenseNet-40</span>
+            <span class="attacks__track" aria-hidden="true"><i class="attacks__kbar"></i><i class="attacks__band"></i><i class="attacks__bar"></i><i class="attacks__start"></i><i class="attacks__orig"><b>94.04</b></i><i class="attacks__gap"><b><span class="attacks__miss">still missing 60.13 points</span><em class="attacks__der">derived</em></b></i></span>
+            <span class="attacks__gval"><span class="attacks__gv-a">+23.90 ± 6.09</span><span class="attacks__gv-k">94.04%</span></span>
+          </li>
+          <li class="attacks__g is-on" data-model="ResNet-164" style="--attacks-s: 10.01; --attacks-m: 25.09; --attacks-sd: 4.11; --attacks-o: 94.71; --attacks-k: 1">
+            <span class="attacks__gname">ResNet-164</span>
+            <span class="attacks__track" aria-hidden="true"><i class="attacks__kbar"></i><i class="attacks__band"></i><i class="attacks__bar"></i><i class="attacks__start"></i><i class="attacks__orig"><b>94.71</b></i><i class="attacks__gap"><b><span class="attacks__miss">still missing 59.61 points</span><em class="attacks__der">derived</em></b></i></span>
+            <span class="attacks__gval"><span class="attacks__gv-a">+25.09 ± 4.11</span><span class="attacks__gv-k">94.71%</span></span>
+          </li>
+          <li class="attacks__g is-on" data-model="VGG-19" style="--attacks-s: 10.01; --attacks-m: 29.52; --attacks-sd: 9.05; --attacks-o: 93.52; --attacks-k: 2">
+            <span class="attacks__gname">VGG-19</span>
+            <span class="attacks__track" aria-hidden="true"><i class="attacks__kbar"></i><i class="attacks__band"></i><i class="attacks__bar"></i><i class="attacks__start"></i><i class="attacks__orig"><b>93.52</b></i><i class="attacks__gap"><b><span class="attacks__miss">still missing 53.99 points</span><em class="attacks__der">derived</em></b></i></span>
+            <span class="attacks__gval"><span class="attacks__gv-a">+29.52 ± 9.05</span><span class="attacks__gv-k">93.52%</span></span>
+          </li>
+          </ul>
+          <div class="attacks__legend" aria-hidden="true">
+            <span class="attacks__lg attacks__lg--orig">original (Table 1)</span>
+            <span class="attacks__lg attacks__lg--start">locked start</span>
+            <span class="attacks__lg attacks__lg--bar">recovered, mean ± std</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="attacks__ro" aria-live="off">
+            <li>DenseNet-40, fine-tuned with 10% of the training data, wins back 23.90 points on average. Its original accuracy was 94.04%.</li>
+            <li>ResNet-164, fine-tuned with 10% of the training data, wins back 25.09 points on average. Its original accuracy was 94.71%.</li>
+            <li>VGG-19, fine-tuned with 10% of the training data, wins back 29.52 points on average. Its original accuracy was 93.52%.</li>
+      </ul>
+
+      <div class="attacks__lane js-only">
+        <span class="attacks__lane-l">Key holder</span>
+        <button class="btn btn--ghost attacks__insert" type="button" aria-pressed="false"><svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#key"></use></svg><span class="attacks__insert-t">Insert key</span></button>
+        <p class="attacks__lane-c">With the key: the original model (our reading; the paper says it can be fully restored after authorization, p.2).</p>
+      </div>
+      <figcaption class="caption attacks__cap" id="attacks-cap">Fine-tuning was tried on the CIFAR-10 models and pruning on the Fashion-MNIST models, each locked at an extraction ratio of 0.05.</figcaption><!-- p.12 -->
+    </figure>
+
+    <blockquote class="attacks__cited rv">
+      <svg class="ico attacks__q" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#quote"></use></svg>
+      <p>Cracking a multi-layer network’s weights outright has been estimated to take millions of years on an IBM Summit supercomputer. That estimate is cited from [38]; it is not an experiment in this paper.</p>
+      <button class="rcpt" type="button" data-src="p2 c38">p.2 · citing [38]</button>
+    </blockquote>
+
+    <details class="numbers attacks__numbers">
+      <summary>Show the numbers</summary>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Table 2, p.12. Accuracy recovered by fine-tuning, in percentage points (mean ± std over three trials). CIFAR-10 models protected with scaling factors at 0.05, 10.01% on average.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">5% of data</th><th scope="col">10% of data</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">DenseNet-40</th><td>+17.23 ± 4.26</td><td>+23.90 ± 6.09</td></tr>
+              <tr><th scope="row">ResNet-164</th><td>+15.98 ± 8.47</td><td>+25.09 ± 4.11</td></tr>
+              <tr><th scope="row">VGG-19</th><td>+15.08 ± 9.21</td><td>+29.52 ± 9.05</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Table 3, p.12. Accuracy recovered by pruning, in percentage points (mean ± std). Fashion-MNIST models protected with scaling factors at 0.05, 10.00% on average.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Prune 20%</th><th scope="col">Prune 40%</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">DenseNet-40</th><td>+0.00 ± 0.34</td><td>+1.04 ± 0.81</td></tr>
+              <tr><th scope="row">ResNet-164</th><td>+0.00 ± 0.20</td><td>+0.52 ± 0.82</td></tr>
+              <tr><th scope="row">VGG-19</th><td>+0.00 ± 0.07</td><td>+0.00 ± 0.42</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl attacks__tbl-der">
+          <caption>Derived: the protected average plus the mean recovered, against the original top-1 accuracy from Table 1, p.11. These sums are ours, not printed in the paper.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Fine-tune 5%</th><th scope="col">Fine-tune 10%</th><th scope="col">Original, CIFAR-10</th><th scope="col">Prune 20%</th><th scope="col">Prune 40%</th><th scope="col">Original, Fashion-MNIST</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">DenseNet-40</th><td>27.24%</td><td>33.91%</td><td>94.04%</td><td>10.00%</td><td>11.04%</td><td>94.62%</td></tr>
+              <tr><th scope="row">ResNet-164</th><td>25.99%</td><td>35.10%</td><td>94.71%</td><td>10.00%</td><td>10.52%</td><td>94.88%</td></tr>
+              <tr><th scope="row">VGG-19</th><td>25.09%</td><td>39.53%</td><td>93.52%</td><td>10.00%</td><td>10.00%</td><td>93.50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>

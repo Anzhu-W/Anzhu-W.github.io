@@ -1,0 +1,333 @@
+/* forget.css: #forget, Chapter V, Bounded (ticket T4). DESIGN.md 4.10.
+   States: live (JS, motion on): a 400svh track with a sticky triptych and a step band.
+           reduced (html.is-reduced): the track collapses; three composed still columns plus panel C, steps as a list.
+           static (html.no-js or .forget.is-static): forget-static.webp plus the step texts. */
+
+.forget { padding-bottom: 0; }
+.forget-head { position: relative; }
+.forget-intro { margin-top: var(--s-5); }
+.forget .forget-track { --track: 400svh; margin-top: clamp(24px, 4vw, 56px); }
+
+/* ---------- the sticky stage ---------- */
+.forget-frame {
+  display: flex; flex-direction: column; gap: clamp(10px, 1.8svh, 20px); height: 100%;
+  padding-block: calc(var(--nav-h) + 12px) clamp(12px, 2.4svh, 26px);
+}
+.forget .forget-fig {
+  --forget-pad: clamp(14px, 1.6vw, 22px);
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+  padding: var(--forget-pad) var(--forget-pad) calc(var(--forget-pad) * .7);
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--steel) 7%, transparent), transparent 60%),
+    var(--bg-2);
+}
+.forget .forget-fig > .plate { margin-bottom: 12px; }
+.forget-panels {
+  flex: 1 1 auto; min-height: 0; display: grid; gap: clamp(14px, 2.2vw, 32px);
+  grid-template-columns: minmax(0, 28fr) minmax(0, 40fr) minmax(0, 32fr);
+}
+.forget-panel { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.forget-panel + .forget-panel::before {
+  content: ""; position: absolute; top: 4px; bottom: 0; left: calc(clamp(14px, 2.2vw, 32px) / -2); width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--rule) 18%, var(--rule) 82%, transparent);
+}
+.forget-panel__label {
+  margin: 0 0 8px; padding-right: 3em;
+  font: 500 11px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.forget-panel__f { position: absolute; top: -9px; right: 2px; height: 28px; width: 2.6em; margin: 0; font-size: 1.32rem; }
+.forget-f {
+  position: absolute; right: 0; top: 0; opacity: 0; transform: translateY(5px);
+  transition: opacity var(--dur-fade) var(--ease-out), transform var(--dur-fade) var(--ease-out);
+}
+.forget-f.is-on { opacity: 1; transform: none; }
+.forget-panel__draw { position: relative; flex: 1 1 auto; min-height: 0; }
+.forget-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.forget-svg text { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; fill: var(--fg-2); }
+.forget-svg .forget-it { font-family: var(--font-text); font-style: italic; font-size: 15px; letter-spacing: 0; fill: var(--fg-2); }
+.forget-svg .forget-it tspan { font-size: 11px; font-style: normal; }
+
+/* panel A: the network */
+.forget-a__e { stroke: var(--c-steel); stroke-width: 1.1; stroke-linecap: round; opacity: .5; }
+.forget-a__ek { stroke: var(--c-key); stroke-width: 1.6; stroke-linecap: round; }
+.forget-a__eg { stroke: var(--fg-3); stroke-width: 1; stroke-dasharray: 2 3.5; opacity: .55; }
+.forget-a__n { fill: var(--c-steel); stroke: color-mix(in srgb, var(--c-steel) 55%, var(--fg)); stroke-width: 1; }
+.forget-a__nk { fill: var(--c-key); }
+.forget-a__halo { fill: var(--key); fill-opacity: .32; }
+.forget-a__ng { fill: var(--bg-2); stroke: var(--fg-3); stroke-width: 1; stroke-dasharray: 2 2.2; }
+.forget-a__na { fill: color-mix(in srgb, var(--c-ash) 35%, var(--bg-2)); stroke: var(--c-ash); stroke-width: 1; }
+/* ambient pulses: composited HTML dots in a layer under the SVG (a 2.1 px core in an 9 px glow) */
+.forget-a__pulses { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.forget-a__pl {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; visibility: hidden; will-change: transform, opacity;
+  background: radial-gradient(closest-side, var(--c-signal) 0 2.1px, color-mix(in srgb, var(--c-signal) 50%, transparent) 2.6px, color-mix(in srgb, var(--c-signal) 14%, transparent) 60%, transparent 100%);
+}
+
+/* panel B: the decision space */
+.forget-space { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.forget-b__frame { fill: none; stroke: var(--rule); stroke-width: 1; }
+.forget-b__ra { fill: var(--label-a); opacity: .22; }
+.forget-b__rb { fill: var(--sand); opacity: .22; }
+.forget-b__bd { fill: none; stroke: var(--fg-3); stroke-width: 1.5; }
+.forget-b__la { fill: var(--label-a) !important; }
+.forget-b__lb { fill: var(--sand) !important; }
+.forget-b__c0 { fill: none; stroke: var(--fg-3); stroke-width: 1.25; stroke-dasharray: 4 4; }
+.forget-b__c { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.forget-b__ghA { fill: none; stroke: var(--label-a); stroke-width: 1; stroke-dasharray: 2 2; }
+.forget-b__ghB { fill: none; stroke: var(--sand); stroke-width: 1; stroke-dasharray: 2 2; }
+.forget-b__arA { fill: none; stroke: var(--label-a); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.forget-b__arB { fill: none; stroke: var(--sand); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.forget-b__pA { fill: var(--label-a); stroke: var(--bg-2); stroke-width: 1.5; }
+.forget-b__pB { fill: var(--bg-2); stroke: var(--sand); stroke-width: 2; }
+.forget-b__x { stroke: var(--fg); stroke-width: 1.75; stroke-linecap: round; }
+.forget-b__xh { stroke: var(--bg-2); stroke-width: 4; stroke-linecap: round; }
+.forget-b__f0 { fill: var(--bg); stroke: var(--c-ash); stroke-width: 2.5; }
+.forget-pts { position: absolute; inset: 0; }
+.forget-pt {
+  position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  will-change: transform;
+}
+.forget-pt:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+@media (pointer: coarse) {
+  /* touch: the 30 px button keeps its look; the hit area grows to 44 px */
+  .forget-pt::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+}
+.forget-pt[hidden] { display: none; }
+
+/* panel C: the bounds */
+.forget-c__ax { fill: none; stroke: var(--fg-2); stroke-width: 1; }
+.forget-c__one { stroke: var(--fg-3); stroke-width: 1; stroke-dasharray: 5 4; opacity: .7; }
+.forget-c__guide { stroke: var(--fg-3); stroke-width: 1; stroke-dasharray: 1.5 3; }
+.forget-c__curve { fill: none; stroke: var(--fg-2); stroke-width: 2.25; stroke-linecap: round; }
+.forget-c__eb { fill: none; stroke: var(--fg-3); stroke-width: 1; }
+.forget-c__hatch { stroke: var(--fg-3); stroke-width: 1; opacity: .5; }
+.forget-c__G { fill: none; stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.forget-c__Ge { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 6 3; }
+.forget-c__act { fill: none; stroke: var(--fg); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.forget-c__mS { fill: var(--c-signal); }
+.forget-c__m0 { fill: var(--c-ash); }
+.forget-c__mA { fill: var(--fg); stroke: var(--c-key); stroke-width: 2.5; paint-order: stroke; }
+.forget-c__ring { fill: none; stroke: var(--c-key); stroke-width: 1; stroke-opacity: .45; }
+.forget-svg .forget-c__ttl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; fill: var(--fg-2); }
+.forget-svg .forget-c__lab { font-size: 11px; fill: var(--fg-2); letter-spacing: .04em; }
+
+/* the foot row: legend and the live count */
+.forget-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+}
+.forget-legend {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none;
+  font: 400 11px/1.35 var(--font-mono); letter-spacing: .01em; color: var(--fg-2);
+}
+.forget-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.forget-sw { position: relative; display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.forget-sw--a { background: var(--label-a); }
+.forget-sw--b { box-shadow: inset 0 0 0 2px var(--sand); }
+.forget-sw--dash { width: 22px; height: 0; border-radius: 0; border-top: 1.5px dashed var(--fg); }
+.forget-sw--arrow { width: 22px; height: 1.5px; border-radius: 0; background: var(--fg-2); }
+.forget-sw--arrow::after {
+  content: ""; position: absolute; right: -1px; top: -3px; width: 7px; height: 7px;
+  border-top: 1.5px solid var(--fg-2); border-left: 1.5px solid var(--fg-2); transform: rotate(135deg) translate(1px, 1px);
+}
+.forget-miss { font: 500 11px/1.35 var(--font-mono); letter-spacing: .02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.forget-miss [data-slot] { display: inline-block; min-width: 1ch; font-weight: 500; }
+
+/* ---------- the step band ---------- */
+.forget-band {
+  flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 400px);
+  gap: 16px var(--gap); align-items: end;
+}
+.forget-steps { display: grid; list-style: none; }
+.forget-step { grid-area: 1 / 1; max-width: 40em; }
+.forget-step__n {
+  margin-bottom: 8px; font: 500 var(--fs-micro)/1.2 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase;
+  color: var(--fg-3);
+}
+.forget-step__h { margin-bottom: 8px; }
+.forget-step__p { color: var(--fg-2); max-width: 38em; }
+.forget-quote { font-style: italic; color: var(--fg); }
+.forget-step__m { margin-top: 10px; font-size: 1.18em; }
+.forget-step__m .katex-display { margin: 0; text-align: left; }
+.forget-step__m .katex-display > .katex { text-align: left; }
+html.js:not(.is-reduced) .forget:not(.is-static) .forget-step {
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+html.js:not(.is-reduced) .forget:not(.is-static) .forget-step.is-on {
+  opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity var(--dur-fade) var(--ease-out) 120ms, transform var(--dur-fade) var(--ease-out) 120ms;
+}
+html.js:not(.is-reduced) .forget:not(.is-static) .forget-step:not(.is-on) { transform: translateY(8px); }
+
+/* controls */
+.forget-ctl { display: grid; gap: 6px; padding-bottom: 2px; }
+.forget-ctl__label { font: 500 var(--fs-micro)/1.2 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-2); }
+.forget-ctl__track { position: relative; padding-bottom: 14px; }
+.forget-ctl__ticks { position: absolute; left: 11px; right: 11px; bottom: 0; height: 14px; list-style: none; }
+.forget-ctl__ticks li {
+  position: absolute; left: calc(var(--forget-at) * 100%); top: 0; transform: translateX(-50%);
+  font: 500 11px/1 var(--font-mono); color: var(--fg-2); font-variant-numeric: tabular-nums;
+  transition: color var(--dur-ui) var(--ease-out);
+}
+.forget-ctl__ticks li.is-on { color: var(--fg); }
+.forget-ctl__ticks li::before { content: ""; position: absolute; left: 50%; top: -9px; width: 1px; height: 5px; background: var(--fg-3); }
+.forget-ctl__btns { display: flex; gap: 10px; justify-content: flex-end; }
+.forget-ico--back { transform: scaleX(-1); }
+.forget-ctl .btn[aria-disabled="true"] { pointer-events: none; }
+
+/* ---------- reduced motion: three composed stills ---------- */
+.forget-still, .forget-static { display: none; }
+.forget-still__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+.forget-still__col { position: relative; min-width: 0; }
+.forget-still__h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.forget-still__t { font: 500 11px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); }
+.forget-still__f { font-size: 1.25rem; }
+.forget-still__a, .forget-still__b, .forget-still__c { position: relative; width: 100%; }
+.forget-still__a { height: 0; padding-bottom: 72%; }
+.forget-still__b { height: 0; padding-bottom: 100%; margin-top: 12px; }
+.forget-still__a > svg, .forget-still__b > svg, .forget-still__c > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.forget-still__m { margin-top: 8px; font: 400 11.5px/1.35 var(--font-mono); color: var(--fg-2); }
+.forget-still__cbox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gap); align-items: center; margin-top: clamp(20px, 3vw, 36px); padding-top: clamp(16px, 2.4vw, 28px); border-top: 1px solid var(--rule); }
+.forget-still__c { height: 0; padding-bottom: 34%; }
+.forget-still__ct { font: 400 var(--fs-caption)/1.45 var(--font-text); color: var(--fg-2); }
+.forget-still__ct strong { display: block; margin-bottom: 4px; font: 500 11px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); }
+
+html.is-reduced .forget .forget-track,
+html.no-js .forget .forget-track, .forget.is-static .forget-track { height: auto; }
+html.is-reduced .forget .forget-stage,
+html.no-js .forget .forget-stage, .forget.is-static .forget-stage { position: relative; height: auto; overflow: visible; }
+html.is-reduced .forget .forget-frame,
+html.no-js .forget .forget-frame, .forget.is-static .forget-frame { display: block; height: auto; padding-block: 0; }
+html.is-reduced .forget .forget-panels, html.is-reduced .forget .forget-ctl, html.is-reduced .forget .forget-miss,
+.forget.is-static .js-only { display: none; }
+html.is-reduced .forget:not(.is-static) .forget-still { display: block; }
+html.no-js .forget .forget-static, .forget.is-static .forget-static { display: block; width: 100%; height: auto; border-radius: var(--r-sm); }
+html.is-reduced .forget .forget-band,
+html.no-js .forget .forget-band, .forget.is-static .forget-band { display: block; margin-top: clamp(32px, 5vw, 64px); }
+html.is-reduced .forget .forget-steps,
+html.no-js .forget .forget-steps, .forget.is-static .forget-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) var(--gap); counter-reset: none;
+}
+html.is-reduced .forget .forget-step,
+html.no-js .forget .forget-step, .forget.is-static .forget-step { grid-area: auto; padding-top: 16px; border-top: 1px solid var(--rule); }
+
+/* ---------- the flash into daylight ---------- */
+.forget-flash {
+  position: relative; height: 45svh; margin-top: 0;
+  background: linear-gradient(to bottom, var(--vault), var(--porcelain));
+  background: linear-gradient(to bottom in oklab, var(--vault), var(--porcelain));
+}
+html.js:not(.is-reduced) .forget:not(.is-static) .forget-flash {
+  background: linear-gradient(to bottom, var(--vault) 0%, var(--porcelain) 42%, var(--porcelain) 100%);
+  background: linear-gradient(to bottom in oklab, var(--vault) 0%, var(--porcelain) 42%, var(--porcelain) 100%);
+}
+.forget-flash__day { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; pointer-events: none; }
+/* with the bloom, the page is already daylight when the bloom peaks: turn the nav light there */
+html.js:not(.is-reduced) .forget:not(.is-static) .forget-flash__day { top: -40svh; height: auto; }
+.forget-flash__bloom {
+  position: absolute; left: 0; right: 0; top: -100svh; bottom: -100svh; z-index: var(--z-overlay);
+  overflow: hidden; overflow: clip; pointer-events: none; visibility: hidden;
+}
+.forget-flash__bloom > i {
+  position: absolute; left: 50%; top: 50%; width: 60vmax; height: 60vmax; margin: -30vmax 0 0 -30vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--card) 0%, var(--card) 34%,
+    color-mix(in srgb, var(--card) 72%, transparent) 56%, color-mix(in srgb, var(--card) 26%, transparent) 78%, transparent 100%);
+  opacity: 0; transform: scale(0); will-change: transform, opacity;
+}
+html.is-reduced .forget .forget-flash__bloom,
+html.no-js .forget .forget-flash__bloom, .forget.is-static .forget-flash__bloom { display: none; }
+
+/* ---------- tablet ---------- */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .forget-panels { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: minmax(0, .44fr) minmax(0, .56fr); row-gap: 18px; }
+  .forget-panel--b { grid-area: 1 / 1 / 3 / 2; }
+  .forget-panel--a { grid-area: 1 / 2; }
+  .forget-panel--c { grid-area: 2 / 2; }
+  .forget-panel--a::before { display: block; }
+  .forget-panel--c::before { display: none; }
+  .forget-panel--c { padding-top: 10px; border-top: 1px solid var(--rule); }
+  .forget-band { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .forget-ctl { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 20px; }
+  .forget-ctl__label { grid-column: 1 / -1; }
+  .forget-still__cbox { grid-template-columns: minmax(0, 1fr); }
+  .forget-still__c { padding-bottom: 42%; }
+  .forget .forget-fig { padding-bottom: 18px; }   /* clear the instrument's corner bracket under the live count */
+}
+
+/* ---------- desktop: the panels hold the top 64% of the stage ---------- */
+@media (min-width: 1100px) {
+  .forget .forget-fig { flex: 0 0 calc(64% - var(--nav-h) - 12px); }
+  .forget-band { flex: 1 1 auto; min-height: 0; align-content: center; align-items: center; padding-bottom: 1svh; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 759px) {
+  .forget .forget-track { --track: 340svh; }
+  .forget-flash { height: 40svh; }
+  html.js:not(.is-reduced) .forget:not(.is-static) .forget-flash__day { top: -38svh; }
+  .forget-frame { gap: 8px; padding-block: calc(var(--nav-h) + 6px) 10px; }
+  .forget .forget-fig { --forget-pad: 12px; margin-inline: calc(var(--pad) * -1 + 8px); border-radius: var(--r); padding-bottom: 14px; }
+  .forget .forget-fig::before { inset: 6px; }
+  .forget .forget-fig > .plate { margin-bottom: 8px; font-size: 11px; letter-spacing: .06em; }
+  .forget-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, .4fr) minmax(0, .6fr); gap: 10px 12px; }
+  .forget-panel--a { grid-area: 1 / 1; }
+  .forget-panel--c { grid-area: 1 / 2; }
+  .forget-panel--b { grid-area: 2 / 1 / 3 / 3; }
+  .forget-panel--b::before { display: none; }
+  .forget-panel__label { margin-bottom: 4px; padding-right: 2.2em; font-size: 11px; letter-spacing: .06em; }
+  .forget-panel__f { top: 14px; right: 0; font-size: 1.05rem; z-index: 1; }
+  .forget-foot { margin-top: 6px; padding-top: 6px; gap: 2px 12px; }
+  .forget-legend { gap: 2px 12px; font-size: 11px; }
+  .forget-legend li:nth-child(n+3) { display: none; }
+  .forget-miss { font-size: 11px; }
+  .forget-band { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .forget-step__n { margin-bottom: 4px; font-size: 11px; letter-spacing: .1em; color: var(--fg-2); }
+  /* the step ticks sit close together: only the current step keeps its number */
+  .forget-ctl__ticks li:not(.is-on) { color: transparent; }
+  .forget-step__h { margin-bottom: 4px; font-size: 1.15rem; }
+  .forget-step__p { font-size: var(--fs-small); line-height: 1.45; }
+  .forget-step__m { margin-top: 4px; font-size: 1em; }
+  .forget-ctl { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .forget-ctl__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .forget-ctl__btns { display: contents; }
+  .forget-prev { grid-column: 1; grid-row: 1; }
+  .forget-ctl__track { grid-column: 2; grid-row: 1; padding-bottom: 12px; }
+  .forget-next { grid-column: 3; grid-row: 1; }
+  .forget-ctl .btn { width: 44px; min-height: 44px; padding: 0; }
+  html[data-lock="locked"] .forget-ctl, html[data-lock="restored"] .forget-ctl { padding-right: 60px; }
+  .forget-btn__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html.is-reduced .forget .forget-steps,
+  html.no-js .forget .forget-steps, .forget.is-static .forget-steps { grid-template-columns: minmax(0, 1fr); }
+  .forget-still__cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .forget-still__col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; align-items: start; }
+  .forget-still__h { grid-column: 1 / -1; }
+  .forget-still__a { padding-bottom: 100%; }
+  .forget-still__b { margin-top: 0; }
+  .forget-still__m { grid-column: 1 / -1; }
+  .forget-still__cbox { grid-template-columns: minmax(0, 1fr); }
+  .forget-still__c { padding-bottom: 60%; }
+}
+
+/* ---------- short phones: the network and the bounds take turns above the decision space ---------- */
+@media (max-width: 759px) and (max-height: 760px) {
+  .forget-panels { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, .4fr) minmax(0, .6fr); }
+  .forget .forget-fig > .plate { letter-spacing: .02em; }
+  .forget-panel--a, .forget-panel--c { grid-area: 1 / 1; transition: opacity var(--dur-fade) var(--ease-out); }
+  .forget-panel--b { grid-area: 2 / 1; }
+  .forget-panel--c { padding-right: 2px; }
+  .forget-panel--c::before { display: none; }
+  .forget-panels:not([data-show="c"]) .forget-panel--c, .forget-panels[data-show="c"] .forget-panel--a { opacity: 0; pointer-events: none; }
+  .forget-panel--c .forget-panel__draw { min-height: 64px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .forget .forget-fig { background: var(--bg-2); }
+}
+@media print {
+  .forget-flash__bloom, .forget-ctl { display: none !important; }
+  .forget .forget-panels { display: none !important; }
+  .forget .forget-static { display: block !important; }
+}

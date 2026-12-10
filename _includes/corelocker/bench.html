@@ -1,0 +1,174 @@
+<section id="bench" class="cl-section bench" data-tone="vault" data-chapter="4" aria-labelledby="bench-title">
+  <div class="tone-bridge" data-from="porcelain" data-to="vault" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="split bench__head" style="--a: 5fr; --b: 7fr">
+      <div>
+        <p class="kicker">IV.3 · The bench</p>
+        <h2 class="h2" id="bench-title">Cut a key yourself.</h2>
+      </div>
+      <p class="bench__intro">This is a real network, small enough to run in your browser. It was trained for this page, with the paper’s recipe for fully-connected networks, to sort Fashion-MNIST clothing images into ten classes. It gets <span data-slot="base"><!--bench:base-->87.96<!--/bench:base--></span>% of the 10,000 test images right. Drag the slider to cut a key out of it. <button class="rcpt" type="button" data-src="p10 toy" data-kind="toy">Recipe · P.10</button></p> <!-- recipe p.10; base injected from bench-specimen.json by bench-train.py -->
+    </div>
+
+    <figure class="instrument bench__inst" id="bench-inst" data-state="idle" data-rule="largest" data-panel="out" aria-labelledby="bench-title">
+      <p class="plate" data-kind="toy">toy · specimen FCN 64 × 10 · Fashion-MNIST · not a paper result</p>
+
+      <img class="bench__still no-js-only" src="/assets/corelocker/img/bench-still.webp" width="1600" height="1605" loading="lazy" decoding="async" alt="The bench locked at an extraction ratio of 0.10 with the largest weights removed: the schematic network has faded to grey, with dashed sockets where 3,690 weights were cut out into a magenta key, accuracy reads 10.01%, the 600 outputs have collapsed to one point and every image is labelled Pullover.">
+
+      <div class="bench__live js-only">
+        <div class="bench__top" id="bench-top">
+          <div class="bench__stage" id="bench-stage">
+            <canvas class="bench__canvas is-front" aria-hidden="true"></canvas>
+            <canvas class="bench__canvas" aria-hidden="true"></canvas>
+            <span class="bench__thumb" aria-hidden="true"></span>
+            <span class="bench__tag bench__tag--in" aria-hidden="true">never extracted</span>
+            <span class="bench__tag bench__tag--out" aria-hidden="true">never extracted</span>
+            <span class="bench__classes" aria-hidden="true"></span>
+            <span class="bench__hud" aria-hidden="true"><i class="bench__hud-dot"></i><span data-slot="hud">IDLE · f*</span></span>
+            <p class="sr-only">The schematic shows the specimen as ten columns of 64 neurons joined by its 36,864 hidden-to-hidden weights, with a test image on the left and the ten classes on the right. Extracted weights leave dashed sockets and fly into the key.</p>
+          </div>
+
+          <div class="bench__side">
+            <div class="bench__controls" id="bench-controls">
+              <div class="bench__group bench__rulesgroup">
+                <p class="bench__label" id="bench-rule-label">Rule</p>
+                <div class="bench__rules" role="radiogroup" aria-labelledby="bench-rule-label">
+                  <button type="button" role="radio" data-value="largest" aria-checked="true"><svg class="bench__glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="bench__gb" d="M1 15v-3.5h2.6V15zM5.1 15V9h2.6v6zM9.2 15V6.5h2.6V15z"/><path class="bench__gk" d="M13.3 15V2.5h2.6V15z"/></svg><span class="bench__rname">Largest |w| (CoreLocker, ℓ1)</span><i class="bench__swatch" aria-hidden="true"></i></button>
+                  <button type="button" role="radio" data-value="random" aria-checked="false"><svg class="bench__glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="bench__gb" d="M1 15v-3.5h2.6V15zM9.2 15V6.5h2.6V15zM13.3 15V2.5h2.6V15z"/><path class="bench__gk" d="M5.1 15V9h2.6v6z"/></svg><span class="bench__rname">Random (the paper’s baseline)</span><i class="bench__swatch" aria-hidden="true"></i></button>
+                  <button type="button" role="radio" data-value="smallest" aria-checked="false"><svg class="bench__glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="bench__gb" d="M5.1 15V9h2.6v6zM9.2 15V6.5h2.6V15zM13.3 15V2.5h2.6V15z"/><path class="bench__gk" d="M1 15v-3.5h2.6V15z"/></svg><span class="bench__rname">Smallest |w| (what pruning removes)</span><i class="bench__swatch" aria-hidden="true"></i></button>
+                </div>
+                <p class="bench__rulenow" aria-hidden="true" data-slot="rulenow">Largest |w|</p>
+              </div>
+
+              <div class="bench__group bench__blade" id="bench-blade">
+                <div class="bench__bladehead"><label class="bench__label" for="bench-ratio"><span class="bench__lx">Extraction </span>ratio</label><span class="bench__headread" aria-hidden="true"><span class="bench__ratio mono" data-slot="ratio">0</span><span class="bench__dr"><span class="bench__dr-acc" data-slot="dr-acc">87.96%</span><span class="bench__dr-cls" data-slot="dr-cls" hidden></span></span></span></div>
+                <div class="bench__bladebox">
+                  <svg class="bench__key" aria-hidden="true" focusable="false"></svg>
+                  <input class="range bench__range" id="bench-ratio" type="range" min="0" max="9" step="1" value="0" data-role="key">
+                  <div class="bench__detents" aria-hidden="true"><span>0</span><span>0.005</span><span>0.01</span><span>0.02</span><span>0.03</span><span>0.05</span><span>0.075</span><span>0.10</span><span>0.15</span><span>0.20</span></div>
+                </div>
+              </div>
+
+              <div class="bench__seedact">
+              <div class="bench__group bench__seeds" id="bench-seeds">
+                <div class="bench__seedrow" role="radiogroup" aria-label="Random draw">
+                  <button type="button" role="radio" data-value="1" aria-checked="false">Draw 1</button>
+                  <button type="button" role="radio" data-value="2" aria-checked="false">Draw 2</button>
+                  <button type="button" role="radio" data-value="3" aria-checked="false">Draw 3</button>
+                  <button type="button" role="radio" data-value="4" aria-checked="false">Draw 4</button>
+                  <button type="button" role="radio" data-value="5" aria-checked="false">Draw 5</button>
+                  <button type="button" role="radio" data-value="avg" aria-checked="true">Average of five</button>
+                </div>
+                <div class="bench__stepper" role="group" aria-label="Random draw">
+                  <button class="bench__stepbtn" type="button" data-dir="-1" aria-label="Previous draw">‹</button>
+                  <p class="bench__stepval"><span class="bench__steplab">Draw:</span> <span data-slot="drawname" aria-live="polite">Average of five</span></p>
+                  <button class="bench__stepbtn" type="button" data-dir="1" aria-label="Next draw">›</button>
+                </div>
+              </div>
+
+              <div class="bench__actions">
+                <button class="btn btn--primary bench__insert" id="bench-insert" type="button" disabled><svg class="btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#key"></use></svg><span data-slot="insert">Insert key</span></button>
+              </div>
+              </div>
+            </div>
+
+            <div class="bench__readouts">
+              <div class="bench__accrow">
+                <div class="bench__gauge" aria-hidden="true">
+                  <span class="bench__g-track"></span>
+                  <span class="bench__g-line bench__g-base"><i>f* <span data-slot="base"><!--bench:base-->87.96<!--/bench:base--></span>%</i></span>
+                  <span class="bench__g-line bench__g-chance"><i>random guessing 10%</i></span>
+                  <span class="bench__g-range"></span>
+                  <span class="bench__g-mark"></span>
+                </div>
+                <div class="bench__accbox">
+                  <p class="bench__label">Accuracy <span class="bench__accnote" data-slot="accnote"></span></p>
+                  <p class="bench__acc"><span class="readout bench__accval" data-slot="acc"><!--bench:base-->87.96<!--/bench:base--></span><span class="bench__pct">%</span></p>
+                </div>
+              </div>
+              <p class="bench__line" data-slot="keyline">0 of the 36,864 weights between hidden layers removed</p>
+              <p class="bench__line bench__restore" data-slot="restore" hidden></p>
+              <p class="bench__collapse" data-slot="collapse" hidden></p>
+            </div>
+          </div>
+          <canvas class="bench__fly" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="bench__tabs" role="tablist" aria-label="Bench panels">
+          <button type="button" role="tab" id="bench-tab-out" aria-controls="bench-panel-out" aria-selected="true">Outputs</button>
+          <button type="button" role="tab" id="bench-tab-pred" aria-controls="bench-panel-pred" aria-selected="false" tabindex="-1">Predictions</button>
+          <button type="button" role="tab" id="bench-tab-rack" aria-controls="bench-panel-rack" aria-selected="false" tabindex="-1">Rack</button>
+        </div>
+
+        <div class="bench__panels">
+          <div class="bench__panel bench__panel--out" id="bench-panel-out" data-panel="out">
+            <h3 class="bench__ptitle">Outputs</h3>
+            <p class="bench__legend" aria-hidden="true"><span class="bench__lg bench__lg--prox">Proximity</span><span class="bench__lg bench__lg--disp">Disparity</span><span class="bench__lg bench__lg--ok">right</span><span class="bench__lg bench__lg--bad">wrong</span></p>
+            <svg class="bench__out" role="img" aria-label="600 test images in output space." preserveAspectRatio="xMidYMid meet">
+              <path class="bench__o-lines"/>
+              <ellipse class="bench__o-ell" cx="0" cy="0" rx="0" ry="0"/>
+              <path class="bench__o-bad"/>
+              <path class="bench__o-ok"/>
+            </svg>
+            <span class="bench__o-label" hidden>one answer for every input</span>
+            <p class="caption">600 test images in output space. Dashed: how far the outputs reach. Lines: how far each output has moved. After Figure 2, p.4. <span class="bench__d1" hidden>Random rule: draw 1.</span></p>
+          </div>
+          <div class="bench__panel bench__panel--pred" id="bench-panel-pred" data-panel="pred">
+            <h3 class="bench__ptitle">Predictions</h3>
+            <div class="bench__bars" role="img" aria-label="How many of the 600 images go to each class."></div>
+            <p class="caption">How many of the 600 images go to each class. The dashed line is the true count. <span class="bench__d1" hidden>Random rule: draw 1.</span></p>
+          </div>
+          <div class="bench__panel bench__panel--chart">
+            <h3 class="bench__ptitle">Accuracy as the key grows</h3>
+            <svg class="bench__chart" viewBox="0 0 240 130" role="img" aria-label="Accuracy of the specimen against the extraction ratio for the three rules, one step per detent.">
+              <g class="bench__c-grid"></g>
+              <path class="bench__c-chance" d=""/>
+              <path class="bench__c-line bench__c-smallest" d=""/>
+              <path class="bench__c-line bench__c-random" d=""/>
+              <path class="bench__c-line bench__c-largest" d=""/>
+              <g class="bench__c-cursor"><path d="M0 6V104"/></g>
+              <g class="bench__c-text"></g>
+            </svg>
+            <p class="caption bench__caxis">x axis: extraction ratio (one step per detent, not to scale).</p>
+            <p class="caption bench__ckey"><span class="bench__ck bench__ck--largest">largest</span><span class="bench__ck bench__ck--random">random, mean of five</span><span class="bench__ck bench__ck--smallest">smallest</span></p>
+          </div>
+        </div>
+
+        <div class="bench__panel bench__panel--rack" id="bench-panel-rack" data-panel="rack">
+          <h3 class="bench__ptitle">Rack</h3>
+          <div class="bench__rack" role="group" aria-label="Test images"></div>
+          <p class="caption bench__rackcap"><span class="bench__d1" hidden>Random rule: draw 1.</span></p>
+        </div>
+        <p class="sr-only" id="bench-status"></p>
+      </div>
+
+      <details class="numbers bench__numbers" open>
+        <summary>Show the numbers</summary>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption>Toy results on the bench specimen: top-1 accuracy (%) on the 10,000 Fashion-MNIST test images, by extraction rule and ratio. Random is the mean of five draws, with the lowest and highest draw in brackets. Not a paper result.</caption>
+            <thead><tr><th scope="col">Ratio</th><th scope="col">Weights</th><th scope="col">Largest |w|</th><th scope="col">Random</th><th scope="col">Smallest |w|</th></tr></thead>
+            <tbody>
+<!--bench:table-->
+<tr><th scope="row">0</th><td>0</td><td>87.96</td><td>87.96 <span class="bench__rng">(87.96 to 87.96)</span></td><td>87.96</td></tr>
+<tr><th scope="row">0.005</th><td>180</td><td>86.84</td><td>87.76 <span class="bench__rng">(87.56 to 87.97)</span></td><td>87.96</td></tr>
+<tr><th scope="row">0.01</th><td>369</td><td>85.69</td><td>87.54 <span class="bench__rng">(87.35 to 87.70)</span></td><td>87.95</td></tr>
+<tr><th scope="row">0.02</th><td>738</td><td>80.83</td><td>87.27 <span class="bench__rng">(87.04 to 87.42)</span></td><td>87.91</td></tr>
+<tr><th scope="row">0.03</th><td>1,107</td><td>67.73</td><td>86.78 <span class="bench__rng">(86.60 to 87.16)</span></td><td>87.90</td></tr>
+<tr><th scope="row">0.05</th><td>1,845</td><td>45.70</td><td>85.83 <span class="bench__rng">(85.08 to 86.50)</span></td><td>87.95</td></tr>
+<tr><th scope="row">0.075</th><td>2,763</td><td>19.83</td><td>83.56 <span class="bench__rng">(81.25 to 84.75)</span></td><td>87.95</td></tr>
+<tr><th scope="row">0.10</th><td>3,690</td><td>10.01</td><td>78.26 <span class="bench__rng">(70.41 to 81.28)</span></td><td>87.91</td></tr>
+<tr><th scope="row">0.15</th><td>5,526</td><td>10.00</td><td>54.71 <span class="bench__rng">(47.23 to 63.52)</span></td><td>87.82</td></tr>
+<tr><th scope="row">0.20</th><td>7,371</td><td>10.00</td><td>28.43 <span class="bench__rng">(24.00 to 37.55)</span></td><td>87.90</td></tr>
+<!--/bench:table-->
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <div class="bench__notes">
+      <p><span class="bench__fn" aria-hidden="true">1</span>Why 0.10 and not 0.05? This specimen is only 64 neurons wide. The paper’s Figure 5 shows that narrow, shallow networks are the least susceptible; its own networks are far larger and fall at far smaller ratios. <button class="rcpt" type="button" data-src="fig5 fig6" data-kind="figure">Figures 5, 6 · P.10 to 11</button></p> <!-- Figure 5 p.10; Figure 6 p.11 -->
+      <p><span class="bench__fn" aria-hidden="true">2</span>We do not attack this specimen. A model this small, on a task this easy, can simply be retrained from a little data, which says something about tiny models and nothing about the networks the paper evaluates. The attack results in Chapter VI are the paper’s.</p>
+    </div>
+  </div>
+</section>

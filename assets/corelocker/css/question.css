@@ -1,0 +1,64 @@
+/* question.css: styles for #question (ticket T2). Every selector starts with .question or #question; keyframes question-*; local properties --question-*. */
+
+.question { padding-bottom: 0; }
+/* the stage: --vault at the centre fading to --void at the edges, so the pure --void letterbox bars read as bars.
+   The block is centred in the screen below the nav: at 50% of (100svh - nav height). */
+.question .question__stage {
+  display: flex; align-items: center; justify-content: center; --question-lb: 0;
+  padding-top: var(--nav-h);
+  background-color: var(--void);
+  background-image: radial-gradient(100% 92% at 50% calc(50% + var(--nav-h) / 2), var(--vault) 18%, var(--void) 100%);
+}
+.question .question__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.question .question__kicker { justify-content: center; margin-bottom: clamp(24px, 3.4vw, 44px); }
+.question .question__kicker::after { content: ""; flex: none; width: 28px; height: 1px; background: currentColor; opacity: .55; }
+.question .question__q {
+  max-width: 22em; margin-inline: auto;
+  font-family: var(--font-display); font-size: clamp(1.8rem, 1rem + 3vw, 3.4rem); font-weight: 500; font-stretch: 100%;
+  line-height: 1.15; letter-spacing: -.018em; text-wrap: balance; color: var(--fg);
+}
+.question .question__w { transition: opacity 80ms linear; }
+.question .question__role { transition: color var(--dur-data) var(--ease-out); }
+.question .question__role[data-role="ash"].is-on { color: var(--c-ash); }
+.question .question__role[data-role="signal"].is-on { color: var(--c-signal); }
+/* "authorized controllers" are people, not the key (golden rule 4): full-strength text at 600, and only the key
+   glyph after the phrase is magenta. The weight is set from the start so the reveal never reflows the lines. */
+.question .question__role[data-role="key"] { font-weight: 600; }
+.question .question__role[data-role="key"].is-on { color: var(--fg); }
+.question .question__key { display: inline-block; width: .62em; height: .62em; margin-left: .14em; vertical-align: .06em; color: var(--key-l); opacity: 0; transition: opacity var(--dur-data) var(--ease-out); }
+.question .question__role.is-on .question__key { opacity: 1; }
+.question .question__after { display: grid; justify-items: center; gap: 12px; margin-top: clamp(32px, 4.4vw, 56px); }
+.question .question__line { max-width: 34em; font-size: var(--fs-lede); line-height: 1.45; color: var(--fg-2); }
+.question .question__line + .question__line { color: var(--fg); }
+.question .question__nw { white-space: nowrap; }
+
+/* letterbox bars (desktop): --question-lb 1 = out, 0 = in */
+.question .question__bar { display: none; }
+@media (min-width: 1100px) {
+  .question .question__bar {
+    display: block; position: absolute; left: 0; right: 0; z-index: 2; height: 8vh; background: var(--void); pointer-events: none;
+  }
+  /* below the nav, so its hairline is not doubled */
+  .question .question__bar--top { top: var(--nav-h); box-shadow: inset 0 -1px 0 var(--vline); transform: translateY(calc(var(--question-lb) * -100%)); }
+  .question .question__bar--bot { bottom: 0; box-shadow: inset 0 1px 0 var(--vline); transform: translateY(calc(var(--question-lb) * 100%)); }
+}
+
+/* reduced motion, no JS: all visible, auto height */
+html.is-reduced .question .question__track, html.no-js .question .question__track, .question.is-static .question__track { height: auto; }
+html.is-reduced .question .question__stage, html.no-js .question .question__stage, .question.is-static .question__stage {
+  position: relative; height: auto; overflow: visible; padding-block: calc(8vh + var(--nav-h) + clamp(48px, 6vw, 96px)) calc(8vh + clamp(48px, 6vw, 96px));
+}
+html.is-reduced .question .question__w, .question.is-static .question__w { opacity: 1 !important; }
+html.is-reduced .question .question__line, .question.is-static .question__line { opacity: 1 !important; transform: none !important; }
+html.is-reduced .question .question__stage, .question.is-static .question__stage { --question-lb: 0 !important; }
+html.is-reduced .question .question__role[data-role="ash"], html.no-js .question .question__role[data-role="ash"], .question.is-static .question__role[data-role="ash"] { color: var(--c-ash); }
+html.is-reduced .question .question__role[data-role="signal"], html.no-js .question .question__role[data-role="signal"], .question.is-static .question__role[data-role="signal"] { color: var(--c-signal); }
+html.is-reduced .question .question__key, html.no-js .question .question__key, .question.is-static .question__key { opacity: 1; transition: none; }
+
+@media (max-width: 759px) {
+  .question .question__q { text-wrap: pretty; }
+  .question .question__inner { text-align: left; align-items: flex-start; }
+  .question .question__kicker { justify-content: flex-start; }
+  .question .question__kicker::after { display: none; }
+  .question .question__after { justify-items: start; }
+}

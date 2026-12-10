@@ -1,0 +1,96 @@
+/* trained.css: styles for #trained (ticket T2). Every selector starts with .trained or #trained; keyframes trained-*; local properties --trained-*. */
+
+/* ---------- chapter card with the ambient lattice ---------- */
+.trained .trained__head { position: relative; isolation: isolate; }
+.trained .trained__head > .chapter { position: relative; z-index: 1; }
+/* the plate of the ambient lattice (JS only, like the canvas): right-aligned just under the chapter word */
+.trained .trained__plate {
+  position: relative; z-index: 1; justify-content: flex-end; text-align: right;
+  margin: calc(-1 * clamp(32px, 5vw, 72px) + 12px) 0 clamp(20px, 4vw, 60px);
+}
+.trained.is-static .trained__plate { display: none; }
+.trained .trained__lattice {
+  position: absolute; z-index: 0; left: 0; right: 0; top: -18%; height: 150%;
+  width: 100%; pointer-events: none; will-change: transform;
+  -webkit-mask-image: radial-gradient(120% 90% at 58% 50%, black 42%, transparent 78%);
+  mask-image: radial-gradient(120% 90% at 58% 50%, black 42%, transparent 78%);
+}
+
+/* ---------- intro column ---------- */
+.trained .trained__split { margin-top: clamp(8px, 2vw, 24px); }
+.trained .trained__intro { position: sticky; top: calc(var(--nav-h) + 48px); }
+.trained .trained__lede { margin-top: var(--s-6); max-width: 24em; }
+
+/* ---------- the ledger ---------- */
+.trained .trained__ledger { --trained-num: clamp(2.6rem, 1rem + 6vw, 6.6rem); padding-top: 6px; }
+.trained .trained__group + .trained__group { margin-top: clamp(48px, 6vw, 88px); }
+.trained .trained__ghead {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); row-gap: 6px; align-items: center;
+  padding-bottom: var(--s-4); border-bottom: 1px solid var(--rule);
+}
+.trained .trained__gtitle {
+  grid-column: 1; font: 600 var(--fs-micro)/1.3 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg);
+}
+.trained .trained__gcap { grid-column: 1; font-size: var(--fs-caption); line-height: 1.4; color: var(--fg-3); }
+.trained .trained__rcpt { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+
+.trained .trained__rows { list-style: none; }
+.trained .trained__row {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px;
+  padding: clamp(14px, 1.6vw, 22px) 0 clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 28px);
+  border-bottom: 1px solid var(--rule);
+}
+/* the ledger's ruled margin: a hairline with a tick at each entry */
+.trained .trained__row::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 1px; background: var(--rule);
+}
+.trained .trained__row::after {
+  content: ""; position: absolute; left: 0; top: calc(clamp(14px, 1.6vw, 22px) + var(--trained-num) * .5); width: 9px; height: 1px; background: var(--fg-3);
+}
+.trained .trained__fig {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .2em; row-gap: 4px; margin: 0;
+  font-size: var(--trained-num); line-height: .95;
+}
+.trained .trained__num {
+  font-family: var(--font-display); font-weight: 800; font-stretch: 112%; letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums lining-nums; color: var(--fg); white-space: nowrap;
+}
+.trained .trained__sym { font-weight: 640; font-stretch: 100%; color: var(--fg-2); letter-spacing: 0; }
+.trained .trained__num > .trained__sym:first-child { margin-right: .04em; font-size: .62em; vertical-align: .44em; }
+.trained .trained__num > .trained__sym:last-child { margin-left: .03em; }
+.trained .trained__mag {
+  margin-left: .06em; font-family: var(--font-display); font-size: max(17px, .34em); font-weight: 620; font-stretch: 100%; letter-spacing: -.01em; color: var(--fg);
+}
+.trained .trained__unit {
+  font: 500 max(11px, .22em)/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); white-space: nowrap;
+}
+.trained .trained__cap { font-size: var(--fs-small); line-height: 1.45; color: var(--fg-2); }
+.trained .trained__fig [data-count] { display: inline-block; }
+
+/* ---------- the closing line ---------- */
+.trained .trained__close {
+  position: relative; margin-top: clamp(72px, 9vw, 136px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--rule);
+}
+.trained .trained__quote { margin: 0; font-style: normal; }
+.trained .trained__quote p {
+  max-width: 21em; text-indent: -.42em;
+  font-family: var(--font-display); font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); font-weight: 500; font-stretch: 100%;
+  line-height: 1.14; letter-spacing: -.012em; text-wrap: balance; color: var(--fg);
+}
+.trained .trained__attr {
+  display: flex; align-items: center; gap: 12px; margin-top: var(--s-5); white-space: nowrap;
+  font: 500 var(--fs-micro)/1.3 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-3);
+}
+
+@media (min-width: 760px) and (max-width: 1099px) {
+  .trained .trained__ghead { grid-template-columns: minmax(0, 1fr); }
+  .trained .trained__rcpt { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+}
+@media (max-width: 759px) {
+  .trained .trained__intro { position: static; }
+  .trained .trained__ledger { margin-top: var(--s-4); }
+  .trained .trained__ghead { grid-template-columns: minmax(0, 1fr); }
+  .trained .trained__rcpt { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  .trained .trained__lattice { top: -30%; height: 170%; }
+}
+.trained .trained__attr::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }

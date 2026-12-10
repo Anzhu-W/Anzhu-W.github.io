@@ -1,0 +1,363 @@
+/* hero.css: #hero (T1). Cold open, push through the keyhole, The Cut. DESIGN.md 4.1.
+   Layers inside the sticky stage, back to front: canvas, keyhole overlay, vignette, title block, tags and plate,
+   beat cards, HUD, the flying key. Every selector starts with .hero or #hero. */
+
+.hero { padding-block: 0; background: var(--void); }
+.hero__track { --track: 320svh; }
+.hero__stage { isolation: isolate; background: var(--void); --hero-fs: 100px; --hero-k: 0; }
+
+/* ---------- 1. the canvas ---------- */
+.hero__canvas {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity 400ms var(--ease-out);
+}
+.hero.is-gl .hero__canvas { opacity: 1; }
+html.is-reduced .hero__canvas { transition-duration: var(--dur-fade); }
+
+/* ---------- 2. the keyhole overlay ---------- */
+.hero__iris { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* the dim path is filled by the radial falloff gradient hero.js builds (review DESK-11) */
+.hero__dim { stroke: none; }
+.hero__rim {
+  fill: none; stroke: var(--key-l); stroke-width: 2; stroke-linejoin: round; opacity: 0;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--key) 75%, transparent));
+}
+.hero__ring { fill: none; stroke: var(--frost-3); stroke-width: 1; opacity: 0; }
+html.is-reduced .hero:not(.is-porthole) .hero__iris { display: none; }
+
+/* ---------- 3. vignette ---------- */
+.hero__vignette {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 48%, color-mix(in srgb, var(--void) 35%, transparent) 100%);
+}
+
+/* ---------- 4. the title block ---------- */
+.hero__head {
+  position: absolute; inset: 0; z-index: 3; width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto;
+  container-type: inline-size; pointer-events: none; will-change: opacity, transform;
+}
+.hero__head a, .hero__head button { pointer-events: auto; }
+/* review QA-3: once the block has faded, its links and the drawn word leave the Tab order and the pointer's way, but
+   the h1 (sr-only), the subtitle, the lede and the authors stay in the accessibility tree */
+.hero__head.is-gone, .hero__head.is-gone a, .hero__head.is-gone button { pointer-events: none; }
+.hero__head.is-gone .hero__word, .hero__head.is-gone .hero__btns, .hero__head.is-gone .hero__porthole { visibility: hidden; }
+.hero__venue {
+  position: absolute; top: 104px; left: 0; display: flex; flex-direction: column; gap: 6px;
+  font: 500 var(--fs-micro)/1.35 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-2);
+}
+.hero__venue > span:last-child { color: var(--fg-3); }
+.hero__porthole { display: none; }
+.hero__title {
+  --hero-fs: calc(100cqw / 9.042);
+  position: absolute; left: 0; top: calc(52% - .764 * var(--hero-fs));
+  font-size: var(--hero-fs); line-height: .86;
+}
+.hero__word {
+  display: block; width: max-content; white-space: nowrap; margin-left: -.053em;
+  font-family: var(--font-title); font-weight: 820; font-stretch: 125%; letter-spacing: -.01em; font-kerning: none;
+  color: var(--fg); text-rendering: geometricPrecision;
+}
+.hero__l { display: inline-block; }
+.hero__l--o { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hero__split {
+  --a: 1.1fr; --b: 1fr;
+  position: absolute; left: 0; right: 0; top: calc(52% + .2 * var(--hero-fs) + 18px);
+  --hero-fs: calc(100cqw / 9.042);
+}
+.hero__sub {
+  margin-bottom: 14px; font-family: var(--font-display); font-weight: 600; font-stretch: 100%;
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 2rem); line-height: 1.15; letter-spacing: -.012em; color: var(--fg);
+}
+.hero__lede { max-width: 31em; }
+/* review DESK-11: the lattice glows behind the lede at rest; a soft scrim keeps the lede at 7:1 or better */
+.hero__intro { position: relative; }
+html.js .hero:not(.is-static) .hero__intro::before {
+  content: ""; position: absolute; inset: -48px -72px; z-index: -1; pointer-events: none;
+  background: radial-gradient(farthest-side, color-mix(in srgb, var(--void) 70%, transparent) 55%, transparent);
+}
+.hero__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero__btns .btn { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero__btns .btn--ghost { background: var(--scrim); background: color-mix(in srgb, var(--void) 45%, transparent); }
+.hero__people { justify-self: end; max-width: 31em; padding-top: .4rem; }
+.hero__authors { font-size: var(--fs-small); line-height: 1.6; color: var(--fg); }
+.hero__au { white-space: nowrap; }
+.hero__sep { margin: 0 .15em; color: var(--fg-3); }
+.hero__authors sup, .hero__affils sup { margin-left: .1em; font-size: .7em; color: var(--fg-2); }
+.hero__affils { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; list-style: none; font-size: var(--fs-caption); color: var(--fg-2); }
+.hero__affils sup { margin: 0 .1em 0 0; }
+.hero__mail { width: 1em; height: 1em; margin-left: .3em; vertical-align: -.14em; color: var(--fg-2); }
+.hero__affils .hero__mail { margin: 0 .1em 0 0; }
+
+/* the cold open: letters rise with a 40 ms stagger, then the rest of the block arrives */
+html.js .hero:not(.is-shown):not(.is-open):not(.is-static) .hero__l,
+html.js .hero:not(.is-shown):not(.is-open):not(.is-static) .hero__venue,
+html.js .hero:not(.is-shown):not(.is-open):not(.is-static) .hero__split,
+html.js .hero:not(.is-shown):not(.is-open):not(.is-static) .hero__hint,
+html.js .hero:not(.is-shown):not(.is-open):not(.is-static) .hero__plate { opacity: 0; animation: hero-safe 1ms 4s forwards; }
+/* integration: the hidden block keeps a 0.2% opacity floor (below one 8-bit step, so invisible), so its first paint counts for LCP */
+html.js .hero:not(.is-shown):not(.is-open):not(.is-static) .hero__split { opacity: .002; }
+html.js .hero.is-open:not(.is-shown) .hero__l { animation: hero-rise 1000ms var(--ease-out) calc(120ms + var(--i) * 40ms) both; }
+html.js .hero.is-open:not(.is-shown) .hero__venue { animation: hero-up 800ms var(--ease-out) 380ms both; }
+html.js .hero.is-open:not(.is-shown) .hero__split { animation: hero-up 900ms var(--ease-out) 760ms both; }
+html.js .hero.is-open:not(.is-shown) .hero__plate { animation: hero-fade 900ms var(--ease-out) 1100ms both; }
+html.js .hero.is-open:not(.is-shown) .hero__hint { animation: hero-fade 900ms var(--ease-out) 1400ms both; }
+@keyframes hero-rise {
+  0% { opacity: 0; transform: translateY(.32em) scaleY(1.08); filter: blur(12px); }
+  55% { filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hero-up { from { opacity: .002; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-safe { to { opacity: 1; } }
+
+/* the scroll hint */
+.hero__hint {
+  position: absolute; left: 50%; bottom: 28px; z-index: 6; display: flex; align-items: center; gap: 10px; margin: 0;
+  width: max-content; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font: 500 var(--fs-micro)/1 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-2);
+  transition: opacity var(--dur-fade) var(--ease-out), translate var(--dur-fade) var(--ease-out);
+}
+/* review QA-5 (handoff): eight bobs at most, and none once the reader has left the top, so the page can idle */
+.hero__hint .ico { width: 16px; height: 16px; animation: hero-bob 1.8s var(--ease-inout) 8; }
+.hero__stage.is-past .hero__hint .ico { animation: none; }
+.hero__hint-r { display: none; }
+html.is-reduced .hero__hint-m { display: none; }
+html.is-reduced .hero__hint-r { display: inline; }
+html.is-reduced .hero__hint .ico { animation: none; }
+.hero__stage.is-past .hero__hint { opacity: 0; translate: 0 8px; }
+@keyframes hero-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+
+/* ---------- 5. plate and tags ---------- */
+.hero__plate {
+  position: absolute; top: 98px; right: max(var(--pad), (100% - var(--wrap)) / 2); z-index: 4; margin: 0;
+  padding: 6px 11px; border-radius: var(--r-pill); background: var(--scrim);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 12px; letter-spacing: .08em;  /* review DESK-24.A: frost-3 labels at 12 px */
+}
+.hero__tag {
+  position: absolute; left: 0; top: 0; z-index: 4; margin: 0; padding: 5px 8px 4px; border-radius: var(--r-xs);
+  translate: -50% -100%; opacity: 0; pointer-events: none; white-space: nowrap;
+  background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rule) 80%, transparent);
+  font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2);
+}
+.hero__tag::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: var(--hero-leader, 24px); background: var(--fg-3); opacity: .7;
+}
+
+/* ---------- 6. beat cards ---------- */
+.hero__beats {
+  position: absolute; z-index: 5; left: max(var(--pad), (100% - var(--wrap)) / 2); bottom: 18svh;
+  display: grid; width: min(420px, 34vw); margin: 0; padding: 0; list-style: none;
+}
+.hero__card {
+  position: relative; grid-area: 1 / 1; align-self: end; padding: 20px 22px; border-radius: var(--r);
+  background: var(--scrim); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rule) 75%, transparent), var(--shadow-slate);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity var(--dur-fade) var(--ease-out), transform var(--dur-fade) var(--ease-out);
+}
+.hero__card::before {
+  content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 1px; background: var(--fg-2);
+  transform: scaleX(var(--hero-k)); transform-origin: 0 50%; opacity: .7;
+}
+.hero__card.is-on, .hero__card:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+.hero__ct { margin-bottom: 6px; font-family: var(--font-display); font-weight: 650; font-stretch: 100%; font-size: 1.2rem; line-height: 1.2; letter-spacing: -.01em; color: var(--fg); }
+.hero__cb { font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); }
+.hero__play { margin-top: 16px; }
+@media (pointer: coarse) { .hero__play { min-height: 44px; } }  /* review DESK-24.A */
+.hero__card .hero__rcpt { margin-top: 14px; white-space: normal; text-align: left; }
+
+/* ---------- 7. HUD ---------- */
+.hero__hud {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; gap: 28px;
+  padding: 0 max(var(--pad), (100% - var(--wrap)) / 2);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rule) 70%, transparent);
+  opacity: 0; transition: opacity var(--dur-fade) var(--ease-out);
+}
+.hero__stage.is-past .hero__hud { opacity: 1; }
+.hero__ro { display: grid; flex: 1; min-width: 0; margin: 0; }
+/* review DESK-13.A: readouts swap in sequence (out: lift away in 140 ms; in: rise in 220 ms after 100 ms) */
+.hero__ros {
+  grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(.18em);
+  transition: opacity 140ms var(--ease-lift), transform 140ms var(--ease-lift);
+}
+.hero__ros.is-out { transform: translateY(-.18em); }
+.hero__ros.is-on { opacity: 1; transform: none; transition: opacity 220ms var(--ease-out) 100ms, transform 220ms var(--ease-out) 100ms; }
+html.is-reduced .hero__ros { transform: none; transition: opacity 90ms linear; }
+html.is-reduced .hero__ros.is-on { transition: opacity 110ms linear 90ms; }
+.hero__ro-long { white-space: nowrap; }
+.hero__nc { text-transform: none; letter-spacing: .04em; color: var(--fg); }
+.hero__ros [data-slot] { color: var(--fg); }
+.hero__ros sup { font-size: .75em; }
+.hero__nw { white-space: nowrap; }
+.hero__histo { flex: none; opacity: 0; transition: opacity var(--dur-fade) var(--ease-out); }
+.hero__hcv { display: block; width: 220px; height: 40px; }
+.hero__stage[data-beat="2"] .hero__histo, .hero__stage[data-beat="3"] .hero__histo { opacity: 1; }
+.hero__outs { display: flex; flex: none; align-items: center; gap: 12px; transition: opacity var(--dur-fade) var(--ease-out); }
+.hero__olab { color: var(--fg-3); font-size: 12px; letter-spacing: .08em; }
+.hero__ocv { display: block; width: 120px; height: 32px; }
+
+/* ---------- 8. the key tray and the key ---------- */
+.hero__tray {
+  position: absolute; left: 0; top: 0; z-index: 6; width: 240px; height: 80px; opacity: 0; visibility: hidden; pointer-events: none;
+}
+.hero__tray::before {
+  --c: color-mix(in srgb, var(--fg-3) 80%, transparent);
+  content: ""; position: absolute; inset: -18px -22px -16px -20px; border-radius: var(--r);
+  background:
+    linear-gradient(var(--c) 0 0) left top / 12px 1.5px, linear-gradient(var(--c) 0 0) left top / 1.5px 12px,
+    linear-gradient(var(--c) 0 0) right top / 12px 1.5px, linear-gradient(var(--c) 0 0) right top / 1.5px 12px,
+    linear-gradient(var(--c) 0 0) left bottom / 12px 1.5px, linear-gradient(var(--c) 0 0) left bottom / 1.5px 12px,
+    linear-gradient(var(--c) 0 0) right bottom / 12px 1.5px, linear-gradient(var(--c) 0 0) right bottom / 1.5px 12px,
+    transparent;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rule) 45%, transparent);
+}
+.hero__key {
+  --hero-outline: 0; --hero-solid: 0;
+  position: absolute; left: 0; top: 0; z-index: 7; width: 240px; height: 80px; transform-origin: 0 0;
+  color: var(--key); opacity: 0; visibility: hidden; will-change: transform;
+  transition: opacity var(--dur-fade) var(--ease-out), visibility var(--dur-fade);
+}
+.hero__key.is-flying { transition: none; }
+.hero__keysvg {
+  display: block; width: 240px; height: 80px; overflow: visible;
+  filter: drop-shadow(0 0 calc(16px * var(--hero-solid)) color-mix(in srgb, var(--key) 55%, transparent));
+}
+.hero__key .cl-key__bow, .hero__key .cl-key__blade {
+  fill-opacity: calc(.1 + .9 * var(--hero-solid)); stroke: var(--key-l); stroke-width: 1;
+  stroke-opacity: calc(.9 * var(--hero-outline) * (1 - var(--hero-solid))); stroke-dasharray: 3 3;
+}
+
+/* ---------- reduced motion ---------- */
+html.is-reduced .hero__track { --track: 220svh; }
+html.is-reduced .hero__head { will-change: auto; transition: opacity var(--dur-fade) linear; }
+
+/* ---------- the composed stills used for the posters and og.png ---------- */
+.hero.is-composed .hero__hint, .hero.is-composed .hero__tag { display: none; }
+
+/* ---------- tablet ---------- */
+/* integration: below 1366 px the left column is too narrow for the four buttons in one row, and on short desktop
+   screens (1280 x 720/800, 1366 x 768, 1100 x 700) the block ran into the hint and past the stage bottom */
+@media (min-width: 1100px) and (max-width: 1365px) {
+  .hero__btns { gap: 6px; }
+  .hero__btns .btn { padding: 0 12px; gap: 7px; font-size: .875rem; }
+}
+@media (min-width: 1100px) and (max-height: 820px) {
+  .hero__sub { margin-bottom: 8px; }
+  .hero__lede { font-size: 1.0625rem; line-height: 1.5; }
+  .hero__btns { margin-top: 16px; }
+  .hero__hint { bottom: 16px; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .hero__split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hero__people { justify-self: start; padding-top: 0; }
+  .hero__beats { width: min(420px, 46vw); bottom: calc(44px + 6svh); }
+  .hero__hud { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: 8px; }
+  .hero__histo, .hero__outs { grid-area: 1 / 2; justify-self: end; }
+  .hero__hcv { width: 140px; height: 32px; }
+  .hero__stage[data-beat="2"] .hero__outs, .hero__stage[data-beat="3"] .hero__outs { opacity: 0; }
+  .hero__plate { transition: opacity var(--dur-fade) var(--ease-out); }
+  .hero__stage:not(.is-clear) .hero__plate { opacity: 0; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 759px) {
+  .hero__track { --track: 280svh; }
+  .hero__head { display: flex; flex-direction: column; padding-top: calc(var(--nav-h) + 14px); }
+  .hero__venue { position: static; gap: 4px; font-size: 11px; letter-spacing: .1em; }
+  .hero__venue > span:last-child { color: var(--fg-2); }  /* 11 px labels are never frost-3 (review DESK-24.A) */
+  .hero__porthole { display: block; flex: none; align-self: center; width: 132px; height: 132px; margin: 14px 0 16px; }
+  .hero__title { position: relative; top: auto; }
+  .hero__split { position: relative; top: auto; margin-top: 18px; gap: 18px; }
+  .hero__sub { margin-bottom: 8px; font-size: 1.3rem; }
+  .hero__lede { font-size: 1.0625rem; line-height: 1.5; }
+  .hero__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .hero__btns .btn { padding: 0 12px; font-size: .875rem; }
+  .hero__people { justify-self: start; padding-top: 0; }
+  .hero__authors { font-size: .875rem; line-height: 1.55; }
+  .hero__affils { gap: 2px 14px; margin-top: 8px; font-size: .8125rem; }
+  .hero__hint { bottom: 18px; max-width: calc(100% - 2 * var(--pad)); white-space: normal; text-align: center; line-height: 1.5; }
+  /* review MOB-3: the plate sits top left under the nav, never against the screen edge; the tags are not drawn on
+     phones (card 3 says the first and last layers are never touched) */
+  .hero__plate {
+    top: calc(var(--nav-h) + 8px); right: var(--pad); left: var(--pad); bottom: auto; width: fit-content;
+    max-width: calc(100% - 2 * var(--pad)); padding: 6px 12px; border-radius: var(--r);
+    font-size: 11px; letter-spacing: .08em; color: var(--fg-2); transition: opacity var(--dur-fade) var(--ease-out);
+  }
+  .hero__stage:not(.is-clear) .hero__plate { opacity: 0; }
+  .hero__tag { display: none; }
+  /* review MOB-4: the HUD waits until the title block has gone (p .22), so it never slides over the authors */
+  .hero__stage:not(.is-hud) .hero__hud { opacity: 0; }
+  /* while the key flies up to the docked chip (POCKET), the plate steps down above the HUD, out of its path */
+  .hero__stage[data-beat="6"] .hero__plate { top: auto; bottom: 76px; animation: hero-fade 300ms var(--ease-out); }
+  .hero__beats { left: var(--pad); right: var(--pad); width: auto; bottom: 76px; }
+  .hero__card { padding: 16px 18px; }
+  .hero__ct { font-size: 1.1rem; }
+  .hero__hud {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; min-height: 64px; padding-block: 8px;
+    font-size: 11px; letter-spacing: .08em;
+  }
+  .hero__histo, .hero__outs { grid-area: 1 / 2; justify-self: end; }
+  .hero__hcv { width: 96px; height: 30px; }
+  .hero__ocv { width: 80px; height: 30px; }
+  .hero__olab { display: none; }
+  .hero__ro-long { display: none; }
+  .hero__stage[data-beat="2"] .hero__outs, .hero__stage[data-beat="3"] .hero__outs { opacity: 0; }
+}
+/* review MOB-4: short phones (iPhone SE, Safari with toolbars, small Android): the block fits the 100svh stage */
+@media (max-width: 759px) and (max-height: 760px) {
+  .hero__head { padding-top: calc(var(--nav-h) + 6px); }
+  .hero__porthole { width: min(132px, 14svh); height: min(132px, 14svh); margin: 6px 0 8px; }
+  .hero__venue > span:last-child { display: none; }
+  .hero__split { margin-top: 12px; gap: 12px; }
+  .hero__sub { margin-bottom: 4px; font-size: 1.2rem; }
+  .hero__lede { font-size: var(--fs-body); line-height: 1.42; }
+  .hero__btns { grid-auto-rows: 44px; gap: 6px; margin-top: 12px; }
+  .hero__btns .btn { min-height: 44px; }
+  .hero__authors { line-height: 1.45; }
+  .hero__affils { margin-top: 4px; }
+  .hero__hint { display: none; }
+}
+@media (max-width: 759px) and (max-height: 650px) {
+  .hero__porthole { display: none; }
+}
+
+/* ---------- without JavaScript, and the static fallback (identical) ---------- */
+.hero__fig { display: none; }
+html.no-js .hero, .hero.is-static { padding-bottom: var(--section-y); }
+.hero.is-static .hero__track { height: auto; }
+.hero.is-static .hero__stage { position: relative; height: auto; overflow: visible; }
+html.no-js .hero__head, .hero.is-static .hero__head { position: relative; inset: auto; padding-top: calc(var(--nav-h) + 64px); will-change: auto; opacity: 1 !important; transform: none !important; visibility: visible !important; }
+html.no-js .hero__venue, .hero.is-static .hero__venue { position: static; margin-bottom: clamp(40px, 8vw, 96px); }
+html.no-js .hero__title, .hero.is-static .hero__title { position: static; }
+html.no-js .hero__split, .hero.is-static .hero__split { position: static; margin-top: clamp(28px, 4vw, 44px); }
+html.no-js .hero__vignette, .hero.is-static .hero__vignette { display: none; }
+.hero.is-static .js-only { display: none !important; }
+.hero.is-static .hero__l--o { -webkit-mask-image: none !important; mask-image: none !important; }
+html.no-js .hero__fig, html.js .hero.is-static .hero__fig { display: block !important; width: min(100% - 2 * var(--pad), var(--wrap)); margin: clamp(48px, 7vw, 88px) auto 0; }
+.hero__poster { width: 100%; height: auto; border-radius: var(--r-lg); background: var(--vault-2); box-shadow: inset 0 0 0 1px var(--rule); }
+.hero__fig .plate { margin: 14px 0 0; }
+html.no-js .hero__beats, .hero.is-static .hero__beats {
+  position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+  width: min(100% - 2 * var(--pad), var(--wrap)); margin: clamp(40px, 6vw, 72px) auto 0; counter-reset: hero-step;
+}
+html.no-js .hero__card, .hero.is-static .hero__card {
+  grid-area: auto; align-self: stretch; opacity: 1; transform: none; pointer-events: auto;
+  background: var(--vault-2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--rule);
+}
+html.no-js .hero__card::before, .hero.is-static .hero__card::before { display: none; }
+
+/* ---------- print ---------- */
+@media print {
+  .hero__head { position: relative !important; inset: auto !important; opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  .hero__venue, .hero__title, .hero__split { position: static !important; }
+  .hero__fig { display: block !important; margin-top: 24px; }
+  .hero__beats { position: static !important; display: block !important; width: auto !important; }
+  .hero__card { opacity: 1 !important; transform: none !important; margin-top: 10px; }
+  .hero__iris, .hero__vignette, .hero__key, .hero__plate, .hero__tag, .hero__hint { display: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hero__card, .hero__plate, .hero__tag, .hero__btns .btn { background: var(--vault-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

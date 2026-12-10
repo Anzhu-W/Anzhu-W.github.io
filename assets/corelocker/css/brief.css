@@ -1,0 +1,52 @@
+/* brief.css: #brief (T1). In brief: five cards. DESIGN.md 4.2. */
+
+.brief__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-bottom: clamp(32px, 4.2vw, 56px); }
+.brief__kicker { margin-bottom: 0; }
+.brief__h2 { max-width: none; font-size: var(--fs-h3); font-weight: 600; line-height: 1.15; letter-spacing: -.008em; }
+
+.brief__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.brief__card {
+  --brief-x: 50%; --brief-y: 0%;
+  position: relative; display: flex; flex-direction: column; padding: 24px; overflow: hidden;
+  border: 1px solid var(--rule); border-radius: var(--r); background: var(--bg-2);
+  container-type: inline-size;
+  transition: border-color var(--dur-ui) var(--ease-out), opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: 0s, calc(var(--rv-d, 0) * 80ms), calc(var(--rv-d, 0) * 80ms);
+}
+/* a soft light that follows the pointer across the card (decoration only) */
+.brief__card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(240px circle at var(--brief-x) var(--brief-y), color-mix(in srgb, var(--fg) 7%, transparent), transparent 70%);
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+.brief__card:hover { border-color: color-mix(in srgb, var(--fg-3) 70%, var(--rule)); }
+.brief__card:hover::before { opacity: 1; }
+.brief__ico { position: absolute; top: 22px; right: 22px; display: flex; color: var(--fg-3); }
+.brief__ico .ico { width: 22px; height: 22px; }
+.brief__ico--rust { color: var(--c-rust); }
+.brief__ico--key { top: 26px; right: 20px; color: var(--key); }
+.brief__ico--key .cl-key { display: block; width: 48px; height: 16px; }
+.brief__word {
+  margin: 30px 0 16px; font-family: var(--font-display); font-weight: 800; font-stretch: 112%;
+  font-size: min(clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem), 100cqi / 4.5);
+  line-height: .95; letter-spacing: -.022em; font-variant-numeric: lining-nums tabular-nums; color: var(--fg);
+}
+.brief__body { font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); }
+/* review DESK-22: the receipts sit on the card bottoms in one line */
+.brief__foot { margin-top: auto; padding-top: 20px; align-self: flex-start; }
+.brief__foot .rcpt { white-space: normal; text-align: left; letter-spacing: .06em; }
+
+@media (min-width: 760px) and (max-width: 1099px) {
+  .brief__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .brief__card { grid-column: span 2; }
+  .brief__card:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (max-width: 759px) {
+  .brief__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .brief__card { padding: 22px 20px; }
+  .brief__word { margin-top: 8px; font-size: 2.4rem; }
+  .brief__ico { top: 24px; right: 20px; }
+}
+@media (forced-colors: active) {
+  .brief__card::before { display: none; }
+}

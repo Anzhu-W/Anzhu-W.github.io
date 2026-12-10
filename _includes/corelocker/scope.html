@@ -1,0 +1,55 @@
+<section id="scope" class="cl-section scope" data-tone="tint" data-chapter="6" aria-labelledby="scope-title">
+  <div class="tone-bridge" data-from="vault" data-to="tint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="scope__head">
+      <p class="kicker">Notes on scope</p>
+      <h2 class="h2" id="scope-title">What the paper does and does not claim.</h2>
+    </div>
+    <ol class="scope__notes">
+      <li class="scope__note rv" data-d="0">
+        <span class="scope__num" aria-hidden="true">01</span>
+        <p class="scope__text">No key sizes in bytes, extraction times or restoration times are reported. Efficiency is argued qualitatively: lightweight, data-agnostic and retraining-free.</p><!-- p.2, p.13 -->
+        <button class="rcpt" type="button" data-src="p2 p13">p.2, p.13</button>
+      </li>
+      <li class="scope__note rv" data-d="1">
+        <span class="scope__num" aria-hidden="true">02</span>
+        <p class="scope__text">Storing and revoking the key is left to hardware-assisted or TEE-based management.</p><!-- p.3 -->
+        <button class="rcpt" type="button" data-src="p3">p.3</button>
+      </li>
+      <li class="scope__note rv" data-d="0">
+        <span class="scope__num" aria-hidden="true">03</span>
+        <p class="scope__text">The bounds contain universal constants. Mapping a ratio to a utility level means estimating them from a few trial extractions.</p><!-- p.11 to 12 -->
+        <button class="rcpt" type="button" data-src="p11 p12">p.11 to 12</button>
+      </li>
+      <li class="scope__note rv" data-d="1">
+        <span class="scope__num" aria-hidden="true">04</span>
+        <p class="scope__text">Fine-tuning does recover some accuracy, up to 29.52 points with 10% of the training data, and more with more data.</p><!-- Table 2, p.12 -->
+        <button class="rcpt" type="button" data-src="t2">Table 2 · p.12</button>
+      </li>
+      <li class="scope__note rv" data-d="0">
+        <span class="scope__num" aria-hidden="true">05</span>
+        <p class="scope__text">The lower bound can fail if extracted weights cancel each other out, which the paper calls rare in practice.</p><!-- p.8 -->
+        <button class="rcpt" type="button" data-src="p8 thm2">p.8</button>
+      </li>
+      <li class="scope__note rv" data-d="1">
+        <span class="scope__num" aria-hidden="true">06</span>
+        <p class="scope__text">Figure 6’s random curves end lower than Table 1’s five-trial averages, most visibly on CIFAR-100. Headline random numbers on this page come from Table 1.</p><!-- p.11 -->
+        <button class="rcpt" type="button" data-src="fig6 t1">p.11</button>
+      </li>
+    </ol>
+    <div class="scope__draw rv" id="scope-drawings">
+      <span class="scope__num scope__num--draw" aria-hidden="true">07</span>
+      <div class="scope__draw-body">
+        <h3 class="h3 scope__draw-title">About the drawings</h3>
+        <p class="scope__text">The glowing networks are illustrations. Where their brightness follows a paper number, the plate says which. The bench specimen is a real network trained for this page; its numbers are marked toy and are not the paper’s. Every other number is printed in the paper (paper), read from one of its figures (figure), computed by us from its numbers (derived), or a property of a drawing (drawing), and its chip or plate says which.</p>
+        <ul class="scope__kinds" aria-label="The five kinds of number on this page">
+          <li class="plate" data-kind="paper">paper</li>
+          <li class="plate" data-kind="figure">figure</li>
+          <li class="plate" data-kind="derived">derived</li>
+          <li class="plate" data-kind="toy">toy</li>
+          <li class="plate" data-kind="drawing">drawing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

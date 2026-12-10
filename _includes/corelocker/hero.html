@@ -1,0 +1,108 @@
+<section id="hero" class="cl-section hero" data-tone="void" data-chapter="0" aria-labelledby="hero-title">
+  <div class="track hero__track">
+    <div class="track__stage hero__stage" data-beat="0">
+      <canvas class="hero__canvas js-only" aria-hidden="true"></canvas>
+      <svg class="hero__iris js-only" aria-hidden="true" focusable="false"></svg>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="hero__head">
+        <!-- p.1 running header; city and dates from Crossref -->
+        <p class="hero__venue"><span>IEEE Symposium on Security and Privacy 2024</span> <span>San Francisco · 19 to 23 May 2024</span></p>
+        <div class="hero__porthole js-only" aria-hidden="true"></div>
+        <h1 class="hero__title" id="hero-title"><span class="hero__word" aria-hidden="true">CORELOCKER</span><span class="sr-only">CoreLocker</span></h1>
+        <div class="split hero__split">
+          <div class="hero__intro">
+            <p class="hero__sub">Neuron-level Usage Control</p><!-- p.1 -->
+            <!-- abstract p.1; contributions p.2 ("with a mere 0.05 extraction ratio ... random guessing"); Table 1 p.11; "fully restored after authorization" p.2 -->
+            <p class="lede hero__lede">CoreLocker locks a trained neural network with a key cut from its own core. Take out a small core of its most important weights and the model drops to random guessing. Put them back and the full model returns.</p>
+            <p class="hero__btns">
+              <a class="btn btn--primary" href="/assets/files/SP24CoreLocker.pdf"><svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#doc"></use></svg>Paper</a>
+              <a class="btn btn--ghost" href="https://doi.org/10.1109/SP54263.2024.00233">IEEE Xplore<svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#arrow-ne"></use></svg></a>
+              <a class="btn btn--ghost" href="/assets/others/updated_version.pdf"><svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#slides"></use></svg>Slides (PDF, 16 MB)</a>
+              <a class="btn btn--ghost" href="#paper"><svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#quote"></use></svg>Cite</a>
+            </p>
+          </div>
+          <div class="hero__people">
+            <!-- p.1 -->
+            <p class="hero__authors"><span class="hero__au">Zihan Wang<sup>†‡</sup></span> <span class="hero__sep" aria-hidden="true">·</span> <span class="hero__au">Zhongkui Ma<sup>†</sup></span> <span class="hero__sep" aria-hidden="true">·</span> <span class="hero__au">Xinguo Feng<sup>†</sup></span> <span class="hero__sep" aria-hidden="true">·</span> <span class="hero__au">Ruoxi Sun<sup>‡</sup></span> <span class="hero__sep" aria-hidden="true">·</span> <span class="hero__au">Hu Wang<sup>§</sup></span> <span class="hero__sep" aria-hidden="true">·</span> <span class="hero__au">Minhui Xue<sup>‡</sup></span> <span class="hero__sep" aria-hidden="true">·</span> <span class="hero__au">Guangdong Bai<sup>†</sup><svg class="ico hero__mail" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#mail"></use></svg><span class="sr-only">corresponding author</span></span></p>
+            <ul class="hero__affils">
+              <li><sup>†</sup> The University of Queensland</li>
+              <li><sup>‡</sup> CSIRO’s Data61</li>
+              <li><sup>§</sup> The University of Adelaide</li>
+              <li><svg class="ico hero__mail" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#mail"></use></svg> Corresponding author</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero__fig">
+        <picture>
+          <source media="(max-width: 759px)" srcset="/assets/corelocker/img/hero-poster-m.webp" width="780" height="1400">
+          <img class="hero__poster" src="/assets/corelocker/img/hero-poster.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A glowing neural network seen through a keyhole. Its brightest connections have been lifted out in magenta to form a key, and the rest of the network has turned grey.">
+        </picture>
+        <figcaption class="plate" data-kind="drawing">drawing · illustrative network · accuracy from Table 1, p.11</figcaption>
+      </figure>
+
+      <p class="hero__hint js-only" aria-hidden="true"><span class="hero__hint-m">Scroll to cut the key</span><span class="hero__hint-r">Scroll down to see the key cut in three frames</span><svg class="ico" focusable="false"><use href="/assets/corelocker/img/icons.svg#arrow-down"></use></svg></p>
+      <p class="plate hero__plate js-only" data-kind="drawing">drawing · illustrative network · accuracy from Table 1, p.11</p>
+      <p class="hero__tag hero__tag--in js-only" aria-hidden="true">Never touched</p>
+      <p class="hero__tag hero__tag--out js-only" aria-hidden="true">Never touched</p>
+
+      <ol class="hero__beats" aria-label="The extraction, step by step">
+        <li class="hero__card" data-beat="1">
+          <p class="hero__ct">A trained network</p>
+          <p class="hero__cb">Each line is one weight. The brighter the line, the larger the weight.</p>
+          <button class="btn btn--sm btn--ghost hero__play js-only" type="button"><svg class="ico btn__ico" aria-hidden="true" focusable="false"><use href="/assets/corelocker/img/icons.svg#play"></use></svg>Play the extraction</button>
+        </li>
+        <li class="hero__card" data-beat="2">
+          <p class="hero__ct">Rank</p>
+          <!-- p.4, p.5 -->
+          <p class="hero__cb">CoreLocker ranks every weight by how much it matters: by its size, or by the scaling factor that batch normalization learned for its neuron.</p>
+        </li>
+        <li class="hero__card" data-beat="3">
+          <p class="hero__ct">Select</p>
+          <!-- Definition 1 p.4; ratio 0.05 Table 1 p.11; p.4 -->
+          <p class="hero__cb">The top of the ranking becomes the access key. Here it is the largest 5% of the weights between hidden layers. The first and last layers are never touched.</p>
+        </li>
+        <li class="hero__card" data-beat="4">
+          <p class="hero__ct">Extract</p>
+          <!-- p.4 -->
+          <p class="hero__cb">The key is zeroed out of the model and kept by its owner. The network keeps its shape. Only its strongest connections are gone.</p>
+        </li>
+        <li class="hero__card" data-beat="5">
+          <p class="hero__ct">Locked</p>
+          <!-- Theorem 1 and its remark p.7 to 8 (f* tends to the constant f0, p.3); Table 1 p.11, ℓ1 row -->
+          <p class="hero__cb">Without its core, the network drifts toward a single constant answer (Theorem 1). On ResNet-164 for CIFAR-10, accuracy falls from 94.71% to 10.01%: random guessing among ten classes.</p>
+          <button class="rcpt hero__rcpt" type="button" data-src="thm1 t1">Theorem 1 · p.7, Table 1 · p.11</button>
+        </li>
+      </ol>
+
+      <div class="hero__hud hud js-only" aria-hidden="true">
+        <p class="hero__ro">
+          <span class="hero__ros is-on" data-ro="0"><span class="hero__ro-long">Original model · </span><span class="hero__nw">Accuracy <span data-slot="acc0">94.71%</span></span> · <span class="hero__nw">ResNet-164, CIFAR-10</span></span>
+          <span class="hero__ros" data-ro="1">Ranking every weight by size</span>
+          <span class="hero__ros" data-ro="2">Top 5% selected · <span data-slot="n">692</span> of <span data-slot="N">13,824</span> hidden weights in this drawing</span>
+          <span class="hero__ros" data-ro="3">Access key · <span data-slot="n">692</span> weights in this drawing</span>
+          <span class="hero__ros" data-ro="4">Locked · <span class="hero__nw">Accuracy <span data-slot="acc1">10.01%</span></span> · <span class="hero__nw">random guessing</span></span>
+          <span class="hero__ros" data-ro="5">Key out · Model locked</span>
+        </p>
+        <div class="hero__histo"><canvas class="hero__hcv" width="220" height="40" aria-hidden="true"></canvas></div>
+        <div class="hero__outs"><span class="hero__olab">Outputs</span><canvas class="hero__ocv" width="120" height="32" aria-hidden="true"></canvas></div>
+      </div>
+
+      <div class="hero__tray js-only" aria-hidden="true"></div>
+      <div class="hero__key js-only" aria-hidden="true"><svg class="hero__keysvg" viewBox="0 0 240 80" width="240" height="80" focusable="false"></svg></div>
+
+      <div class="sr-only">
+        <p>What the animation shows.</p>
+        <ol>
+          <li>A trained network drawn as glowing layers of neurons joined by weights.</li>
+          <li>Every weight is ranked by its magnitude.</li>
+          <li>The largest 5% of the weights between hidden layers are selected in magenta.</li>
+          <li>They are lifted out and form a key; dashed outlines remain where they were.</li>
+          <li>The network turns grey and its outputs stop changing: the model is locked.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

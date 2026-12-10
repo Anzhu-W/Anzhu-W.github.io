@@ -1,0 +1,215 @@
+/* insight.css: #insight, Chapter IV "Locked": the weight ruler and the Filter Wall (ticket T3, DESIGN.md 4.7).
+   Every selector starts with .insight or #insight; keyframes insight-*; local properties --insight-*. */
+
+.insight { padding-top: clamp(88px, 10vw, 150px); }
+.insight .chapter { margin-bottom: clamp(40px, 6vw, 88px); }
+.insight__lead { align-items: center; }
+.insight__copy .h2 { margin-bottom: var(--s-6); }
+.insight__p { max-width: var(--measure); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); }
+.insight__p + .insight__p { margin-top: 1em; }
+.insight__copy .insight__p:first-of-type { color: var(--fg); }
+
+/* ---------- the weight ruler ---------- */
+.insight__ruler { --insight-scan: 600ms; padding: 24px 24px 22px; }
+.insight__rulerhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 22px; }
+.insight__rulerhead .plate { margin: 0; }
+.insight__rulerbox { position: relative; padding: 34px 0 18px; }
+.insight__rulersvg { width: 100%; height: auto; overflow: visible; clip-path: inset(-30px -4px); transition: clip-path var(--dur-reveal) var(--ease-out); }
+html.js .insight__ruler.is-pre .insight__rulersvg { clip-path: inset(-30px 100% -30px -4px); transition: none; }
+.insight__small, .insight__mid { fill: url(#insight-grad); }
+.insight__ghost { fill: var(--fg-3); opacity: 0; transition: opacity var(--dur-fade) var(--ease-out); }
+.insight__small { clip-path: inset(0 0 0 0); transition: clip-path calc(var(--insight-scan) * .9) linear; }
+.insight__grad-a { stop-color: var(--c-steel); }
+.insight__grad-b { stop-color: var(--steel); stop-opacity: .55; }
+.insight__key { fill: var(--c-steel); transition: fill var(--dur-data) var(--ease-out); }
+.insight__keyglow { fill: var(--key); opacity: 0; transition: opacity var(--dur-data) var(--ease-out); }
+.insight__keyg { transform: none; transition: transform 600ms var(--ease-snap), filter var(--dur-data) var(--ease-out); }
+html.is-reduced .insight__keyg { transition: none; }
+.insight__axis { fill: none; stroke: var(--rule); stroke-width: 1; }
+.insight__ticks { fill: none; stroke: var(--fg-3); stroke-width: 1; }
+.insight__scan { fill: none; stroke: var(--fg); stroke-width: 1.5; opacity: 0; }
+
+/* pruning: the smallest 90% fall away left to right behind a scan line */
+.insight__ruler[data-state="pruning"] .insight__small { clip-path: inset(0 0 0 100%); }
+.insight__ruler[data-state="pruning"] .insight__ghost { opacity: .25; }
+.insight__ruler.is-reset .insight__small { clip-path: inset(0 100% 0 0); transition: none; }
+/* CoreLocker: the largest 5% light up, lift and glow (the key) */
+.insight__ruler[data-state="corelocker"] .insight__key { fill: var(--key); }
+.insight__ruler[data-state="corelocker"] .insight__keyglow { opacity: .7; }
+.insight__ruler[data-state="corelocker"] .insight__keyg { transform: translateY(-12px); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--key) 50%, transparent)); }
+html.js:not(.is-reduced) .insight__ruler.is-cutting .insight__keyg { transition-delay: calc(var(--insight-scan) * .95 + 180ms); }
+html.js:not(.is-reduced) .insight__ruler.is-cutting .insight__key { animation: insight-flash 400ms linear calc(var(--insight-scan) * .95) both; }
+html.js:not(.is-reduced) .insight__ruler.is-cutting .insight__keyglow { transition-delay: calc(var(--insight-scan) * .95); }
+html.js:not(.is-reduced) .insight__ruler.is-scan .insight__scan { animation: insight-scan var(--insight-scan) linear both; }
+@keyframes insight-scan {
+  0% { transform: translateX(0); opacity: 0; }
+  8% { opacity: .9; }
+  88% { opacity: .9; }
+  100% { transform: translateX(800px); opacity: 0; }
+}
+@keyframes insight-flash {
+  0% { fill: var(--c-steel); }
+  2%, 45% { fill: var(--key-l); }
+  100% { fill: var(--key); }
+}
+
+/* brackets and end labels (drawing counts: 90% and 5% of the 400 bars) */
+.insight__bracket {
+  position: absolute; top: 0; height: 12px; border: 1px solid currentColor; border-bottom: 0; border-radius: 3px 3px 0 0;
+  font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  opacity: 0; transform: translateY(6px); transition: opacity var(--dur-fade) var(--ease-out), transform var(--dur-fade) var(--ease-out);
+}
+.insight__bracket > span { position: absolute; bottom: calc(100% + 7px); }
+.insight__bracket--prune { left: 0; width: 90%; top: 24%; color: var(--fg-3); border-style: dashed; }
+.insight__bracket--prune > span { left: 50%; transform: translateX(-50%); }
+.insight__bracket--key { left: 95%; width: 5%; color: var(--c-key); }
+.insight__bracket--key > span { right: 0; }
+.insight__ruler[data-state="pruning"] .insight__bracket--prune,
+.insight__ruler[data-state="corelocker"] .insight__bracket--key { opacity: 1; transform: none; transition-delay: calc(var(--insight-scan) * .9); }
+.insight__end { position: absolute; bottom: 0; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
+.insight__end--l { left: 0; }
+.insight__nc { text-transform: none; }   /* |w| stays lower case: |W| is the weight matrix */
+.insight__end--r { right: 0; }
+
+.insight__rulercap { display: grid; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.insight__rulercap > p { grid-area: 1 / 1; max-width: 46em; transition: opacity var(--dur-fade) var(--ease-out); }
+.insight__capk { display: none; }
+html.js .insight__ruler[data-state="pruning"] .insight__rulercap > p[data-for="corelocker"],
+html.js .insight__ruler:not([data-state="pruning"]) .insight__rulercap > p[data-for="pruning"] { opacity: 0; visibility: hidden; }
+html.no-js .insight__rulercap, .insight.is-static .insight__rulercap { display: block; }
+html.no-js .insight__rulercap > p + p, .insight.is-static .insight__rulercap > p + p { margin-top: 8px; }
+html.no-js .insight__capk, .insight.is-static .insight__capk { display: inline; font-weight: 600; color: var(--fg); }
+
+/* ---------- Sixty-four filters ---------- */
+.insight__fhead { align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.insight__fhead .h3 { margin-bottom: var(--s-4); }
+.insight__quote { margin: 0; padding-left: 20px; border-left: 1.5px solid var(--rule); }
+.insight__quote > p { font: italic 400 clamp(1.15rem, 1rem + .8vw, 1.5rem)/1.4 var(--font-text); color: var(--fg); text-wrap: balance; }
+.insight__attr { display: flex; align-items: center; gap: 12px; margin-top: 14px; font: 500 var(--fs-micro)/1 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-3); }
+
+.insight__wallfig { padding: 28px; }
+.insight__wallhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 8px; }
+.insight__wallhead .plate { margin: 0; }
+.insight__walllayout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.insight__wallfig[data-show-robin="false"] .insight__walllayout { grid-template-columns: minmax(0, 1fr); }
+.insight__wallfig[data-show-robin="false"] .insight__media { display: none; }
+
+.insight__wall {
+  --insight-cols: 16; --insight-gap: 6px;
+  position: relative; display: grid; grid-template-columns: repeat(var(--insight-cols), minmax(0, 1fr)); gap: var(--insight-gap);
+  max-width: calc(16 * 44px + 15 * 6px); padding: 34px 0 34px;
+}
+.insight__cell { position: relative; z-index: 1; aspect-ratio: 1; }
+.insight .tile { display: block; width: 100%; height: 100%; border-radius: 3px; cursor: default; }
+.insight .tile__face {
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  width: 100%; height: 100%; overflow: hidden; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--void) 35%, transparent);
+  transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out);
+}
+.insight .tile__face > i { display: block; }
+.insight__cell:hover, .insight__cell:focus-within { z-index: 4; }
+.insight .tile:hover .tile__face, .insight .tile:focus-visible .tile__face { transform: scale(2); box-shadow: var(--shadow-tip), 0 0 0 1px var(--fg-3); }
+.insight .tile:focus-visible { outline-offset: 3px; }
+.insight__cell.is-flying { z-index: 3; }
+.insight__cell.is-flying .tile__face { box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--void) 80%, transparent); }
+
+/* the highest and lowest bands (never magenta: fidelity rule 12) */
+.insight__band {
+  position: absolute; inset: -5px; z-index: 2; border-radius: 7px; pointer-events: none;
+  grid-column: 1 / -1; opacity: 0; clip-path: inset(0 100% 0 0);
+  transition: opacity var(--dur-fade) var(--ease-out), clip-path var(--dur-data) var(--ease-out);
+}
+.insight__band--top { grid-row: 1 / span 1; box-shadow: 0 0 0 1.5px var(--fg); }
+.insight__band--bot { grid-row: 4 / span 1; box-shadow: 0 0 0 1.5px var(--fg-3); }
+.insight__wallfig[data-sorted="true"] .insight__band { opacity: 1; clip-path: inset(-40px -2px); }
+.insight__wallfig[data-sorted="true"] .insight__band--bot { transition-delay: 120ms; }
+.insight__tag {
+  position: absolute; left: 0; white-space: nowrap;
+  font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.insight__band--top .insight__tag { bottom: calc(100% + 10px); color: var(--fg); }
+.insight__band--bot .insight__tag { top: calc(100% + 10px); color: var(--fg-3); }
+
+.insight__note { display: flex; gap: 12px; align-items: flex-start; max-width: 40em; margin-top: 4px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--bg-3); font-size: var(--fs-small); line-height: 1.5; color: var(--fg); }
+.insight__note .ico { margin-top: 1px; color: var(--fg-2); }
+
+.insight__steps { margin-top: clamp(24px, 3vw, 36px); }
+.insight__stepshead { margin-bottom: 12px; font: 600 var(--fs-small)/1.4 var(--font-display); font-stretch: 100%; color: var(--fg); }
+.insight__ol { list-style: none; }
+.insight__ol > li {
+  position: relative; display: flex; gap: 14px; align-items: baseline; padding: 9px 12px 9px 14px; border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2);
+  box-shadow: inset 1px 0 0 var(--rule);
+  transition: box-shadow var(--dur-data) var(--ease-out), background-color var(--dur-data) var(--ease-out), color var(--dur-data) var(--ease-out);
+}
+.insight__ol q { font-style: italic; quotes: none; }
+.insight__ol q::before, .insight__ol q::after { content: none; }
+.insight__num { flex: none; width: 1.4em; font: 500 var(--fs-mono)/1 var(--font-mono); color: var(--fg-3); }
+.insight__wallfig[data-sorted="true"] .insight__step2 { color: var(--fg); background: color-mix(in srgb, var(--fg) 5%, transparent); box-shadow: inset 2px 0 0 var(--fg); }
+.insight__wallfig[data-sorted="true"] .insight__step2 .insight__num { color: var(--fg); }
+.insight__after { margin-top: 12px; font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); }
+.insight__after .rcpt { margin-left: 6px; }
+
+/* the robin and its feature maps (rows only: the paper pairs rows of maps with rows of filters, not single ones) */
+.insight__media { display: grid; gap: 14px; }
+.insight__robin { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); background: var(--bg-3); }
+.insight__maps { display: grid; gap: 6px; }
+.insight__maptag { margin-top: 6px; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
+.insight__maptag:first-child { margin-top: 0; }
+.insight__maprow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; transition: opacity var(--dur-ui) var(--ease-out), filter var(--dur-ui) var(--ease-out); }
+.insight__map { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 3px; background: var(--bg-3); }
+.insight__map > img { position: absolute; top: 0; left: calc(var(--i) * -100%); width: 600%; max-width: none; height: 200%; }
+.insight__maprow--bot .insight__map > img { top: -100%; }
+.insight__wallfig[data-link="top"] .insight__maprow--top,
+.insight__wallfig[data-link="bot"] .insight__maprow--bot { filter: brightness(1.12) contrast(1.06); }
+.insight__wallfig[data-link="top"] .insight__maprow--bot,
+.insight__wallfig[data-link="bot"] .insight__maprow--top { opacity: .35; }
+.insight__credit { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); }
+
+/* ---------- tablet ---------- */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .insight__lead { grid-template-columns: minmax(0, 1fr); }
+  .insight__copy { max-width: 40em; }
+  .insight__walllayout { grid-template-columns: minmax(0, 1fr); }
+  .insight__media { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+  .insight__wall { max-width: none; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 759px) {
+  .insight__ruler { padding: 16px 16px 18px; }
+  .insight__rulerseg { width: 100%; }
+  .insight__rulerseg > button { flex: 1 1 auto; }
+  .insight__rulerbox { padding: 30px 0 16px; }
+  .insight__bracket--key > span { right: -2px; }
+  .insight__fhead { gap: 24px; }
+  .insight__wallfig { padding: 16px 12px; }
+  .insight__walllayout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  /* phones: the wall, the note, then the robin and its maps, then the steps */
+  .insight__wallcol { display: contents; }
+  .insight__wall { order: 1; }
+  .insight__note { order: 2; margin-top: 0; }
+  .insight__media { order: 3; }
+  .insight__steps { order: 4; margin-top: 4px; }
+  .insight__wall { --insight-cols: 8; --insight-gap: 4px; width: min(100% + 12px, 8 * 36px + 7 * 4px); max-width: none; justify-self: center; }
+  .insight__band--top { grid-row: 1 / span 2; }
+  .insight__band--bot { grid-row: 7 / span 2; }
+  .insight__maprow { grid-template-columns: repeat(6, minmax(0, 48px)); justify-content: start; }
+}
+
+@media (pointer: coarse) {
+  .insight .tile { position: relative; }
+  .insight .tile::after { content: ""; position: absolute; inset: calc(var(--insight-gap) / -2); }
+}
+
+/* ---------- reduced motion, no JS, static ---------- */
+html.is-reduced .insight__scan { display: none; }
+html.is-reduced .insight .tile:hover .tile__face, html.is-reduced .insight .tile:focus-visible .tile__face { transition: none; }
+.insight.is-static .js-only { display: none !important; }
+.insight.is-static .insight__rulersvg { clip-path: none; }
+html.no-js .insight__bracket--key, .insight.is-static .insight__bracket--key { opacity: 1; transform: none; }
+html.no-js .insight__band, .insight.is-static .insight__band { opacity: 1; clip-path: none; transition: none; }
+@media (forced-colors: active) {
+  .insight__band--top, .insight__band--bot { box-shadow: none; outline: 1.5px solid CanvasText; }
+}

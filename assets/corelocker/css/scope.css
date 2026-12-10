@@ -1,0 +1,21 @@
+/* scope.css: styles for #scope (ticket T6). Every selector starts with .scope or #scope; keyframes scope-*; local properties --scope-*. */
+.scope { --scope-num: clamp(2.6rem, 1.6rem + 2.6vw, 4.25rem); }
+.scope__head { margin-bottom: clamp(40px, 6vw, 88px); }
+.scope__head .h2 { max-width: 15em; }
+.scope__notes { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+.scope__note { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(18px, 2.4vw, 32px); align-content: start; padding: clamp(22px, 2.6vw, 32px) 0 clamp(26px, 3vw, 40px); border-top: 1px solid var(--rule); }
+.scope__note::before { content: ""; position: absolute; left: 0; top: -1px; width: 44px; height: 2px; background: var(--fg); transform-origin: left; transition: transform var(--dur-reveal) var(--ease-out) calc(var(--rv-d, 0) * 80ms + 120ms); }
+html.js:not(.is-reduced) .scope__note.rv:not(.is-in)::before { transform: scaleX(0); }
+.scope__num { grid-row: span 2; min-width: 2.1ch; font: 400 var(--scope-num)/.82 var(--font-mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--fg-3); }
+.scope__text { max-width: 30em; font-size: var(--fs-body); line-height: 1.55; color: var(--fg); }
+.scope__note .rcpt { justify-self: start; margin-top: 14px; }
+.scope__draw { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(18px, 2.4vw, 32px); margin-top: clamp(28px, 4vw, 56px); padding: clamp(26px, 3.4vw, 44px) clamp(22px, 3.4vw, 48px); border-radius: var(--r-lg); background: var(--bg-2); box-shadow: var(--shadow-card-light); }
+.scope__draw-body { display: grid; gap: 12px; max-width: 52em; }
+.scope__draw .scope__text { max-width: 44em; color: var(--fg-2); }
+.scope__num--draw { color: var(--fg-3); }
+.scope__kinds { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--rule); }
+.scope__kinds .plate { margin: 0; color: var(--fg-2); }
+@media (max-width: 759px) { .scope__notes { grid-template-columns: minmax(0, 1fr); }
+  .scope__draw { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .scope__num { grid-row: auto; }
+  .scope__note { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } }

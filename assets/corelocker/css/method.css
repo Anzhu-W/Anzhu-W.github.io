@@ -1,0 +1,116 @@
+/* method.css: #method, "The key is cut from the core." (ticket T3, DESIGN.md 4.8). Porcelain reading room.
+   Every selector starts with .method or #method; keyframes method-*; local properties --method-*. */
+
+.method__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.method .katex { font-size: 1.05em; }
+.method .tex--block { margin: 18px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.method .tex--block .katex-display { margin: 0; }
+.method .h2 { margin-bottom: clamp(36px, 5vw, 64px); }
+
+/* ---------- Definition 1 ---------- */
+.method__top { align-items: start; }
+.method__def { position: relative; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-lg); }
+/* the 4 px key bar on top: it defines the key (beats the porcelain .card border reset) */
+.method .method__def { border-top: 4px solid var(--c-key); }
+.method__eyebrow {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px;
+  font: 500 var(--fs-micro)/1.3 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-2);
+}
+.method__plain { font-size: var(--fs-lede); line-height: 1.45; color: var(--fg); text-wrap: pretty; }
+.method__text { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); }
+
+.method__strip { position: relative; margin: 26px 0 6px; padding-top: 30px; }
+.method__bars { display: flex; align-items: flex-end; gap: 3px; height: 72px; border-bottom: 1px solid var(--rule); }
+.method__bars > i { flex: 1 1 0; height: calc(var(--h) * 100%); min-height: 2px; border-radius: 2px 2px 0 0; background: var(--c-steel); opacity: .42; }
+.method__bars > i.is-key { background: var(--c-key); opacity: 1; }
+html.js:not(.is-reduced) .method__def.rv .method__bars > i.is-key { transform: translateY(0); transition: transform var(--dur-snap) var(--ease-snap) 520ms; }
+html.js:not(.is-reduced) .method__def.rv:not(.is-in) .method__bars > i.is-key { transform: translateY(8px); }
+.method__ticks { position: relative; height: 26px; font: 500 var(--fs-mono)/1 var(--font-mono); color: var(--fg-2); }
+.method__ticks > span { position: absolute; top: 8px; }
+.method__t1 { left: 0; }
+.method__tda { left: calc(24 / 28 * 100%); transform: translateX(-2px); color: var(--c-key); }
+.method__td { right: 0; color: var(--c-key); }
+.method__brace { position: absolute; top: 0; left: calc(24 / 28 * 100%); right: 0; height: 18px; border: 1.5px solid var(--c-key); border-bottom: 0; border-radius: 4px 4px 0 0; text-align: center; color: var(--c-key); }
+.method__brace > .tex { position: relative; top: -14px; padding: 0 6px; background: var(--bg-2); }
+
+/* ---------- the f triad ---------- */
+.method__triadbox { display: grid; gap: 14px; }
+.method__triad { list-style: none; display: grid; gap: 12px; }
+.method__badge {
+  --method-k: var(--c-steel); --method-g: var(--c-steel); --method-ga: 1; --method-gd: none; --method-n: var(--c-steel);
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center;
+  padding: 14px 18px 14px 14px; border-radius: var(--r); background: var(--bg-2); box-shadow: var(--shadow-card-light);
+}
+.method__badge--fstar { --method-k: var(--c-signal); --method-g: var(--c-signal); --method-n: var(--c-signal); }
+/* f alpha: the same network with its key removed. About 30% of the edges (the largest hidden-to-hidden ones, never
+   the first or last matrix) are 0.5 px dashed ash ghosts, so the badge reads as partly empty */
+.method__badge--falpha { --method-k: var(--c-alpha); --method-g: var(--c-ash); --method-ga: .9; --method-gd: 1.6 1.8; --method-n: var(--c-alpha); }
+.method__badge--falpha .method__mg { stroke-width: .58; }
+.method__badge--fzero { --method-k: var(--c-ash); --method-g: var(--c-ash); --method-ga: .5; --method-gd: 2 2.5; --method-n: var(--c-ash); }
+.method__badge--fzero .method__icon { opacity: .62; }
+.method__badge--fzero .method__mk { stroke-dasharray: 2 2.5; }
+.method__icon { width: 104px; height: auto; aspect-ratio: 120 / 72; overflow: visible; }
+.method__mk { fill: none; stroke: var(--method-k); stroke-width: .6; stroke-opacity: .7; }
+.method__mg { fill: none; stroke: var(--method-g); stroke-width: .6; stroke-opacity: var(--method-ga); stroke-dasharray: var(--method-gd); }
+.method__badge--fstar .method__mg { stroke-width: .9; stroke-opacity: .9; }
+.method__mn { fill: var(--method-n); }
+.method__sym { font-size: 1.35rem; line-height: 1; margin-bottom: 6px; }
+.method__btext { font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); }
+.method__goal { padding: 8px 18px 4px; text-align: center; }
+.method__goal .tex--block { margin: 6px 0 4px; font-size: 1.2rem; }
+.method__plate { margin: 4px 0 0; }
+
+/* ---------- two ways to rank ---------- */
+.method__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin-top: var(--s-6); }
+.method__card { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); border-radius: var(--r-lg); }
+.method__tag { font: 500 var(--fs-micro)/1 var(--font-mono); letter-spacing: var(--track-caps); color: var(--fg-2); }
+.method__ctitle { margin: 12px 0 12px; font: 650 clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)/1.05 var(--font-display); font-stretch: 100%; letter-spacing: -.015em; }
+.method__ctext { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg-2); }
+.method__cnote { font-size: var(--fs-small); line-height: 1.5; color: var(--fg); }
+.method__crcpt { margin-top: auto; padding-top: 18px; }
+
+.method__rules {
+  list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 0;
+  margin-top: clamp(28px, 4vw, 44px); border-block: 1px solid var(--rule);
+}
+.method__rules > li { display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px 18px 0; font-size: var(--fs-small); line-height: 1.45; font-weight: 600; color: var(--fg); }
+.method__rules > li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
+.method__rules .ico { width: 22px; height: 22px; color: var(--fg-2); }
+
+/* ---------- three properties ---------- */
+.method__propshead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.method__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin-top: var(--s-6); }
+.method__tile { padding-top: 18px; border-top: 1.5px solid var(--fg); }
+.method__tile > p { margin-top: 8px; font-size: var(--fs-small); line-height: 1.55; color: var(--fg-2); }
+.method__tico { width: 26px; height: 26px; margin-bottom: 14px; color: var(--fg-2); }
+.method__tico--key { color: var(--c-key); }
+.method__ttitle { font: 600 var(--fs-h3)/1.15 var(--font-display); font-stretch: 100%; letter-spacing: -.008em; }
+
+/* ---------- small print ---------- */
+.method__small {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px);
+  margin-top: clamp(48px, 6vw, 88px); padding-top: 20px; border-top: 1px solid var(--rule);
+  font-size: var(--fs-caption); line-height: 1.55; color: var(--fg-2);
+}
+.method__small .rcpt { margin-left: 4px; }
+
+/* ---------- tablet and phone ---------- */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .method__top { grid-template-columns: minmax(0, 1fr); }
+  .method__triad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .method__badge { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .method__icon { width: 100%; max-width: 140px; }
+  .method__rules { grid-template-columns: minmax(0, 1fr); }
+  .method__rules > li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+@media (max-width: 759px) {
+  .method__badge { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+  .method__icon { width: 84px; }
+  .method__cards, .method__tiles, .method__small { grid-template-columns: minmax(0, 1fr); }
+  .method__rules { grid-template-columns: minmax(0, 1fr); }
+  .method__rules > li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .method__bars { gap: 2px; height: 56px; }
+}
+@media print {
+  .method__def, .method__badge, .method__card { box-shadow: none; border: 1px solid var(--rule); }
+}

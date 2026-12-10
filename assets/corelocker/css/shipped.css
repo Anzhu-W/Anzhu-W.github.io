@@ -1,0 +1,207 @@
+/* shipped.css: styles for #shipped (ticket T2). Every selector starts with .shipped or #shipped; keyframes shipped-*; local properties --shipped-*. */
+
+/* ---------- sticky scrollytelling ---------- */
+.shipped .shipped__scrolly {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap);
+  margin-top: clamp(40px, 6vw, 88px);
+}
+.shipped .shipped__figcol {
+  position: sticky; top: calc(var(--nav-h) + 4vh); height: 72vh; align-self: start;
+  display: flex; align-items: center;
+}
+.shipped .shipped__fig { width: 100%; max-height: 100%; }
+.shipped .shipped__art {
+  position: relative; container-type: inline-size; aspect-ratio: 1000 / 640;
+  width: min(100%, (72vh - 150px) * 1.5625); margin-inline: auto;
+}
+.shipped .shipped__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.shipped .shipped__cap { margin-top: var(--s-4); max-width: 46em; }
+
+.shipped .shipped__steps { list-style: none; }
+.shipped .shipped__step {
+  min-height: 72vh; display: flex; flex-direction: column; justify-content: center; padding-block: 24px;
+}
+/* inactive steps recede by colour, not opacity, so their text keeps at least 5.2:1 (frost-3 on vault and vault-2) */
+.shipped .shipped__num, .shipped .shipped__h, .shipped .shipped__p, .shipped .shipped__quote p {
+  transition: color var(--dur-fade) var(--ease-out);
+}
+/* (under reduced motion, and when static, every step stays at full strength) */
+html.js:not(.is-reduced) .shipped:not(.is-static) .shipped__step:not(.is-on) :is(.shipped__num, .shipped__h, .shipped__p, .shipped__quote p) { color: var(--fg-3); }
+.shipped .shipped__num {
+  margin-bottom: var(--s-4); font: 500 var(--fs-micro)/1 var(--font-mono); letter-spacing: var(--track-caps); color: var(--fg);
+}
+.shipped .shipped__num span { color: var(--fg-3); }
+.shipped .shipped__h { margin-bottom: var(--s-4); }
+.shipped .shipped__p { max-width: 30em; color: var(--fg-2); }
+.shipped .shipped__quote { margin: 0; font-style: normal; }
+.shipped .shipped__quote p {
+  max-width: 22em; text-indent: -.4em; font: italic 400 var(--fs-lede)/1.4 var(--font-text); color: var(--fg);
+}
+.shipped .shipped__attr {
+  margin-top: var(--s-3); font: 500 var(--fs-micro)/1 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-3);
+}
+
+/* ---------- the drawing: shapes ---------- */
+.shipped .shipped__svg * { vector-effect: non-scaling-stroke; }
+.shipped #shipped-grid circle { fill: var(--fg-3); opacity: .2; }
+/* symbol content: <use> clones match compound selectors only */
+.shipped__e { fill: none; stroke: currentColor; stroke-width: .7; vector-effect: non-scaling-stroke; }
+.shipped__e--w { opacity: .3; }
+.shipped__e--s { opacity: .75; }
+.shipped__n { fill: currentColor; }
+.shipped__mbox { fill: var(--vault-3); stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.shipped .shipped__model, .shipped .shipped__copy, .shipped .shipped__clat { color: var(--c-steel); }
+.shipped .shipped__ring { fill: var(--bg-3); stroke: var(--fg); stroke-width: 1.5; }
+.shipped .shipped__owner .shipped__ico { color: var(--fg); }
+.shipped .shipped__arc { fill: none; stroke: var(--c-steel); stroke-width: 1.5; stroke-dasharray: 5 7; stroke-linecap: round; opacity: .75; }
+.shipped .shipped__tile { fill: var(--bg-3); stroke: var(--rule); stroke-width: 1; }
+.shipped .shipped__bay { fill: var(--bg-2); stroke: var(--fg-3); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.shipped .shipped__dest .shipped__ico { color: var(--fg-2); }
+.shipped .shipped__coin { color: var(--fg); }
+.shipped .shipped__select rect { fill: color-mix(in srgb, var(--c-rust) 8%, transparent); stroke: var(--c-rust); stroke-width: 2; stroke-dasharray: 6 5; }
+.shipped .shipped__cursor, .shipped .shipped__warn { color: var(--c-rust); }
+.shipped .shipped__cbox { fill: var(--bg-3); stroke: var(--rule); stroke-width: 1; }
+.shipped .shipped__bbody { fill: none; stroke: var(--fg-2); stroke-width: 1.5; }
+.shipped .shipped__bterm { fill: var(--fg-2); }
+.shipped .shipped__bfill { fill: var(--c-ash); transform-box: fill-box; transform-origin: left center; transform: scaleX(var(--shipped-lvl, 1)); }
+.shipped .shipped__bolt { fill: var(--bg-3); }
+.shipped .shipped__price { color: var(--fg-2); }
+.shipped .shipped__card--1 { --shipped-lvl: .25; }
+.shipped .shipped__card--2 { --shipped-lvl: .5; }
+.shipped .shipped__card--3 { --shipped-lvl: .75; }
+.shipped .shipped__card--3 .shipped__bfill, .shipped .shipped__card--4 .shipped__bfill { fill: var(--c-signal); }
+.shipped .shipped__card--1 .shipped__clat { opacity: .34; }
+.shipped .shipped__card--2 .shipped__clat { opacity: .52; }
+.shipped .shipped__card--3 .shipped__clat { opacity: .76; }
+.shipped .shipped__key { color: var(--key); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--key) 55%, transparent)); }
+
+/* labels, in container units */
+.shipped .shipped__lab {
+  position: absolute; left: var(--shipped-x); top: var(--shipped-y); transform: translate(-50%, -50%);
+  font: 500 max(11px, 1.5cqw)/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--fg-2); pointer-events: none;
+}
+.shipped .shipped__lab--key {
+  padding: .45em .7em .4em; border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--bg-2); color: var(--fg);
+}
+
+/* ---------- states: data-step 0..4; is-sN = step >= N ---------- */
+.shipped .shipped__copy { offset-rotate: 0deg; offset-distance: 0%; opacity: 0; }
+.shipped .shipped__copy--1 { offset-path: path("M292 308C420 230 500 118 626 118L690 136"); }
+.shipped .shipped__copy--2 { offset-path: path("M292 320C450 320 620 320 772 320L836 338"); }
+.shipped .shipped__copy--3 { offset-path: path("M292 332C420 410 500 522 626 522L690 540"); }
+.shipped .shipped__coin { offset-rotate: 0deg; offset-distance: 50%; opacity: 0; }
+.shipped .shipped__coin--1 { offset-path: path("M292 308C420 230 500 118 626 118"); --shipped-ci: 0; }
+.shipped .shipped__coin--2 { offset-path: path("M292 320C450 320 620 320 772 320"); --shipped-ci: 1; }
+.shipped .shipped__coin--3 { offset-path: path("M292 332C420 410 500 522 626 522"); --shipped-ci: 2; }
+.shipped .shipped__select { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.4); }
+.shipped .shipped__cursor { opacity: 0; transform: translate(14px, 14px); }
+.shipped .shipped__warn > use { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.shipped .shipped__card {
+  opacity: 0; transform-box: fill-box; transform-origin: center;
+  transform: translate(var(--shipped-dx), var(--shipped-dy)) rotate(calc((var(--shipped-i) - 1.5) * 9deg)) scale(.42);
+}
+.shipped .shipped__key { opacity: 0; transform: translateX(-190px); }
+/* the KEY tag sits on the key's left, at the card's edge, and makes the same move (190 of 1000 units = 19cqw) */
+.shipped .shipped__lab--key { opacity: 0; transform: translate(calc(-100% - 19cqw), -50%); }
+
+.shipped .shipped__fig.is-s1 .shipped__copy { offset-distance: 100%; }
+.shipped .shipped__fig[data-step="1"] .shipped__copy, .shipped .shipped__fig[data-step="2"] .shipped__copy { opacity: 1; }
+.shipped .shipped__fig[data-step="1"] .shipped__coin {
+  animation: shipped-coin-move 2.4s var(--ease-inout) calc(900ms + var(--shipped-ci) * 380ms) 3 both,
+             shipped-coin-fade 2.4s linear calc(900ms + var(--shipped-ci) * 380ms) 3 both;
+}
+.shipped .shipped__fig.is-s2 .shipped__drag { transform: translate(190px, -10px); }
+.shipped .shipped__fig[data-step="2"] .shipped__select { opacity: 1; transform: none; }
+.shipped .shipped__fig[data-step="2"] .shipped__cursor { opacity: 1; transform: none; }
+.shipped .shipped__fig[data-step="2"] .shipped__warn > use { animation: shipped-warn 760ms var(--ease-out) 980ms both; }
+.shipped .shipped__fig.is-s3 .shipped__net, .shipped .shipped__fig.is-s3 .shipped__model,
+.shipped .shipped__fig.is-s3 .shipped__lab--dest { opacity: 0; }
+.shipped .shipped__fig.is-s3 .shipped__card { opacity: 1; transform: none; }
+.shipped .shipped__fig.is-s4 .shipped__key { opacity: 1; transform: none; }
+.shipped .shipped__fig.is-s4 .shipped__lab--key { opacity: 1; transform: translate(-100%, -50%); }
+.shipped .shipped__fig.is-s4 .shipped__card--1 { --shipped-lvl: 1; }
+.shipped .shipped__fig.is-s4 .shipped__card--1 .shipped__bfill { fill: var(--c-signal); }
+.shipped .shipped__fig.is-s4 .shipped__card--1 .shipped__clat { opacity: 1; }
+.shipped .shipped__fig.is-s4 .shipped__card--1 .shipped__cbox { stroke: var(--c-signal); }
+
+@keyframes shipped-coin-move { 0% { offset-distance: 100%; } 66%, 100% { offset-distance: 0%; } }
+@keyframes shipped-coin-fade { 0% { opacity: 0; } 9%, 56% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes shipped-warn {
+  0% { opacity: 0; transform: scale(.55); }
+  45% { opacity: 1; transform: scale(1.22); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* transitions once the first state is painted */
+.shipped .shipped__fig.is-live .shipped__copy {
+  transition: offset-distance 900ms var(--ease-inout) calc(var(--shipped-ci, 0) * 120ms), opacity var(--dur-fade) var(--ease-out);
+}
+.shipped .shipped__fig.is-live .shipped__copy--2 { --shipped-ci: 1; }
+.shipped .shipped__fig.is-live .shipped__copy--3 { --shipped-ci: 2; }
+.shipped .shipped__fig.is-live .shipped__coin { transition: opacity var(--dur-fade) var(--ease-out), offset-distance var(--dur-fade) var(--ease-out); }
+.shipped .shipped__fig.is-live .shipped__select { transition: opacity 120ms linear, transform var(--dur-snap) var(--ease-snap); }
+.shipped .shipped__fig.is-live .shipped__cursor { transition: opacity var(--dur-fade) var(--ease-out) 120ms, transform var(--dur-ui) var(--ease-out) 120ms; }
+.shipped .shipped__fig.is-live .shipped__drag { transition: transform var(--dur-flight) var(--ease-inout); }
+.shipped .shipped__fig.is-live.is-s2 .shipped__drag { transition-delay: 340ms; }
+.shipped .shipped__fig.is-live .shipped__net, .shipped .shipped__fig.is-live .shipped__model,
+.shipped .shipped__fig.is-live .shipped__lab, .shipped .shipped__fig.is-live .shipped__warn {
+  transition: opacity var(--dur-fade) var(--ease-out);
+}
+.shipped .shipped__fig.is-live .shipped__card {
+  transition: transform var(--dur-flight) var(--ease-out) calc(var(--shipped-i) * 80ms), opacity var(--dur-fade) var(--ease-out) calc(var(--shipped-i) * 80ms);
+}
+.shipped .shipped__fig.is-live .shipped__key { transition: transform var(--dur-data) var(--ease-snap), opacity var(--dur-fade) var(--ease-out); }
+.shipped .shipped__fig.is-live .shipped__lab--key { transition: transform var(--dur-data) var(--ease-snap), opacity var(--dur-fade) var(--ease-out); }
+.shipped .shipped__fig.is-live .shipped__bfill { transition: transform var(--dur-data) var(--ease-inout) 420ms, fill var(--dur-data) var(--ease-inout) 420ms; }
+.shipped .shipped__fig.is-live .shipped__clat, .shipped .shipped__fig.is-live .shipped__cbox { transition: opacity var(--dur-data) var(--ease-out) 420ms, stroke var(--dur-data) 420ms; }
+
+.shipped .shipped__fig.is-s3 .shipped__warn { opacity: 0; }
+
+/* reduced motion: instant; coins rest mid-arc */
+html.is-reduced .shipped .shipped__fig * { transition: none !important; animation: none !important; }
+html.is-reduced .shipped .shipped__fig[data-step="1"] .shipped__coin { offset-distance: 50%; opacity: 1; }
+html.is-reduced .shipped .shipped__fig[data-step="2"] .shipped__warn > use { opacity: 1; }
+html.is-reduced .shipped .shipped__step { transition: none; }
+
+/* no JS: plain steps beside the step 3 frame */
+html.no-js .shipped .shipped__step, .shipped.is-static .shipped__step { min-height: 0; opacity: 1; padding-block: 0 var(--s-7); }
+html.no-js .shipped .shipped__figcol, .shipped.is-static .shipped__figcol { position: relative; top: 0; height: auto; }
+html.no-js .shipped .shipped__art, .shipped.is-static .shipped__art { width: 100%; }
+
+/* ---------- phones and tablets: the figure sticks under the nav as one drawing, step cards pass beneath ---------- */
+@media (max-width: 1099px) {
+  .shipped .shipped__scrolly { display: block; }
+  .shipped .shipped__figcol {
+    top: var(--nav-h); z-index: 2; height: 46vh; height: 46svh; align-items: flex-start;
+    margin-inline: calc(-1 * var(--pad)); padding: 6px var(--pad) 0; background: var(--bg);
+  }
+  .shipped .shipped__figcol::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 44px; pointer-events: none;
+    background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));
+  }
+  .shipped .shipped__fig { padding: 14px 14px 12px; }
+  .shipped .shipped__fig .plate { margin-left: 6px; }
+  .shipped .shipped__fig .plate { margin-bottom: 8px; }
+  .shipped .shipped__art { width: min(100%, (46svh - 132px) * 1.5625); }
+  .shipped .shipped__cap { margin-top: 10px; padding-inline: 6px; font-size: .8125rem; line-height: 1.4; }
+  .shipped .shipped__steps { position: relative; z-index: 1; padding-top: 14svh; padding-bottom: 24svh; }
+  .shipped .shipped__step {
+    min-height: 0; margin-bottom: 34svh; padding: 20px 20px 22px;
+    border: 1px solid var(--rule); border-radius: var(--r); background: var(--bg-2);
+  }
+  .shipped .shipped__step:last-child { margin-bottom: 0; }
+  .shipped .shipped__p, .shipped .shipped__quote p { font-size: var(--fs-body); }
+  html.no-js .shipped .shipped__figcol, .shipped.is-static .shipped__figcol { height: auto; margin-inline: 0; padding: 0; position: relative; }
+  html.no-js .shipped .shipped__figcol::after, .shipped.is-static .shipped__figcol::after { display: none; }
+  html.no-js .shipped .shipped__steps, .shipped.is-static .shipped__steps { padding-block: var(--s-6) 0; }
+  html.no-js .shipped .shipped__step, .shipped.is-static .shipped__step { margin-bottom: var(--s-4); }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .shipped .shipped__figcol { height: 56vh; height: 56svh; }
+  .shipped .shipped__fig { padding: 18px 22px 14px; }
+  .shipped .shipped__fig .plate { margin-left: 0; }
+  .shipped .shipped__cap { padding-inline: 0; }
+  .shipped .shipped__art { width: min(100%, (56svh - 132px) * 1.5625); }
+  .shipped .shipped__steps { max-width: 34em; padding-top: 10svh; }
+}

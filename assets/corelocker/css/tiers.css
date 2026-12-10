@@ -1,0 +1,147 @@
+/* tiers.css: #tiers, VI.2 Usage tiers (ticket T5). The staircase of Tables 5, 6 and 8, the band picker, tier cards. */
+.tiers-intro { display: grid; gap: var(--s-4); max-width: 40em; margin-top: var(--s-5); }
+.tiers-intro__p { max-width: 38em; }
+.tiers-intro__p .rcpt { margin-left: 2px; }
+.tiers-inst {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 3.6vw, 56px);
+  margin-top: clamp(40px, 5vw, 72px); padding: clamp(20px, 2.4vw, 32px);
+}
+.tiers-inst__chart { min-width: 0; }
+.tiers-inst__chart .plate { margin-bottom: 10px; }
+.tiers-chart { position: relative; min-height: 380px; touch-action: pan-y; }
+.tiers-chart svg, .tiers-static svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tiers-chart svg.is-out { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity var(--dur-fade) var(--ease-out); pointer-events: none; }
+.tiers-chart svg.is-in { animation: tiers-fade var(--dur-fade) var(--ease-out) both; }
+@keyframes tiers-fade { from { opacity: 0; } to { opacity: 1; } }
+.tiers-agree { margin-top: 14px; max-width: 44em; }
+.tiers-sx text { font: 400 12px/1 var(--font-mono); fill: var(--fg-3); font-variant-numeric: tabular-nums; }
+.tiers-static--narrow .tiers-sx text { font-size: 13px; }   /* the 340-wide still is drawn a little smaller than 1:1 */
+.tiers-sx text.tiers-sx__ttl { font-weight: 500; font-size: 11px; letter-spacing: .14em; fill: var(--fg-2); }
+.tiers-sx__base { stroke: var(--fg-3); stroke-width: 1; }
+.tiers-sx__tick { stroke: var(--fg-3); stroke-width: 1; }
+.tiers-sx__bg { fill: transparent; transition: fill var(--dur-ui) var(--ease-out); }
+.tiers-sx__band.is-hover .tiers-sx__bg { fill: color-mix(in srgb, var(--key-tint) 55%, transparent); }
+.tiers-sx__band.is-sel .tiers-sx__bg { fill: var(--key-tint); }
+.tiers-sx__band text { fill: var(--fg-3); transition: fill var(--dur-ui); }
+.tiers-sx__band.is-sel text { fill: var(--c-key); font-weight: 500; }
+.tiers-sx__hatch { stroke: var(--line); stroke-width: 1.2; }
+.tiers-sx__tread { stroke: var(--fg); stroke-width: 2; stroke-linecap: butt; transition: stroke var(--dur-ui) var(--ease-out), stroke-width var(--dur-ui) var(--ease-out); }
+.tiers-sx__tread.is-hit { stroke: var(--c-key); stroke-width: 3.5; }
+.tiers-sx__rise { stroke: var(--fg-3); stroke-width: 1; stroke-dasharray: 1 3; stroke-linecap: round; }
+.tiers-sx__dot { fill: var(--bg-2); stroke: var(--fg); stroke-width: 1.25; }
+.tiers-sx__dot.is-hit { stroke: var(--c-key); fill: var(--c-key); }
+.tiers-sx__line { fill: none; stroke: var(--c-key); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tiers-sx__pin line { stroke: var(--fg-2); stroke-width: 1; }
+.tiers-sx text.tiers-sx__pint { font-weight: 500; font-size: 11px; letter-spacing: .08em; fill: var(--fg-2); paint-order: stroke; stroke: var(--bg-2); stroke-width: 4px; stroke-linejoin: round; }
+.tiers-sx__pin.is-basic text.tiers-sx__pint { fill: var(--fg); }
+.tiers-sx.is-anim .tiers-sx__pin { transition: transform var(--dur-data) var(--ease-out); }
+.tiers-sx__drag { fill: transparent; cursor: ns-resize; touch-action: none; }
+.tiers-sx__plot { fill: transparent; cursor: pointer; }
+.tiers-sx { -webkit-user-select: none; user-select: none; }
+.tiers-tip__h { font: 500 11px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+.tiers-tip__v { margin-top: 4px; font: 500 .875rem/1.4 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.tiers-tip__b { font: 400 .8125rem/1.4 var(--font-text); color: var(--fg-2); }
+.tiers-inst__ctl { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.tiers-lab { margin-bottom: 9px; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); }
+.tiers-on { margin-top: 8px; font: 400 var(--fs-caption)/1.4 var(--font-text); color: var(--fg-2); }
+.tiers-bands { display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--tiers-rows, 6), auto); gap: 6px; }
+.tiers-chip {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; padding: 0 12px 0 14px;
+  border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--bg-2); color: var(--fg-2);
+  font: 500 .8125rem/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), transform var(--dur-hover) var(--ease-out);
+}
+.tiers-chip:hover { border-color: var(--fg-3); color: var(--fg); }
+.tiers-chip:active { transform: scale(.97); }
+.tiers-chip[aria-checked="true"] { border-color: var(--c-key); background: var(--key-tint); color: var(--ink); }
+.tiers-chip[hidden] { display: none; }
+@media (pointer: coarse) { .tiers-chip { min-height: 44px; } }
+.tiers-chip__n { display: inline-flex; gap: 3px; }
+.tiers-chip__n i { width: 5px; height: 5px; border-radius: 50%; background: var(--fg-3); opacity: .7; }
+.tiers-chip[aria-checked="true"] .tiers-chip__n i { background: var(--c-key); opacity: 1; }
+.tiers-answer { min-height: 3.2em; font-size: var(--fs-body); line-height: 1.5; color: var(--fg); text-wrap: pretty; }
+.tiers-answer b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tiers-answer.is-swap { animation: tiers-fade var(--dur-fade) var(--ease-out); }
+.tiers-answer.is-idle { color: var(--fg-2); }
+.tiers-preset { align-self: flex-start; justify-self: start; }
+.tiers-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(24px, 3vw, 36px); list-style: none; }
+.tiers-dots { display: none; }
+.tiers-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px; border-radius: var(--r);
+  background: var(--bg-2); box-shadow: var(--shadow-card-light), inset 0 0 0 1px color-mix(in srgb, var(--rule) 60%, transparent);
+  transition: box-shadow var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+}
+.tiers-card.is-moved { box-shadow: var(--shadow-card-light), inset 0 0 0 1.5px var(--c-key); }
+.tiers-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tiers-card__name { font: 500 11px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2); }
+.tiers-coins { display: inline-flex; gap: 2px; color: var(--fg-2); }
+.tiers-coins .ico { width: 17px; height: 17px; }
+.tiers-batt { width: 92px; height: auto; margin-top: 22px; overflow: visible; }
+.tiers-batt__shell { fill: none; stroke: var(--fg-2); stroke-width: 1.1; }
+.tiers-batt__nub { stroke: var(--fg-2); stroke-width: 1.4; stroke-linecap: round; }
+.tiers-batt__fill { fill: var(--ash-d); transform-box: fill-box; transform-origin: left center; transition: transform var(--dur-data) var(--ease-out), fill var(--dur-ui); }
+.tiers-batt.is-full .tiers-batt__fill { fill: var(--signal-d); }
+.tiers-batt__bolt { fill: var(--bg-2); }
+.tiers-card__acc {
+  margin-top: 10px; font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 650; font-stretch: 100%;
+  line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums lining-nums; color: var(--fg);
+}
+.tiers-card__acc.is-swap, .tiers-card__line.is-swap { animation: tiers-fade var(--dur-fade) var(--ease-out); }
+.tiers-card__line { margin-top: 10px; font-size: var(--fs-small); line-height: 1.45; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.tiers-card__key { display: flex; align-items: flex-end; min-height: 62px; margin-top: auto; padding-top: 14px; color: var(--c-key); }
+.tiers-card__key svg { width: min(100%, 190px); height: auto; }
+.tiers-card__key svg.is-in { animation: tiers-fade var(--dur-fade) var(--ease-out) both; }
+.tiers-card[data-tier="holder"] .tiers-card__key::before { content: ""; width: 34px; height: 1px; margin-bottom: 12px; background: var(--rule); }
+.tiers-notes { display: grid; gap: 10px; max-width: 46em; margin-top: clamp(28px, 3.4vw, 44px); }
+.tiers-remark { font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); }
+.tiers-nums { margin-top: 28px; }
+.tiers-tbls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 6px 0 10px; }
+.tiers-tbls .tbl th, .tiers-tbls .tbl td { padding: 5px 8px; }
+.tiers-tbls tr.is-hit th, .tiers-tbls tr.is-hit td { background: var(--key-tint); color: var(--ink); }
+html.js .tiers:not(.is-static) .tiers-static { display: none; }
+.tiers.is-static .js-only { display: none !important; }
+.tiers-static--narrow { display: none; }
+html.no-js .tiers-inst, .tiers.is-static .tiers-inst { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) and (max-width: 1099px) {
+  .tiers-inst { grid-template-columns: minmax(0, 1fr); }
+  .tiers-inst__ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 22px 32px; }
+  .tiers-inst__ctl .tiers-field:nth-child(2) { grid-row: span 3; }
+  .tiers-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) {
+  .tiers-inst { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .tiers-inst { gap: 18px; }
+  .tiers-inst__ctl { display: contents; }
+  .tiers-inst__ctl .tiers-field:first-child { order: -3; }
+  .tiers-inst__ctl .tiers-preset { order: -2; margin-top: -8px; }
+  .tiers-inst__ctl .tiers-field:nth-child(2) { order: -1; }
+  .tiers-inst__chart { order: 0; }
+  .tiers-inst__ctl .tiers-answer { order: 1; }
+  .tiers-bands { display: flex; gap: 6px; margin-inline: -16px; padding: 2px 16px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .tiers-bands::-webkit-scrollbar { display: none; }
+  .tiers-chip { flex: none; scroll-snap-align: start; min-height: 44px; }
+  .tiers-chart { min-height: 340px; }
+  .tiers-answer { min-height: 0; }
+  .tiers-cards {
+    display: flex; gap: var(--pad); margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad) 18px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .tiers-cards::-webkit-scrollbar { display: none; }
+  .tiers-card { flex: 0 0 76%; scroll-snap-align: start; }
+  /* room after the last card, so it too can snap to the start; a gap as wide as the page margin keeps the
+     previous card fully out of view at every snap */
+  .tiers-cards::after { content: ""; flex: 0 0 calc(24% - var(--pad)); }
+  .tiers-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
+  .tiers-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background-color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out); }
+  .tiers-dots i.is-on { background: var(--fg-2); transform: scale(1.25); }
+  .tiers-tbls { grid-template-columns: minmax(0, 1fr); }
+  .tiers-static--wide { display: none; }
+  .tiers-static--narrow { display: block; }
+}
+@media (max-width: 759px) {
+  html.no-js .tiers-inst, .tiers.is-static .tiers-inst { display: block; }
+}
+@media print {
+  .tiers .tiers-static--wide { display: block !important; }
+  .tiers .tiers-chart, .tiers .tiers-static--narrow { display: none !important; }
+}

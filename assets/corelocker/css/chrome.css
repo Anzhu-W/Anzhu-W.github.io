@@ -1,0 +1,234 @@
+/* CoreLocker chrome: skip links, nav bar, chapter reel, key chip, menu sheet, tooltip, footer (T0). */
+
+.cl-skip {
+  position: fixed; left: 12px; top: 10px; z-index: var(--z-skip); padding: 12px 18px; border-radius: var(--r-pill);
+  background: var(--frost); color: var(--ink); font: 600 .875rem/1 var(--font-display); text-decoration: none;
+  transform: translateY(-180%); transition: transform var(--dur-ui) var(--ease-out);
+}
+.cl-skip:focus { transform: none; outline-color: var(--frost); }
+
+/* ---------- nav bar ---------- */
+.cl-nav { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-nav); height: var(--nav-h); color: var(--fg); }
+.cl-nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--scrim);  /* review QA-15.A: fallback (tone-aware) where color-mix() is unsupported */
+  background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: saturate(1.3) blur(14px); backdrop-filter: saturate(1.3) blur(14px);
+  transition: opacity var(--dur-fade) var(--ease-out), background-color var(--dur-fade) var(--ease-out), border-color var(--dur-fade);
+}
+/* JS on: the bar stays clear over the hero until chrome.js says otherwise (no flash on load) */
+html.js:not(.cl-nav-solid) .cl-nav::before { opacity: 0; }
+.cl-nav__bar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+  height: 100%; padding: 0 clamp(14px, 2.2vw, 32px);
+}
+.cl-nav__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none; }
+.cl-nav__progress > i { display: block; height: 100%; background: var(--fg-3); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* the wordmark: CORELOCKER with a keyhole ring for the first O */
+.cl-mark {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin-left: -4px;
+  color: var(--fg); text-decoration: none; border-radius: 8px;
+  transition: opacity var(--dur-fade) var(--ease-out), visibility var(--dur-fade);
+}
+html.js:not(.cl-mark-on) .cl-mark { opacity: 0; visibility: hidden; }
+.cl-mark__word, .cl-foot__mark {
+  font-family: var(--font-title); font-size: 17px; line-height: 1; letter-spacing: .04em; white-space: nowrap;
+  font-variation-settings: "wdth" var(--cl-mark-wdth, 125), "wght" 820;
+}
+.cl-mark__o {
+  position: relative; display: inline-block; vertical-align: baseline; box-sizing: border-box;
+  width: calc((.482 + (var(--cl-mark-wdth, 125) - 62) * .00673) * 1em); height: .71em;
+  margin: 0 calc((.032 + (var(--cl-mark-wdth, 125) - 62) * .00033) * 1em + .04em) -.012em calc((.032 + (var(--cl-mark-wdth, 125) - 62) * .00033) * 1em);
+  border: solid currentColor; border-width: .118em .165em; border-radius: 50%;
+}
+.cl-mark__kh { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--c-key); }
+/* review QA-16: the ring carries a real but invisible O, so the visible text is CORELOCKER (overflow hidden keeps the
+   empty box's baseline, so the ring sits exactly where it did) */
+.cl-mark__o { overflow: hidden; }
+.cl-mark__ot { display: block; height: 100%; color: transparent; line-height: 1; }
+
+/* ---------- chapter reel (desktop) ---------- */
+.cl-reel { justify-self: center; }
+.reel { display: flex; list-style: none; height: var(--nav-h); }
+.reel__item { position: relative; width: 56px; flex: none; }
+.reel__item:last-child { width: 12px; }
+.reel__link { position: absolute; left: -8px; top: 8px; width: 28px; height: 40px; border-radius: 8px; text-decoration: none; color: var(--fg-2); }
+.reel__dot {
+  position: absolute; left: 8px; top: 8px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); box-shadow: inset 0 0 0 2.25px var(--fg-3); transform: scale(.667);
+  transition: transform var(--dur-snap) var(--ease-snap), background-color var(--dur-ui), box-shadow var(--dur-ui);
+}
+.reel__item[data-state="past"] .reel__dot { background: var(--fg-2); box-shadow: none; }
+.reel__item[data-state="current"] .reel__dot { transform: none; box-shadow: inset 0 0 0 2px var(--fg); }
+.reel__link:hover .reel__dot { box-shadow: inset 0 0 0 2.25px var(--fg); }
+.reel__seg { position: absolute; left: 12px; top: 21.5px; width: 44px; height: 1px; background: var(--rule); }
+.reel__seg > i { display: block; height: 100%; background: var(--fg-2); transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
+.reel__label {
+  position: absolute; left: 14px; top: 26px; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2);
+  opacity: 0; transition: opacity var(--dur-ui) var(--ease-out), color var(--dur-ui);
+}
+/* review DESK-20: the last two labels end at their dots, so no label runs past the reel's right end into the tools */
+.reel__item:last-child .reel__label, .reel__item:nth-last-child(2) .reel__label { left: auto; right: 8px; transform: none; }
+.reel__item[data-state="current"] .reel__label { opacity: 1; color: var(--fg); }
+.reel__link:hover .reel__label, .reel__link:focus-visible .reel__label { opacity: 1; }
+.reel:hover .reel__item:not(:hover) .reel__label, .reel:focus-within .reel__item:not(:focus-within) .reel__label { opacity: 0; }
+.reel__link:focus-visible { outline-offset: 0; }
+
+/* ---------- tools on the right ---------- */
+.cl-nav__tools { justify-self: end; display: flex; align-items: center; gap: 6px; }
+.cl-nav__tools .btn--sm { border-color: transparent; }
+.cl-nav__tools .btn--sm:hover { border-color: var(--rule); }
+.cl-motion.cl-nav__motion, .cl-menu-btn, .cl-sheet__close {
+  position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  color: var(--fg-2); transition: color var(--dur-hover), background-color var(--dur-hover);
+}
+.cl-motion.cl-nav__motion::after, .cl-menu-btn::after, .cl-sheet__close::after { content: ""; position: absolute; inset: -4px; }
+.cl-motion.cl-nav__motion:hover, .cl-menu-btn:hover, .cl-sheet__close:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.cl-motion .ico { width: 20px; height: 20px; }
+.cl-motion::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 1.5px; margin: -.75px 0 0 -11px;
+  background: currentColor; border-radius: 1px; transform: rotate(-45deg) scaleX(0); transition: transform var(--dur-snap) var(--ease-snap);
+}
+.cl-motion--wide::before { left: 31px; }
+.cl-motion[aria-pressed="false"]::before { transform: rotate(-45deg) scaleX(1); }
+.cl-nav__home {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px; border-radius: var(--r-pill);
+  font: 500 .875rem/1 var(--font-text); color: var(--fg-2); text-decoration: none; transition: color var(--dur-hover);
+}
+.cl-nav__home:hover { color: var(--fg); }
+.cl-nav__home .ico { width: 18px; height: 18px; }
+.cl-nav__home span { white-space: nowrap; }
+/* room for the chip: labels fold into their icons where the bar is narrow, from the start (never when the chip
+   arrives), and the accessible names stay (review DESK-20) */
+@media (max-width: 1679px) {
+  .cl-nav__home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* a slightly tighter reel leaves at least 16 px between its labels and the tools in every chip state */
+  .reel__item { width: 48px; }
+  .reel__seg { width: 36px; }
+}
+.cl-menu-btn { display: none; }
+
+/* ---------- the key chip ---------- */
+.cl-chip {
+  position: relative; display: inline-flex; align-items: center; height: 36px; margin-left: 4px; padding: 0 14px 0 11px;
+  border: 1px solid var(--rule); border-radius: var(--r-pill);
+  background: var(--scrim);  /* review QA-15.A: fallback (tone-aware) where color-mix() is unsupported */
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--fg); font: 500 11px/1 var(--font-mono); letter-spacing: .08em; white-space: nowrap;
+  transition: border-color var(--dur-hover), background-color var(--dur-hover);
+}
+.cl-chip:hover { border-color: var(--fg-3); }
+.cl-chip__in { display: inline-flex; align-items: center; gap: 10px; }
+.cl-chip.is-in .cl-chip__in { animation: cl-chip-in 460ms var(--ease-snap) both; }
+
+.cl-chip__key { flex: none; width: 48px; height: 16px; color: var(--key); }
+.cl-chip__dot { display: none; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 10px rgba(61,220,151,.6); }
+.cl-chip[data-state="restored"] .cl-chip__dot { display: block; }
+.cl-chip.is-flash { animation: cl-chip-flash 600ms var(--ease-out); }
+@keyframes cl-chip-in { from { opacity: 0; transform: translateY(-6px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes cl-chip-flash {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255,122,184,0), 0 0 0 rgba(226,69,155,0); }
+  30% { box-shadow: var(--glow-key); }
+}
+html.is-reduced .cl-chip__in { animation: none; }
+
+/* ---------- menu sheet (below 1100 px) ---------- */
+.cl-sheet { position: fixed; inset: 0; z-index: var(--z-sheet); overflow-y: auto; overscroll-behavior: contain; opacity: 0; transition: opacity var(--dur-ui) var(--ease-out); }
+.cl-sheet.is-open { opacity: 1; }
+html.cl-sheet-open { overflow: hidden; }
+.cl-sheet__in { display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--pad) max(32px, env(safe-area-inset-bottom)); }
+.cl-sheet__top { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); flex: none; }
+.cl-sheet__title { font: 500 var(--fs-micro)/1 var(--font-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--fg-2); }
+.cl-sheet__close { margin-right: -6px; width: 44px; height: 44px; }
+.cl-sheet__list { list-style: none; margin: 16px 0 40px; border-top: 1px solid var(--rule); }
+.cl-sheet__list a {
+  display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule);
+  color: var(--fg); text-decoration: none; transition: color var(--dur-hover), padding var(--dur-ui) var(--ease-out);
+}
+.cl-sheet__list a:hover { padding-left: 6px; }
+.cl-sheet__num { flex: none; width: 2.6em; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .1em; color: var(--fg-3); }
+.cl-sheet__word {
+  font-family: var(--font-display); font-size: clamp(1.9rem, 1.1rem + 4.4vw, 3rem); font-weight: 720; font-stretch: 112%;
+  line-height: 1; letter-spacing: -.012em; text-transform: uppercase;
+}
+.cl-sheet__list li.is-current .cl-sheet__num { color: var(--fg); }
+.cl-sheet__list li.is-current .cl-sheet__word::after {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-left: 14px; vertical-align: .32em;
+  border-radius: 50%; box-shadow: inset 0 0 0 2px var(--fg);
+}
+html:not(.is-reduced) .cl-sheet.is-open .cl-sheet__list li { animation: cl-sheet-li 520ms var(--ease-out) both; }
+.cl-sheet__list li:nth-child(2) { animation-delay: 30ms !important; } .cl-sheet__list li:nth-child(3) { animation-delay: 60ms !important; }
+.cl-sheet__list li:nth-child(4) { animation-delay: 90ms !important; } .cl-sheet__list li:nth-child(5) { animation-delay: 120ms !important; }
+.cl-sheet__list li:nth-child(6) { animation-delay: 150ms !important; } .cl-sheet__list li:nth-child(7) { animation-delay: 180ms !important; }
+@keyframes cl-sheet-li { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cl-sheet__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+
+/* ---------- tooltip ---------- */
+.cl-tip {
+  position: fixed; left: 0; top: 0; z-index: var(--z-tip); width: max-content; max-width: min(380px, calc(100vw - 16px));
+  padding: 12px 14px; border: 1px solid var(--vline); border-radius: 12px; box-shadow: var(--shadow-tip);
+  font: 400 .8125rem/1.45 var(--font-text); pointer-events: none; opacity: 0; transition: opacity 160ms var(--ease-out);
+}
+.cl-tip.is-on { opacity: 1; }
+.cl-tip__rc { width: min(352px, calc(100vw - 46px)); }
+.cl-tip__src + .cl-tip__src { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--vline); }
+.cl-tip__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; font: 500 11px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
+.cl-tip__kind { color: var(--fg-2); }
+.cl-tip__label { margin-top: 4px; font-weight: 600; color: var(--fg); }
+.cl-tip__note { margin-top: 2px; color: var(--fg-2); }
+.cl-tip img { width: 100%; height: auto; margin-top: 10px; border-radius: 6px; background: #fff; }
+
+/* ---------- footer ---------- */
+.cl-foot { padding: clamp(56px, 8vw, 104px) 0 clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); }
+.cl-foot__in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 28px 56px; }
+.cl-foot__mark { --cl-mark-wdth: 125; font-size: clamp(26px, 3.4vw, 40px); color: var(--fg); }
+.cl-foot__notes { display: grid; gap: 4px; max-width: 46em; }
+.cl-foot__notes p { font-size: var(--fs-caption); line-height: 1.5; color: var(--fg-2); }
+.cl-foot__home {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); text-decoration: none;
+  font: 600 .9375rem/1 var(--font-display); white-space: nowrap;
+}
+.cl-foot__home:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+/* ---------- breakpoints ---------- */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .cl-nav__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cl-nav__tools .btn--sm { width: 36px; padding: 0; gap: 0; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .cl-chip__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cl-chip { padding: 0 12px; }
+}
+@media (max-width: 1099px) {
+  .cl-reel { display: none; }
+  .cl-nav__bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .cl-nav__home { display: none; }
+  .cl-menu-btn { display: inline-grid; margin-left: 2px; }
+}
+/* review MOB-2: on phones the chip is docked in the bar as a 44 px glyph button between the wordmark and the
+   motion toggle (no floating puck over the content); its text stays for screen readers */
+@media (max-width: 759px) {
+  .cl-nav__paper, .cl-nav__cite { display: none; }
+  .cl-nav__tools { gap: 4px; }
+  .cl-chip {
+    order: -1; width: 44px; height: 44px; margin: 0 2px 0 0; padding: 0; justify-content: center; border-radius: 50%;
+    border-color: var(--rule);
+  }
+  .cl-chip__in { gap: 0; }
+  .cl-chip__key { width: 30px; height: 10px; }
+  .cl-chip__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .cl-chip__dot { position: absolute; top: 7px; right: 7px; }
+  .cl-foot__in { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media print {
+  .cl-nav, .cl-sheet, .cl-tip, .cl-chip { display: none !important; }
+}
+@media (forced-colors: active) {
+  .cl-nav::before { background: Canvas; border-bottom: 1px solid CanvasText; }
+  .cl-chip, .cl-motion, .cl-menu-btn { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cl-nav::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

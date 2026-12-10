@@ -1,0 +1,130 @@
+---
+layout: null
+permalink: /SP24CoreLocker.html
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoreLocker: Neuron-level Usage Control · IEEE S&amp;P 2024</title>
+<meta name="description" content="CoreLocker locks a trained neural network with a key cut from its own weights. Extracting its most significant weights at a ratio of 0.05 sends every model tested to random guessing; putting them back restores it. IEEE S&amp;P 2024.">
+<link rel="canonical" href="https://www.zihan.com.au/SP24CoreLocker.html">
+<meta name="theme-color" content="#0B1015">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zihan Wang">
+<meta property="og:title" content="CoreLocker: Neuron-level Usage Control">
+<meta property="og:description" content="A key cut from the model’s own core. Extracting its most significant weights at a ratio of 0.05 sends every model tested to random guessing; putting them back restores it. IEEE S&amp;P 2024.">
+<meta property="og:url" content="https://www.zihan.com.au/SP24CoreLocker.html">
+<meta property="og:image" content="https://www.zihan.com.au/assets/corelocker/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word CORELOCKER with a keyhole in its O, above a glowing neural network whose brightest connections form a magenta key.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoreLocker: Neuron-level Usage Control">
+<meta name="twitter:description" content="A key cut from the model’s own core: extracting its most significant weights at a ratio of 0.05 sends every model tested to random guessing. IEEE S&amp;P 2024.">
+<meta name="twitter:image" content="https://www.zihan.com.au/assets/corelocker/img/og.png">
+<meta name="citation_title" content="CoreLocker: Neuron-level Usage Control">
+<meta name="citation_author" content="Wang, Zihan">
+<meta name="citation_author" content="Ma, Zhongkui">
+<meta name="citation_author" content="Feng, Xinguo">
+<meta name="citation_author" content="Sun, Ruoxi">
+<meta name="citation_author" content="Wang, Hu">
+<meta name="citation_author" content="Xue, Minhui">
+<meta name="citation_author" content="Bai, Guangdong">
+<meta name="citation_publication_date" content="2024">
+<meta name="citation_conference_title" content="2024 IEEE Symposium on Security and Privacy (SP)">
+<meta name="citation_publisher" content="IEEE">
+<meta name="citation_firstpage" content="2497">
+<meta name="citation_lastpage" content="2514">
+<meta name="citation_doi" content="10.1109/SP54263.2024.00233">
+<meta name="citation_pdf_url" content="https://www.zihan.com.au/assets/files/SP24CoreLocker.pdf">
+<link rel="icon" href="/assets/corelocker/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/corelocker/img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/corelocker/fonts/archivo-title.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/corelocker/fonts/plex-sans.woff2" crossorigin>
+<script>
+(function (d) {
+  var h = d.documentElement, p = location.search, m = null;
+  h.className = h.className.replace("no-js", "js");
+  try { m = localStorage.getItem("cl-motion"); } catch (e) {}
+  var os = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (p.indexOf("motion=off") > -1 || m === "off" || (os && m !== "on" && p.indexOf("motion=force") < 0)) h.classList.add("is-reduced");
+})(document);
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ScholarlyArticle",
+ "headline": "CoreLocker: Neuron-level Usage Control",
+ "author": [{"@type": "Person", "name": "Zihan Wang"}, {"@type": "Person", "name": "Zhongkui Ma"},
+            {"@type": "Person", "name": "Xinguo Feng"}, {"@type": "Person", "name": "Ruoxi Sun"},
+            {"@type": "Person", "name": "Hu Wang"}, {"@type": "Person", "name": "Minhui Xue"},
+            {"@type": "Person", "name": "Guangdong Bai"}],
+ "datePublished": "2024", "pagination": "2497-2514",
+ "isPartOf": {"@type": "Book", "name": "2024 IEEE Symposium on Security and Privacy (SP)"},
+ "publisher": {"@type": "Organization", "name": "IEEE"},
+ "identifier": "10.1109/SP54263.2024.00233",
+ "sameAs": "https://doi.org/10.1109/SP54263.2024.00233",
+ "url": "https://www.zihan.com.au/SP24CoreLocker.html"}
+</script>
+<link rel="stylesheet" href="/assets/corelocker/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/corelocker/css/base.css">
+<link rel="stylesheet" href="/assets/corelocker/css/chrome.css">
+<link rel="stylesheet" href="/assets/corelocker/css/hero.css">
+<link rel="stylesheet" href="/assets/corelocker/css/brief.css">
+<link rel="stylesheet" href="/assets/corelocker/css/trained.css">
+<link rel="stylesheet" href="/assets/corelocker/css/shipped.css">
+<link rel="stylesheet" href="/assets/corelocker/css/threatened.css">
+<link rel="stylesheet" href="/assets/corelocker/css/question.css">
+<link rel="stylesheet" href="/assets/corelocker/css/insight.css">
+<link rel="stylesheet" href="/assets/corelocker/css/method.css">
+<link rel="stylesheet" href="/assets/corelocker/css/bench.css">
+<link rel="stylesheet" href="/assets/corelocker/css/forget.css">
+<link rel="stylesheet" href="/assets/corelocker/css/guarantees.css">
+<link rel="stylesheet" href="/assets/corelocker/css/results.css">
+<link rel="stylesheet" href="/assets/corelocker/css/tiers.css">
+<link rel="stylesheet" href="/assets/corelocker/css/attacks.css">
+<link rel="stylesheet" href="/assets/corelocker/css/scope.css">
+<link rel="stylesheet" href="/assets/corelocker/css/finale.css">
+<link rel="stylesheet" href="/assets/corelocker/css/paper.css">
+<script src="/assets/corelocker/data/paper.js" defer></script>
+<script src="/assets/corelocker/js/core.js" defer></script>
+<script src="/assets/corelocker/js/chrome.js" defer></script>
+<script src="/assets/corelocker/js/hero.js" defer></script>
+<script src="/assets/corelocker/js/brief.js" defer></script>
+<script src="/assets/corelocker/js/trained.js" defer></script>
+<script src="/assets/corelocker/js/shipped.js" defer></script>
+<script src="/assets/corelocker/js/threatened.js" defer></script>
+<script src="/assets/corelocker/js/question.js" defer></script>
+<script src="/assets/corelocker/js/insight.js" defer></script>
+<script src="/assets/corelocker/js/method.js" defer></script>
+<script src="/assets/corelocker/js/guarantees.js" defer></script>
+<script src="/assets/corelocker/js/attacks.js" defer></script>
+<script src="/assets/corelocker/js/scope.js" defer></script>
+<script src="/assets/corelocker/js/paper.js" defer></script>
+<!-- review X-2: bench.js, forget.js, results.js, tiers.js and finale.js load on approach (chrome.js, CL.load) -->
+</head>
+<body>
+{% include corelocker/chrome-nav.html %}
+<main id="main">
+{% include corelocker/hero.html %}
+{% include corelocker/brief.html %}
+{% include corelocker/trained.html %}
+{% include corelocker/shipped.html %}
+{% include corelocker/threatened.html %}
+{% include corelocker/question.html %}
+{% include corelocker/insight.html %}
+{% include corelocker/method.html %}
+{% include corelocker/bench.html %}
+{% include corelocker/forget.html %}
+{% include corelocker/guarantees.html %}
+{% include corelocker/results.html %}
+{% include corelocker/tiers.html %}
+{% include corelocker/attacks.html %}
+{% include corelocker/scope.html %}
+{% include corelocker/finale.html %}
+{% include corelocker/paper.html %}
+</main>
+{% include corelocker/chrome-foot.html %}
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* finale.css: styles for #finale (ticket T6). Every selector starts with .finale or #finale; keyframes finale-*; local properties --finale-*. */
+.finale { --finale-kw: 240px; --finale-fs: calc(min(100vw - 2 * var(--pad), var(--wrap)) * .9 / 9.07); --finale-open: var(--dur-word); --finale-em: max(132px, 18vmin); padding-bottom: clamp(88px, 11vw, 160px); }
+.finale .chapter { margin-bottom: clamp(24px, 4vw, 56px); }
+.finale__track { --track: 280svh; }
+.finale__stage { background: var(--void); isolation: isolate; }
+.finale__cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.finale__halo { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+    radial-gradient(ellipse 46% 30% at 50% var(--finale-cy, 45%), color-mix(in srgb, var(--void) 86%, transparent), color-mix(in srgb, var(--void) 0%, transparent) 72%), radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, color-mix(in srgb, var(--void) 70%, transparent)); }
+.finale__plate { position: absolute; z-index: 4; top: calc(var(--nav-h) + 18px); right: var(--pad); margin: 0; }
+.finale__center { position: absolute; z-index: 2; left: 0; right: 0; top: var(--finale-cy, 45%); transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.finale__title { position: relative; margin: 0; color: var(--frost); white-space: nowrap; font-family: var(--font-title); font-size: var(--finale-fs); line-height: .86; letter-spacing: -.01em; font-variation-settings: "wdth" 125, "wght" 820; transition: font-variation-settings var(--finale-open) var(--ease-out), color var(--finale-open) var(--ease-out), text-shadow var(--finale-open) var(--ease-out); text-shadow: 0 0 .5em color-mix(in srgb, var(--signal) 16%, transparent); }
+.finale__word { display: inline-block; }
+.finale__ul { position: absolute; left: .02em; right: .02em; bottom: -.16em; height: 3px; border-radius: 2px; background: var(--signal); transform-origin: left center; box-shadow: var(--glow-signal); transition: transform var(--finale-open) var(--ease-out) 120ms, opacity var(--dur-fade) linear; }
+
+/* the lock: an emblem of radius 9vmin (132 px on phones) above the title; the key goes into its keyhole and stays */
+.finale__emblem { position: relative; flex: none; width: var(--finale-em); height: var(--finale-em); margin-bottom: calc(var(--finale-em) * .2); color: var(--frost-2); transition: color var(--finale-open) var(--ease-out); }
+.finale__hair { position: absolute; inset: -6px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--signal) 70%, transparent); box-shadow: 0 0 26px color-mix(in srgb, var(--signal) 30%, transparent), inset 0 0 12px color-mix(in srgb, var(--signal) 18%, transparent); transition: border-color var(--finale-open) var(--ease-out), box-shadow var(--finale-open) var(--ease-out); }
+.finale__ering { position: absolute; inset: 0; border-radius: 50%; border: calc(var(--finale-em) * .0985) solid currentColor; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frost) 25%, transparent), 0 0 40px color-mix(in srgb, var(--void) 80%, transparent); }
+.finale__plug { position: absolute; inset: calc(var(--finale-em) * .0833); border-radius: 50%; font-size: calc(var(--finale-em) * 1.038); background: radial-gradient(circle at 34% 28%, color-mix(in srgb, currentColor 82%, var(--frost)), currentColor 62%, color-mix(in srgb, currentColor 86%, var(--void))); }
+.finale__khw { position: absolute; left: 50%; top: 50%; width: .654em; height: .654em; margin: -.4em 0 0 -.327em; transform-origin: 50% 50%; will-change: transform; }
+.finale__kh, .finale__kg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.finale__kh { transform-origin: 50% 50%; transition: transform var(--dur-ui) var(--ease-out); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--key) 90%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--key) 55%, transparent)); }
+.finale__kh-hole { fill: var(--void); stroke: var(--key-l); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: stroke var(--dur-ui) var(--ease-out); }
+/* the breathing rim: only this layer's opacity animates (compositor), a few times per visit, never under reduced motion */
+.finale__kg { opacity: 0; pointer-events: none; will-change: opacity; filter: drop-shadow(0 0 6px var(--key)); }
+.finale__kg path { fill: none; stroke: var(--key-l); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+html.js:not(.is-reduced) .finale.is-live:not(.is-open):not(.is-static) .finale__kg { animation: finale-breathe 2.8s var(--ease-inout) 4; }
+@keyframes finale-breathe { 0%, 100% { opacity: 0; } 50% { opacity: .85; } }
+
+.finale__tray { position: absolute; z-index: 3; left: 50%; bottom: calc(44px + clamp(24px, 5.5svh, 60px)); transform: translateX(-50%); display: flex; align-items: center; gap: clamp(20px, 2.4vw, 32px); padding: 12px 22px 12px 12px; max-width: calc(100% - 2 * var(--pad)); border: 1px solid var(--rule); border-radius: 24px; background: var(--scrim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow-slate); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), visibility 0s linear 0s; }
+html.js .finale.is-open .finale__tray { opacity: 0; transform: translate(-50%, 16px); visibility: hidden; transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), visibility 0s linear 400ms; }
+.finale__slot { position: relative; flex: none; width: calc(var(--finale-kw) + 36px); height: calc(var(--finale-kw) / 3 + 24px); border-radius: 14px; background: var(--void); background: color-mix(in srgb, var(--void) 72%, transparent); box-shadow: inset 0 0 0 1px var(--rule), inset 0 10px 26px var(--void); box-shadow: inset 0 0 0 1px var(--rule), inset 0 10px 26px color-mix(in srgb, var(--void) 90%, transparent); }
+.finale__slot-in { position: absolute; left: 18px; top: 12px; width: var(--finale-kw); height: calc(var(--finale-kw) / 3); color: var(--vault-3); }
+.finale__slot-in svg { width: 100%; height: 100%; }
+.finale__slot-in path { stroke: var(--vline); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.finale__ctl { display: grid; gap: 10px; justify-items: start; max-width: 15.5em; }
+.finale__hint { font-size: var(--fs-caption); line-height: 1.4; color: var(--fg-2); }
+.finale__hint-p { display: none; }
+.finale__hint { transition: opacity var(--dur-fade) var(--ease-out); }
+.finale.is-open .finale__hint { opacity: 0; }
+.finale__turn { gap: 10px; }
+.finale__turn[disabled] { opacity: 1; --btn-bg: transparent; --btn-fg: var(--c-signal); --btn-bd: color-mix(in srgb, var(--signal) 55%, transparent); }
+.finale__key { position: absolute; z-index: 5; left: 0; top: 0; width: var(--finale-kw); height: calc(var(--finale-kw) / 3); color: var(--key); opacity: 0; transform-origin: 25% 47.5%; will-change: transform, opacity; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--key) 55%, transparent)); }
+.finale__key svg { width: 100%; height: 100%; pointer-events: none; }
+.finale__key.is-drag { cursor: grabbing; filter: drop-shadow(0 0 22px color-mix(in srgb, var(--key) 75%, transparent)); }
+.finale.is-open .finale__key, .finale.is-run .finale__key { cursor: default; pointer-events: none; }
+.finale.is-near .finale__kh { transform: scale(1.12); }
+.finale.is-near .finale__kh-hole { stroke: var(--frost); }
+.finale__hud { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; text-align: center; display: grid; place-items: center; }
+.finale__ro { grid-area: 1 / 1; transition: opacity var(--dur-fade) var(--ease-out) 760ms; }
+.finale__ro--locked { transition-duration: 200ms; transition-delay: 500ms; }
+.finale__ro::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 12px; border-radius: 50%; vertical-align: .05em; background: var(--signal); box-shadow: var(--glow-signal); }
+.finale__ro--locked::before { background: var(--ash); box-shadow: none; }
+.finale__f { text-transform: none; font-family: var(--font-mono); letter-spacing: .02em; color: var(--fg); }
+.finale__f sup { font-size: .8em; vertical-align: .45em; line-height: 0; }
+.finale__ro--locked { opacity: 0; }
+.finale__ro:focus { outline: none; }
+.finale__ro:focus-visible { outline: 2px solid var(--fg-2); outline-offset: 6px; border-radius: 2px; }
+.finale__after { padding-top: clamp(72px, 10vw, 144px); }
+.finale__body { margin-top: var(--s-5); }
+.finale__body:focus { outline: none; }
+.finale__close { position: relative; max-width: 26em; margin-top: clamp(28px, 4vw, 44px); padding-top: 22px; border-top: 1px solid var(--rule); font: 600 var(--fs-h3)/1.25 var(--font-display); letter-spacing: -.008em; color: var(--fg); text-wrap: balance; }
+.finale__close::before { content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 2px; background: var(--c-signal); }
+
+/* locked (JS only; the no-JS page shows the restored still) */
+html.js .finale:not(.is-open):not(.is-static) .finale__title { color: var(--ash); font-variation-settings: "wdth" 62, "wght" 900; text-shadow: none; }
+html.js .finale:not(.is-open):not(.is-static) .finale__emblem { color: var(--ash); }
+html.js .finale:not(.is-open):not(.is-static) .finale__hair { border-color: color-mix(in srgb, var(--frost) 30%, transparent); box-shadow: none; }
+html.js .finale:not(.is-open):not(.is-static) .finale__ul { transform: scaleX(0); transition-delay: 0ms; }
+html.js .finale:not(.is-open):not(.is-static) .finale__ro--locked { opacity: 1; transition-delay: 0ms; }
+html.js .finale:not(.is-open):not(.is-static) .finale__ro--restored { opacity: 0; transition-delay: 0ms; }
+html.js .finale.is-relock { --finale-open: 400ms; }
+html.js .finale.is-fast { --finale-open: 480ms; }
+html.is-reduced .finale { --finale-open: 1ms; }
+html.is-reduced .finale *, html.is-reduced .finale *::before { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+.finale__halo::after { content: ""; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 34% 24% at 50% var(--finale-cy, 45%), color-mix(in srgb, var(--signal) 18%, transparent), transparent 70%); }
+html.js:not(.is-reduced) .finale.is-open:not(.is-relock) .finale__halo::after { animation: finale-bloom 1800ms var(--ease-out) both; }
+@keyframes finale-bloom { 0% { opacity: 0; transform: scale(.6); } 22% { opacity: 1; } 100% { opacity: .35; transform: scale(1.3); } }
+
+/* no JS, or a section that failed: the restored still as static text and title */
+html.no-js .finale__stage, .finale.is-static .finale__stage { position: relative; height: auto; min-height: 0; overflow: visible; padding: clamp(56px, 8vw, 104px) 0 0; }
+.finale.is-static .finale__track { height: auto; }
+.finale.is-static .js-only { display: none !important; }
+html.no-js .finale__center, .finale.is-static .finale__center { position: relative; top: auto; transform: none; padding: 40px 0 72px; }
+html.no-js .finale__plate, .finale.is-static .finale__plate { position: relative; top: auto; right: auto; width: min(100% - 2 * var(--pad), var(--wrap)); margin: 0 auto; }
+html.no-js .finale__hud, .finale.is-static .finale__hud { position: relative; }
+html.no-js .finale__halo, .finale.is-static .finale__halo { display: none; }
+html.no-js .finale__ro--locked, .finale.is-static .finale__ro--locked { display: none; }
+@media (min-width: 760px) and (max-width: 1099px) { .finale { --finale-kw: 220px; } }
+@media (max-width: 759px) { .finale { --finale-kw: 196px; --finale-em: 132px; }
+  .finale__track { --track: 240svh; }
+  .finale__stage { --finale-cy: 40%; }
+  .finale__emblem { margin-bottom: 26px; }
+  .finale__plate { top: auto; bottom: calc(44px + 12px); left: var(--pad); right: auto; font-size: 11px; }
+  .finale__tray { flex-direction: column; gap: 12px; padding: 12px 12px 14px; border-radius: 22px; bottom: calc(44px + 44px); width: max-content; }
+  .finale__ctl { justify-items: center; text-align: center; }
+  .finale__hint-d { display: none; }
+  .finale__hint-p { display: inline; }
+  .finale__hud { padding: 8px 16px; min-height: 44px; font-size: 11px; letter-spacing: .06em; text-align: left; }
+  .finale__ro { line-height: 1.35; } }

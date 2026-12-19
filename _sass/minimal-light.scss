@@ -541,6 +541,48 @@ details[open] > summary::after {
   font-weight: 600;
 }
 
+// Two honours share one line, parted by a quiet dot. The dot hangs in the gap
+// to the left of the second honour; when that honour wraps to its own line the
+// dot falls outside the box and is clipped, so no line starts or ends with it.
+
+.pub .periodical.honor {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2em;
+  overflow: hidden;
+}
+
+.pub .honor > span {
+  position: relative;
+}
+
+.pub .honor > span + span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.6em;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+}
+
+// Small line-drawn trophy in front of an award, in the accent colour.
+
+.pub .honor .trophy {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.25em;
+  vertical-align: -0.11em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 // Links row: PDF, Website, BibTeX on one line in every engine. The BibTeX
 // panel sits out of flow under the whole row; the script in
 // _layouts/homepage.html adds a matching margin-bottom so the page moves down.

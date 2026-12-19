@@ -21,7 +21,7 @@ I hold a PhD from UQ, supervised by <a href="https://baigd.github.io/" target="_
 - **[Dec. 2026]** Our paper on purpose-limited model training has been accepted to IEEE TIFS.
 - **[Nov. 2026]** Awarded an EMCR Intra-faculty Collaboration Research Grant ($19,774).
 - **[Oct. 2026]** Our work on neural network verification has been accepted to ICSE’27.
-- **[Sep. 2026]** Catch-Only-One was accepted to NeurIPS’26 <span class="honor">(Oral, top 0.4%)</span>!
+- **[Sep. 2026]** Catch-Only-One was accepted to NeurIPS’26 <span class="honor">(Oral, 1 in 70 accepted papers)</span>!
 - **[Sep. 2026]** Our NTE work won the <span class="honor">Best Paper Award (Runner-Up)</span> at <a href="https://lifegenip.cc/" target="_blank"><u>ECCV’26 LifeGenIP</u></a>!
 - **[Jul. 2026]** I will serve as a PC member for <a href="https://www.ndss-symposium.org/ndss2027" target="_blank"><u>NDSS’27</u></a> and <a href="https://www.usenix.org/conference/usenixsecurity27" target="_blank"><u>USENIX Security’27</u></a>.
 - **[Apr. 2026]** Our paper on data privacy tracing has been accepted to IEEE TDSC’26.

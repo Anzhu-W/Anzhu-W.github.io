@@ -11,7 +11,7 @@
     <h3 class="title"><a href="https://trusted-system-lab.github.io/model-specificity/" target="_blank">Catch-Only-One: Non-Transferable Examples for Model-Specific Authorization</a></h3>
     <div class="author"><u><strong>Zihan Wang</strong></u>, <span class="nw">Zhiyong (Ethan) Ma</span>, <span class="nw">Zhongkui Ma</span>, <span class="nw">Shuofeng Liu</span>, <span class="nw">Akide Liu</span>, <span class="nw">Derui Wang</span>, <span class="nw">Minhui Xue</span>, <span class="nw">Guangdong Bai</span>.</div>
     <div class="periodical">Neural Information Processing Systems <strong>(NeurIPS)</strong>, <span class="nw">Sep. 2026</span>.</div>
-    <div class="periodical honor">Oral (top 0.4%)</div>
+    <div class="periodical honor"><span>Oral (1 in 70)</span> <span><svg class="trophy" viewBox="1.5 1.5 13 13" aria-hidden="true" focusable="false"><path d="M5 2.6h6V6a3 3 0 0 1-6 0zM5 3.7H3v.5a2.1 2.1 0 0 0 2.1 2.1M11 3.7h2v.5a2.1 2.1 0 0 1-2.1 2.1M8 9v2.3M6.4 11.3h3.2l.7 2.1H5.7z"/></svg>Best Paper Runner-Up <span class="nw">@ ECCV’26 LifeGenIP</span></span></div>
     <div class="links">
       <a href="https://arxiv.org/pdf/2510.10982" target="_blank">PDF</a>
       <a href="https://trusted-system-lab.github.io/model-specificity/" target="_blank">Website</a>

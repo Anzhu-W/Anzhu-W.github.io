@@ -1,838 +1,951 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap');
+// Zihan Wang, homepage.
+// One family (Crimson Pro, self-hosted), near-monochrome ink, one accent,
+// purple venue badges, hairlines.
+// Rhythm: a 4px unit; body text 17/24. Grid: profile | label | text.
+
+// Rhythm: u(n) is n units of 4px, compiled to rem.
+@function u($n) {
+  @return $n * 0.25rem;
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("../fonts/crimson-pro.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+// ---------------------------------------------------------------- tokens
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --ink: #141414;             // 18.4:1 on --bg
+  --ink-2: #5f5f5f;           // 6.4:1, secondary text
+  --line: #c9c9c9;            // link underlines
+  --rule: #e6e6e6;            // hairlines between rows
+  --accent: #c4301c;          // 5.6:1, honours, hover, focus
+  --tint: #f5f5f5;            // code ground
+  --plate: #ffffff;           // figure ground
+  --badge: #330662;           // venue badges, white text 15:1
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.12);
+
+  --serif: "Crimson Pro", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --pad: 2.5rem;              // page margin
+  --top: 6rem;                // top margin (and sticky offset)
+  --profile: 14rem;
+  --gutter: 4.5rem;
+  --label: 7.5rem;
+  --label-gap: 1.5rem;
+  --main: 42rem;
+  --thumb: 10.5rem;
+}
+
+
+// Screen only: paper always gets the light ink.
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --ink: #ececec;           // 15.9:1
+    --ink-2: #a3a3a3;         // 7.4:1
+    --line: #4d4d4d;
+    --rule: #272727;
+    --accent: #ff7a5c;        // 7.3:1
+    --tint: #1b1b1b;
+    --plate: #dbdbdb;         // white dimmed like the figures it holds
+    --badge: #6b4b96;         // white text 6.9:1
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+// ---------------------------------------------------------------- base
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
-  background-color: #fff;
-  padding: 0px;
-  font: 16.0px/1.5 Crimson Pro, serif;
-  color: #595959;
-  font-weight: 400;
-  margin: 0
-}
-
-.pub-row {
-  display: flex;
-  align-items: center;
-}
-
-a.no-color {
-  color: unset !important;
-}
-
-.social-icons a {
-  display: inline-block;
-  height: 2.4rem;
-  width: 2.4rem;
-  background-color: transparent;
-  color: #57068c !important;
-  border-radius: 100%;
-  text-align: center;
-  font-size: 1.15rem;
-  line-height: 0rem;
-  margin-right: 1rem
-}
-
-@media (prefers-color-scheme: dark) {
-  .social-icons a {
-    color: #b8b8b8 !important;
-  }
-}
-
-.social-icons a:last-child {
-  margin-right: 0
-}
-
-.social-icons a:hover {
-  background-color: transparent;
-  color: transparent;
-  transform: scale(1.3)
-}
-
-/*
-    .social-icons a:after {
-        content: '';
-        display: block;
-        margin: 0px;
-        height: 1px;
-        width: 0px;
-        background: transparent;
-        transition: width .5s ease, background-color .5s ease;
-      }
-      .social-icons a:hover:after {
-        width: 100%;
-        background: #337ab7;
-      }
-     */
-
-@media (prefers-color-scheme: dark) {
-  .social-icons a:last-child {
-    margin-right: 0
-  }
-
-  .social-icons a:hover {
-    background-color: transparent;
-    color: black;
-    transform: scale(1.2)
-  }
-
-  /*
-    .social-icons a:after {
-        content: '';
-        display: block;
-        margin: 0px;
-        height: 1px;
-        width: 0px;
-        background: transparent;
-        transition: width .5s ease, background-color .5s ease;
-      }
-
-    .social-icons a:hover:after {
-        width: 100%;
-        background: #a0b0ff;
-      }
-    */
-}
-
-.icon-button {
-  background-color: white;
-  border-radius: 3.6rem;
-  cursor: pointer;
-  display: inline-block;
-  font-size: 2.0rem;
-  height: 3.6rem;
-  line-height: 3.6rem;
-  margin: 0 5px;
-  position: relative;
-  text-align: center;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  width: 3.6rem
-}
-
-.icon-button span {
-  border-radius: 0;
-  display: block;
-  height: 0;
-  left: 50%;
   margin: 0;
-  position: absolute;
-  top: 50%;
-  -webkit-transition: all 0.3s;
-  -moz-transition: all 0.3s;
-  -o-transition: all 0.3s;
-  transition: all 0.3s;
-  width: 0
-}
-
-.icon-button:hover span {
-  width: 3.6rem;
-  height: 3.6rem;
-  border-radius: 3.6rem;
-  margin: -1.8rem
-}
-
-.twitter span {
-  background-color: #4099ff
-}
-
-.facebook span {
-  background-color: #4286f4
-}
-
-.linkedin span {
-  background-color: #0077B5
-}
-
-.github span {
-  background-color: #000
-}
-
-email {
-  font-size: 14px;
-  font-family: "Ubuntu Mono";
-}
-
-.icon-button i {
-  background: none;
-  color: white;
-  height: 3.6rem;
-  left: 0;
-  line-height: 3.6rem;
-  position: absolute;
-  top: 0;
-  -webkit-transition: all 0.3s;
-  -moz-transition: all 0.3s;
-  -o-transition: all 0.3s;
-  transition: all 0.3s;
-  width: 3.6rem;
-  z-index: 10
-}
-
-.icon-button .icon-twitter {
-  color: #4099ff
-}
-
-.icon-button .icon-facebook {
-  color: #4286f4
-}
-
-.icon-button .icon-github {
-  color: #000;
-}
-
-.icon-button .icon-linkedin {
-  color: #0077B5
-}
-
-.icon-button:hover .icon-twitter,
-.icon-button:hover .icon-facebook,
-.icon-button:hover .icon-github,
-.icon-button:hover .icon-linkedin {
-  color: white
-}
-
-// autocolor {
-//   color: #595959;
-// }
-
-autocolor {
-  color: #57068c;
-}
-
-lightonly {
-  visibility: visible;
-}
-
-darkonly {
-  visibility: hidden;
-}
-
-education {
-  font-weight: 500;
-  font-size: 115%;
-}
-
-papertitle {
-  font-weight: 600;
-  font-size: 100%;
-}
-
-.honor {
-  color: #c00000;
-  white-space: nowrap;
-}
-
-// News: scroll box sized to the seven latest items; it grows while being
-// scrolled (see _layouts/homepage.html). A soft fade marks any edge with more.
-.news {
-  --fade-top: 0px;
-  --fade-bottom: 1.4em;
-  max-height: 11.2em;
-  overflow-y: auto;
-  transition: max-height 0.35s ease;
-  margin-bottom: 20px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
-          mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
-}
-
-.news.scrolled {
-  --fade-top: 1.2em;
-}
-
-.news.at-end {
-  --fade-bottom: 0px;
-}
-
-.news ul {
-  margin: 0;
-}
-
-// Projects: click a title to reveal its figure.
-.project {
-  margin: 0.2rem 0 0.5rem;
-}
-
-.project > summary {
-  list-style: none;
-  cursor: pointer;
-  font-size: 1.02rem;
-  font-weight: 600;
-  padding: 0.1rem 0;
-}
-
-.project > summary::-webkit-details-marker {
-  display: none;
-}
-
-.project > summary::before {
-  content: "";
-  display: inline-block;
-  width: 0.42em;
-  height: 0.42em;
-  margin: 0 0.65em 0.14em 0.1em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  opacity: 0.55;
-  transform: rotate(-45deg);
-  transition: transform 0.2s ease;
-}
-
-.project[open] > summary::before {
-  transform: rotate(45deg);
-}
-
-.project > summary:hover::before {
-  opacity: 0.9;
-}
-
-.project > summary .venues {
-  font-weight: 400;
-}
-
-.project[open] > summary {
-  margin-bottom: 0.55rem;
-}
-
-.project[open] > :not(summary) {
-  animation: project-reveal 0.25s ease;
-}
-
-@keyframes project-reveal {
-  from { opacity: 0; transform: translateY(-4px); }
-  to   { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .news { transition: none; }
-  .project > summary::before { transition: none; }
-  .project[open] > :not(summary) { animation: none; }
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #404040;
-    color: #eee6f3;
-  }
-
-  autocolor {
-    color: #ab82c5;
-  }
-
-  lightonly {
-    visibility: hidden;
-  }
-
-  darkonly {
-    visibility: visible;
-  }
-
-  papertitle {
-    color: #eeeff0;
-  }
-
-  .honor {
-    color: #ff6b6b;
-  }
-
-}
-
-
-.image {
-  border-radius: 0.35em;
-  border: 0;
-  display: inline-block;
-  position: relative;
-}
-
-.image:before {
-  -moz-transition: opacity 0.2s ease-in-out;
-  -webkit-transition: opacity 0.2s ease-in-out;
-  -ms-transition: opacity 0.2s ease-in-out;
-  transition: opacity 0.2s ease-in-out;
-  border-radius: 0.35em;
-  content: '';
-  display: block;
-  height: 100%;
-  left: 0;
-  opacity: 0.5;
-  position: absolute;
-  top: 0;
-  width: 100%;
-}
-
-// .image.avatar {
-//   border-radius: 0%;
-// }
-
-
-.image.avatar:before {
-  display: none;
-}
-
-.image.avatar img {
-  border-radius: 20%;
-  width: 90%;
-  padding: 50px;
-  border: 2px solid #ddd;
-  padding: 8px;
-  box-shadow: 0 -1px 5px 1px rgba(200, 200, 200, 0.3);
-}
-
-.image.logo img {
-  border-radius: 0%;
-  width: 100%;
-  padding: 50px;
-  // border: 2px solid #ddd;
-  opacity: 0.5;
-  padding: 10px;
-  box-shadow: 0 0px 0px 0px rgba(200, 200, 200, 0.3);
-  margin-left: -8px;
-  margin-top: -58px;
-  margin-bottom: -10px;
-}
-
-
-
-#header .image.avatar {
-  margin: 0 0 em 0;
-  width: 8.00em;
-}
-
-// #header .image.logo {
-//   margin: 0 0 em 0;
-//   width: 8.00em;
-// }
-
-h3 {
-  font-weight: 400;
-  color: #000;
-  margin: 0 0 0px;
-}
-
-h4 {
-  font-weight: 400;
-  color: #545353;
-  margin: 0 0 5px;
-}
-
-
-h5,
-h6 {
-  font-weight: 600;
-  color: #404040;
-  margin: 0 0 20px;
-}
-
-h1 {
-  font-weight: 500;
-  color: #000000;
-  margin: 0 0 8px;
-}
-
-h2 {
-  color: #000000;
-  font-weight: 500;
-  margin: 2px 0px 15px;
-  font-size: 157%;
-}
-
-@media (prefers-color-scheme: dark) {
-
-  h1,
-  h3 {
-    font-weight: 300;
-    color: #fff;
-    margin: 0 0 20px;
-  }
-
-  h4 {
-    font-weight: 400;
-    color: #d6d6d6;
-    margin: 0 0 5px;
-  }
-
-  h5,
-  h6 {
-    color: #d6d6d6;
-  }
-
-  h2 {
-    color: #d6d6d6;
-  }
-
-  email {
-    font-size: 14px;
-    color: #d6d6d6;
-    font-family: "Ubuntu Mono";
-  }
-}
-
-p,
-ul,
-ol,
-table,
-pre,
-dl {
-  margin: 0 0 20px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
-h3 {
-  line-height: 1.1;
-}
-
-h1 {
-  font-size: 28px;
-}
-
-a {
-  color: #702b9d;
-  text-decoration: none;
-}
-
-a:hover {
-  color: #330662;
-}
-
-@media (prefers-color-scheme: dark) {
-  a {
-    color: #ab82c5;
-  }
-}
-
-a small {
-  font-size: 11px;
-  color: #777;
-  margin-top: -0.3em;
-  display: block;
-}
-
-a:hover small {
-  color: #777;
-}
-
-.wrapper {
-  width: 960px;
-  margin: 0 auto;
-}
-
-blockquote {
-  border-left: 1px solid #e5e5e5;
+h3,
+p,
+ol,
+ul,
+pre {
   margin: 0;
-  padding: 0 0 0 20px;
-  font-style: italic;
-}
-
-code,
-pre {
-  font-family: Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
-  color: #333;
-}
-
-pre {
-  max-width: 500px;
-  padding: 8px 15px;
-  background: #f8f8f8;
-  border-radius: 5px;
-  border: 1px solid #e5e5e5;
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  text-align: left;
-  padding: 5px 10px;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-dt {
-  color: #444;
-  font-weight: 500;
-}
-
-th {
-  color: #444;
-}
-
-@media (prefers-color-scheme: dark) {
-  th {
-    color: rgb(62, 183, 240);
-  }
-
-  dt {
-    color: rgb(62, 183, 240);
-  }
 }
 
 img {
   max-width: 100%;
 }
 
-header {
-  width: 232px;
-  float: left;
-  position: fixed;
-  -webkit-font-smoothing: subpixel-antialiased;
-  padding-top: 4.0em;
-  text-align: center
-}
-
-
-
-header ul {
-  list-style: none;
-  height: 40px;
-  padding: 0;
-  background: #f4f4f4;
-  border-radius: 5px;
-  border: 1px solid #e0e0e0;
-  width: 270px;
-}
-
-header li {
-  width: 89px;
-  float: left;
-  border-right: 1px solid #e0e0e0;
-  height: 40px;
-}
-
-header li:first-child a {
-  border-radius: 5px 0 0 5px;
-}
-
-header li:last-child a {
-  border-radius: 0 5px 5px 0;
-}
-
-header ul a {
-  line-height: 1;
-  font-size: 11px;
-  color: #999;
-  display: block;
-  text-align: center;
-  padding-top: 6px;
-  height: 34px;
-}
-
-header ul a:hover {
-  color: #999;
-}
-
-header ul a:active {
-  background-color: #f0f0f0;
-}
-
+b,
 strong {
-  color: #222;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-  strong {
-    color: #eeeff0;
-  }
-}
-
-header ul li+li+li {
-  border-right: none;
-  width: 89px;
-}
-
-header ul a strong {
-  font-size: 14px;
-  display: block;
-  color: #222;
-}
-
-section {
-  width: 650px;
-  float: right;
-  padding-top: 4.0em;
-  padding-bottom: 50px;
-}
-
-small {
-  font-size: 11px;
-}
-
-hr {
-  border: 0;
-  background: #e5e5e5;
-  height: 1px;
-  margin: 0 0 20px;
-}
-
-footer {
-  width: 232px;
-  float: left;
-  position: fixed;
-  bottom: 30px;
-  -webkit-font-smoothing: subpixel-antialiased;
-  text-align: center;
-}
-
-@media print,
-screen and (max-width: 960px) {
-
-  .pub-row {
-    display: flex;
-    align-items: center;
-  }
-
-  div.wrapper {
-    width: auto;
-    margin: 0;
-  }
-
-
-  header,
-  section,
-  footer {
-    float: none;
-    position: static;
-    width: auto;
-  }
-
-  header {
-    padding-right: 320px;
-  }
-
-  section {
-    border: 1px solid #e5e5e5;
-    border-width: 1px 0;
-    padding: 20px 0;
-    margin: 0 0 20px;
-  }
-
-  header a small {
-    display: inline;
-  }
-
-  header ul {
-    position: absolute;
-    right: 50px;
-    top: 52px;
-  }
-
-
-  .image.avatar img {
-    border-radius: 20%;
-    width: 180px;
-    padding: 5px;
-  }
-
-  .image.logo img {
-    border-radius: 0%;
-    width: 117px;
-    padding: 3px;
-    margin-top: -20px;
-  }
-
-  #head1o2 {
-    visibility: hidden;
-  }
-
-  #head2o2 {
-    visibility: hidden;
-  }
-
-}
-
-@media print,
-screen and (max-width: 960px) {
-  body {
-    word-wrap: break-word;
-    padding: 15px;
-  }
-
-  .pub-row {
-    display: flex;
-    align-items: center;
-  }
-
-  header {
-    padding: 0;
-  }
-
-  header ul,
-  header p.view {}
-
-  pre,
-  code {
-    word-wrap: normal;
-  }
-}
-
-@media print,
-screen and (max-width: 480px) {
-
-  .pub-row {
-    display: block;
-    align-items: center;
-  }
-
-  body {
-    padding: 15px;
-  }
-
-  header ul {
-    width: 99%;
-  }
-
-  header li,
-  header ul li+li+li {
-    width: 33%;
-  }
-
-  .image.avatar img {
-    border-radius: 20%;
-    width: 180px;
-    padding: 3px;
-  }
-
-  #head1o2 {
-    visibility: hidden;
-  }
-
-  #head2o2 {
-    visibility: hidden;
-  }
-
-}
-
-@media print {
-  body {
-    padding: 0.4in;
-    font-size: 12pt;
-    color: #444;
-  }
-}
-
-.biblink {
+u {
   text-decoration: none;
-  display: inline;
-  margin-right: 0px;
 }
 
-.fakelink {
-  text-decoration: none;
+sup {
+  font-size: 0.7em;
+  line-height: 0;
+  position: relative;
+  top: -0.42em;
+  vertical-align: baseline;
+}
+
+a,
+.pub .bib > summary {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.24em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+// Two kinds of disclosure (projects, BibTeX) share one quiet +/- glyph.
+summary {
+  list-style: none;
   cursor: pointer;
 }
 
-.bibref {
-  font-size: 70%;
-  margin-top: 10px;
-  margin-left: 0px;
+summary::-webkit-details-marker {
   display: none;
-  font-family: monospace;
+}
+
+summary::after {
+  content: "+";
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+details[open] > summary::after {
+  content: "\2212";
+}
+
+// Never break inside a personal name or a date.
+.nw,
+.pub u {
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+// ---------------------------------------------------------------- page grid
+
+.page {
+  display: grid;
+  grid-template-columns: var(--profile) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  max-width: calc(var(--profile) + var(--gutter) + var(--main) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: var(--top) var(--pad) u(32);
+}
+
+// ---------------------------------------------------------------- profile
+
+.profile {
+  position: sticky;
+  top: var(--top);
+  align-self: start;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  margin-top: 0.5rem;         // top edge on the cap height of the first line
+  height: auto;
+  aspect-ratio: 4 / 5;        // a little wider than the 620x827 file: trims sky and hem
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 2px;
+  background: var(--tint);
+}
+
+.identity {
+  margin-top: u(6);
+}
+
+.profile h1 {
+  font-size: 2rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  margin-bottom: u(3);
+}
+
+.profile .role,
+.profile .affiliation {
+  font-size: 1rem;
+  line-height: 1.375rem;
+}
+
+.profile .role {
+  font-weight: 500;
+}
+
+.profile .affiliation {
+  color: var(--ink-2);
+}
+
+.profile .affiliation a,
+.profile .email a {
+  text-decoration: none;
+}
+
+.profile .email {
+  margin-top: u(3);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  color: var(--ink-2);
+}
+
+.social {
+  display: flex;
+  gap: u(2);
+  margin-top: u(4);
+  margin-left: u(-1.5);
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--ink-2);
+}
+
+.social svg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  fill: currentColor;
+}
+
+// ---------------------------------------------------------------- sections
+
+.sec {
+  margin-top: u(20);
+}
+
+.sec:first-child {
+  margin-top: 0;
+}
+
+.sec > h2 {
+  font-size: 1.625rem;
+  line-height: 2rem;
+  font-weight: 600;
+  margin-bottom: u(5);
+}
+
+// About
+
+.sec-about p,
+.news li {
+  text-align: justify;
+}
+
+.sec-about p {
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  text-wrap: pretty;
+}
+
+.sec-about p + p {
+  margin-top: u(4);
+}
+
+// ---------------------------------------------------------------- news
+// Scroll box sized to the seven latest items; it grows while being scrolled
+// (see _layouts/homepage.html). A soft fade marks any edge with more.
+
+.news {
+  --fade-top: 0px;
+  --fade-bottom: 1.25rem;
+  max-height: 13rem;
+  overflow-y: auto;
+  font-size: 1rem;
+  transition: max-height 0.35s;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+          mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+}
+
+.news.scrolled {
+  --fade-top: 1.25rem;
+}
+
+.news.at-end {
+  --fade-bottom: 0px;
+}
+
+.news:focus-visible {
+  -webkit-mask-image: none;
+          mask-image: none;
+  outline-offset: 4px;
+}
+
+.news ul {
+  list-style: none;
+  padding: 0;
+}
+
+.news li {
+  position: relative;
+  padding-left: 5.75rem;
+  text-wrap: pretty;
+}
+
+.news li + li {
+  margin-top: u(1);
+}
+
+.news li > strong:first-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 400;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.honor {
+  color: var(--accent);
+}
+
+// ---------------------------------------------------------------- projects
+
+// The last row's bottom padding is not needed under it: the next section
+// then sits as far from the last line as everywhere else.
+.projects {
+  margin-bottom: u(-3);
+}
+
+.project + .project {
+  border-top: 1px solid var(--rule);
+}
+
+.project > summary {
+  position: relative;
+  display: block;
+  padding: u(3) 2rem u(3) 0;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.project:first-child > summary {
+  padding-top: 0;
+}
+
+// The glyph ends flush with the rules above and between the rows.
+.project > summary::after {
+  position: absolute;
+  right: 0;
+  top: u(3);
+  width: 1rem;
+  text-align: right;
+  transition: color 0.15s;
+}
+
+.project:first-child > summary::after {
+  top: 0;
+}
+
+// Focus ring around the text line, not the padded row, so the first row
+// (no top padding) gets the same ring as the others.
+.project > summary:focus-visible {
+  outline: none;
+}
+
+.project > summary:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: calc(#{u(3)} - 5px) -5px;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.project:first-child > summary:focus-visible::before {
+  top: -5px;
+}
+
+.project .venues {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.project .figure {
+  margin-bottom: u(6);
+  padding: u(3);
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.project .figure a {
+  display: block;
+}
+
+.project .figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project .triptych {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr 2.32fr;
+  gap: u(3);
+  align-items: center;
+}
+
+.project[open] > .figure {
+  animation: reveal 0.25s;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ---------------------------------------------------------------- publications
+
+.bibliography {
+  list-style: none;
+  padding: 0;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: var(--thumb) minmax(0, 1fr);
+  column-gap: var(--label-gap);
+  align-items: start;
+  padding: u(6) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.pub:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+// 2:1 is close to the paper figures (1.6 to 2.5:1), so little is cropped.
+// The venue badge sits on the top-left corner, just over the edge.
+.pub .thumb {
+  position: relative;
+  display: block;
+  margin-top: u(1.5);
+  aspect-ratio: 2 / 1;
+  text-decoration: none;
+}
+
+.pub .thumb a {
+  display: block;
+  height: 100%;
+}
+
+.pub .thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--plate);
+  box-shadow: var(--shadow);
+}
+
+.pub .badge {
+  position: absolute;
+  top: u(1.5);
+  left: u(-1);
+  padding: 0 u(2);
+  border-radius: 2px;
+  background: var(--badge);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  pointer-events: none;       // a click on it still opens the thumbnail's link
+}
+
+.pub .title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-wrap: balance;
+  margin-bottom: u(1.5);
+}
+
+.pub .title a {
+  text-decoration: none;
+}
+
+.pub .author,
+.pub .periodical {
+  font-size: 1rem;
+  line-height: 1.375rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.pub .author strong {
+  color: var(--ink);
+}
+
+.pub .periodical strong {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.pub .periodical.honor {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+// Links row: PDF, Website, BibTeX on one line in every engine. The BibTeX
+// panel sits out of flow under the whole row; the script in
+// _layouts/homepage.html adds a matching margin-bottom so the page moves down.
+
+.pub .links {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: u(4);
+  row-gap: u(1);
+  margin-top: u(2);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+// inline-block: one box for the label and its glyph, so the focus ring matches PDF's.
+.pub .bib > summary {
+  display: inline-block;
+}
+
+.pub .bib > summary::after {
+  display: inline-block;
+  width: 0.75em;
+  margin-left: 0.2em;
+}
+
+.pub .bib > pre,
+.pub .bib-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 1;
+  margin-top: u(3);
+  padding: u(3) u(4);
+  background: var(--tint);
+  border-radius: 2px;
+  animation: reveal 0.2s;
+}
+
+.pub .bib-panel {
+  padding-right: u(11);   // room for the copy button
+}
+
+.pub .bib pre {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 400;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Hanging indent: wrapped field values hang under their key.
+.pub .bib pre.lined {
+  white-space: normal;
+}
+
+.pub .bib pre.lined .ln {
+  display: block;
+  white-space: pre-wrap;
+  padding-left: 4ch;
+  text-indent: -4ch;
+}
+
+.bib-copy {
+  position: absolute;
+  top: u(1.5);
+  right: u(1.5);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.bib-copy svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Announces "BibTeX copied" to screen readers; never seen.
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bib-copy .i-done { display: none; }
+.bib-copy.done { color: var(--accent); }
+.bib-copy.done .i-copy { display: none; }
+.bib-copy.done .i-done { display: block; }
+
+.footnote {
+  margin-top: u(16);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+// ---------------------------------------------------------------- hover
+// Only where a pointer can hover: a tap on a phone leaves no colour behind.
+
+@media (hover: hover) {
+  a:hover,
+  .pub .bib > summary:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .profile .affiliation a:hover,
+  .profile .email a:hover,
+  .pub .title a:hover {
+    text-decoration: underline;
+  }
+
+  .project > summary:hover,
+  .project > summary:hover::after {
+    color: var(--accent);
+  }
+
+  .bib-copy:not(.done):hover {
+    color: var(--ink);
+  }
+}
+
+// Touch: larger hit areas on the small controls, drawn outside the layout.
+@media (pointer: coarse) {
+  .social a,
+  .pub .links > a,
+  .pub .bib > summary {
+    position: relative;
+  }
+
+  .social a::before,
+  .pub .links > a::before,
+  .pub .bib > summary::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem -0.25rem;
+  }
+
+  .pub .links > a::before,
+  .pub .bib > summary::before {
+    inset: -0.75rem -0.5rem;
+  }
+
+  .bib-copy {
+    top: 0;
+    right: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+// ---------------------------------------------------------------- dark images
+
+@media screen and (prefers-color-scheme: dark) {
+  .pub .thumb img,
+  .project .figure img {
+    filter: brightness(0.86);
+    transition: filter 0.2s;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) and (hover: hover) {
+  .pub:hover .thumb img,
+  .project .figure:hover img {
+    filter: none;
+  }
+}
+
+// ---------------------------------------------------------------- tablet
+// Breakpoints in em follow the reader's default font size, like the rem grid.
+
+@media (max-width: 68.75em) {
+  :root {
+    --pad: 2rem;
+    --top: 4.5rem;
+    --profile: 12.75rem;
+    --gutter: 2.5rem;
+    --label: 6rem;
+    --label-gap: 1rem;
+    --thumb: 8.5rem;
+  }
+
+  .profile h1 {
+    font-size: 1.75rem;
+    line-height: 2rem;
+  }
+}
+
+// Short windows. A sidebar taller than the window would hide its last lines:
+// let it scroll. The news box never fills the window: with the script's
+// max-height it takes the smaller of the two, so seven items stay wherever they fit.
+@media (max-height: 40em) {
+  .profile {
+    position: static;
+  }
+
+  .news {
+    height: 60vh;
+  }
+}
+
+// Landscape phones: a smaller top margin.
+@media (max-height: 31.25em) {
+  :root {
+    --top: 2.5rem;
+  }
+}
+
+// Profile moves above the text; sections keep their label column.
+@media (max-width: 60em) {
+  .page {
+    display: block;
+    max-width: 48rem;
+  }
+
+  .profile {
+    position: static;
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    column-gap: var(--label-gap);
+    align-items: start;
+    margin-bottom: u(14);
+  }
+
+  .identity {
+    margin-top: 0;
+  }
+
+  .portrait {
+    margin-top: 0.3125rem;    // top edge on the cap height of the name
+  }
+}
+
+// ---------------------------------------------------------------- phone
+
+@media (max-width: 40em) {
+  // Too narrow to justify without wide word gaps.
+  .sec-about p,
+  .news li {
+    text-align: left;
+  }
+
+  :root {
+    --pad: 1.25rem;
+    --top: 2.5rem;
+    --label: 5.5rem;
+    --label-gap: 1rem;
+    --thumb: 8rem;
+  }
+
+  .profile {
+    margin-bottom: u(10);
+  }
+
+  .profile h1 {
+    font-size: 1.625rem;
+    line-height: 2rem;
+    margin-bottom: u(1);
+  }
+
+  .portrait {
+    margin-top: 0.375rem;
+  }
+
+  .sec {
+    margin-top: u(14);
+  }
+
+  .sec > h2 {
+    font-size: 1.5rem;
+    margin-bottom: u(4);
+  }
+
+  // The date runs in the line on phones: seven items stay compact.
+  .news {
+    line-height: 1.375rem;
+  }
+
+  .news li {
+    padding-left: 0;
+  }
+
+  .news li + li {
+    margin-top: u(2);
+  }
+
+  .news li > strong:first-child {
+    position: static;
+  }
+
+  .project > summary {
+    padding-right: 1.75rem;
+  }
+
+  .project .venues {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+
+  // Title beside the thumbnail; the rest runs full width below.
+  .pub {
+    row-gap: 0;
+  }
+
+  .pub .pub-text {
+    display: contents;
+  }
+
+  .pub .thumb {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pub .pub-text > .title {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 0;
+    font-size: 1.0625rem;
+    line-height: 1.375rem;
+  }
+
+  .pub .pub-text > :not(.title) {
+    grid-column: 1 / -1;
+  }
+
+  .pub .author {
+    margin-top: u(3);
+  }
+}
+
+// Narrow phones: balance would split "Neuron-level" at the hyphen.
+@media (max-width: 29.9375em) {
+  .pub .title {
+    text-wrap: pretty;
+  }
+}
+
+// ---------------------------------------------------------------- motion, print
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .page {
+    display: block;
+    padding: 0;
+  }
+
+  .profile {
+    position: static;
+    margin-bottom: 2rem;
+  }
+
+  .portrait {
+    width: 8rem;
+  }
+
+  .news {
+    max-height: none !important;
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  .pub .links {
+    margin-bottom: 0 !important;
+  }
+
+  .pub .bib-panel,
+  .pub .bib > pre {
+    position: static;
+  }
+
+  .pub .bib[open] > summary {
+    display: none;
+  }
+
+  .bib-copy {
+    display: none;
+  }
 }

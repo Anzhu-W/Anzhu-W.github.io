@@ -2,145 +2,85 @@
 <html lang="{{ site.lang | default: "en-US" }}">
 
 <head>
-  <title>{{ site.title }}</title>
-
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
   <meta name="description" content="{{ site.description }}">
   {% if site.keywords %}
   <meta name="keywords" content="{{ site.keywords }}">
   {% endif %}
   {% if site.canonical %}
-  <link rel="canonical" href="{{ site.canonical }}" />
+  <link rel="canonical" href="{{ site.canonical }}">
   {% endif %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
 
-  <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-  <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-  <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+  <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png">
+  <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png">
+  <script src="./assets/js/favicon-switcher.js" type="application/javascript" defer></script>
 
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css"
-    integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw="
-    crossorigin="anonymous"
-  >
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css"
-    integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ="
-    crossorigin="anonymous"
-  >
-
+  <link rel="preload" href="./assets/fonts/crimson-pro.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/style.css?v={{ site.time | date: '%s' }}">
-  <link rel="stylesheet" href="./assets/css/publications.css?v={{ site.time | date: '%s' }}">
-
 </head>
 
 <body>
-  <div class="wrapper">
-    <header>
+  <div class="page">
 
+    <header class="profile">
       {% if site.avatar %}
-      <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /> </a>
-      {% endif %}
-      <br>
-      {% if site.logo %}
-      <a class="image logo"><img src="{{ site.logo }}" alt="logo" /></a>
+      <img class="portrait" src="{{ site.avatar }}" alt="avatar" width="620" height="827">
       {% endif %}
 
-      <h1>{{ site.title }}</h1>
-      {% if site.subtitle %}
-      <h3>{{ site.subtitle }}</h3>
-      {% endif %}
-
-      {% if site.position %}
-      <position style="font-size:1.10rem">{{ site.position }}</position>
-      <br>
-      {% endif %}
-      {% if site.subposition %}
-      <a href="{{ site.subposition_link }}" class="no-color" rel="noopener" target="_blank">
-        <position style="font-size:0.95rem">{{ site.subposition }}</position>
-      </a>
-      <br>
-      {% endif %}
-      {% if site.subaffiliation %}
-      <a href="{{ site.subaffiliation_link }}" rel="noopener" target="_blank">
-        <autocolor>{{ site.subaffiliation }},</autocolor>
-      </a>
-      <br>
-      {% endif %}
-      {% if site.affiliation %}
-      <a href="{{ site.affiliation_link }}" rel="noopener" target="_blank">
-        <autocolor>{{ site.affiliation }}</autocolor>
-      </a>
-      <br>
-      {% endif %}
-      {% if site.address %}
-      <a href="{{ site.address_link }}" rel="noopener" target="_blank">
-        <h4>{{ site.address }}</h4>
-      </a>
-      {% endif %}
-      {% if site.email %}
-      <a href="mailto:{{ site.email }}" style="color:#6d6d6d">
-        <email>
-          {{ site.email }}
-        </email>
-      </a>
-      {% endif %}
-
-      <br>
-      <br>
-      <div class="social-icons">
-        {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>
+      <div class="identity">
+        <h1>{{ site.title }}</h1>
+        {% if site.position %}
+        <p class="role">{{ site.position }}</p>
+        {% endif %}
+        <p class="affiliation">
+          {% if site.subaffiliation %}
+          <a href="{{ site.subaffiliation_link }}" rel="noopener" target="_blank">{{ site.subaffiliation }},</a>
+          <br>
+          {% endif %}
+          {% if site.affiliation %}
+          <a href="{{ site.affiliation_link }}" rel="noopener" target="_blank">{{ site.affiliation }}</a>
+          {% endif %}
+        </p>
+        {% if site.email %}
+        <p class="email"><a href="mailto:{{ site.email }}">{{ site.email | replace: "[at]", "<wbr>[at]" }}</a></p>
         {% endif %}
 
-        {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link }}">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-        {% endif %}
-
-        {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a style="margin: 0 5px 0 0" href="{{ site.linkedin }}">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
-          <i class="fab fa-twitter"></i>
-        </a>
-        {% endif %}
+        <nav class="social" aria-label="Profiles">
+          {% if site.google_scholar %}
+          <a href="{{ site.google_scholar }}" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+          {% endif %}
+          {% if site.cv_link %}
+          <a href="{{ site.cv_link }}" aria-label="CV" title="CV"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 1h11l5 5v17H4zM14 2.5V7h4.5M7.5 12h9M7.5 15.5h9M7.5 19h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          {% endif %}
+          {% if site.github_link %}
+          <a href="{{ site.github_link }}" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          {% endif %}
+          {% if site.linkedin %}
+          <a href="{{ site.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          {% endif %}
+          {% if site.twitter %}
+          <a href="{{ site.twitter }}" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+          {% endif %}
+        </nav>
       </div>
-      <br>
-
     </header>
-    <section>
 
+    <main class="content">
       {{ content }}
 
-      <br>
-
       {% if site.enable_footnote %}
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank"
-            rel="noopener">Minimal Light</a> theme. Edited by Hanchao Zhang.</small></p>
+      <p class="footnote">Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank"
+          rel="noopener">Minimal Light</a> theme. Edited by Hanchao Zhang.</p>
       {% endif %}
+    </main>
 
-    </section>
-    <footer>
-
-    </footer>
   </div>
+
   <script>
     // News box: shows the seven latest items, grows while the reader scrolls it,
     // and settles back to seven once the pointer (or focus) leaves.
@@ -150,16 +90,17 @@
       var items = box.querySelectorAll('li');
       var COLLAPSED = 7, EXPANDED = 8;
       var open = false, rewinding = false;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       function heightFor(n) {
         var last = items[Math.min(n, items.length) - 1];
-        var peek = n < items.length ? parseFloat(getComputedStyle(box).fontSize) : 0;
+        var peek = n < items.length ? parseFloat(getComputedStyle(box).fontSize) * 1.3 : 0;
         return last.getBoundingClientRect().bottom - items[0].getBoundingClientRect().top + peek;
       }
       function fit() {
         if (items.length <= COLLAPSED) { box.style.maxHeight = 'none'; return; }
         var h = heightFor(open ? EXPANDED : COLLAPSED);
-        if (open) h = Math.min(h, window.innerHeight * 0.5);
+        if (open) h = Math.max(heightFor(COLLAPSED), Math.min(h, window.innerHeight * 0.5));
         box.style.maxHeight = h + 'px';
       }
       function edges() {
@@ -178,12 +119,16 @@
         if (before.top < 0) {
           // Scrolled past the box: shrink instantly and hold the page still.
           box.style.transition = 'none';
-          fit(); box.scrollTop = 0;
+          fit();
+          if (box.scrollTop > 0) { rewinding = true; box.scrollTop = 0; }
           window.scrollBy(0, box.getBoundingClientRect().height - before.height);
           box.offsetHeight; box.style.transition = '';
         } else {
           fit();
-          if (box.scrollTop > 0) { rewinding = true; box.scrollTo({ top: 0, behavior: 'smooth' }); }
+          if (box.scrollTop > 0) {
+            rewinding = true;
+            box.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+          }
         }
         edges();
       }
@@ -203,8 +148,68 @@
       if (document.fonts) document.fonts.ready.then(function () { fit(); edges(); });
       fit(); edges();
     })();
+
+    // BibTeX: an in-flow panel with hanging indents, a copy button, and Escape to close.
+    (function () {
+      var bibs = [].slice.call(document.querySelectorAll('details.bib'));
+      var COPY = '<svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1"/></svg>';
+      var DONE = '<svg class="i-done" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+      var status = document.createElement('span');
+      status.className = 'vh'; status.setAttribute('role', 'status');
+      if (bibs.length && navigator.clipboard) document.body.appendChild(status);
+      bibs.forEach(function (d) {
+        var pre = d.querySelector('pre'), links = d.closest('.links');
+        if (!pre || !links) return;
+        var lines = pre.textContent.replace(/^\n+|\s+$/g, '').split('\n');
+        pre.textContent = '';
+        lines.forEach(function (t, i) {
+          if (i) pre.appendChild(document.createTextNode('\n'));
+          var s = document.createElement('span');
+          s.className = 'ln'; s.textContent = t;
+          pre.appendChild(s);
+        });
+        pre.classList.add('lined');
+        var panel = document.createElement('div');
+        panel.className = 'bib-panel';
+        pre.parentNode.insertBefore(panel, pre);
+        panel.appendChild(pre);
+        if (navigator.clipboard) {
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'bib-copy';
+          btn.setAttribute('aria-label', 'Copy BibTeX');
+          btn.innerHTML = COPY + DONE;
+          btn.addEventListener('click', function () {
+            navigator.clipboard.writeText(pre.textContent).then(function () {
+              btn.classList.add('done'); btn.setAttribute('aria-label', 'Copied');
+              status.textContent = 'BibTeX copied';
+              setTimeout(function () {
+                btn.classList.remove('done'); btn.setAttribute('aria-label', 'Copy BibTeX');
+                status.textContent = '';
+              }, 1600);
+            }).catch(function () {
+              // Copy refused: select the entry so Cmd or Ctrl+C still works.
+              var r = document.createRange(), sel = window.getSelection();
+              r.selectNodeContents(pre); sel.removeAllRanges(); sel.addRange(r);
+            });
+          });
+          panel.appendChild(btn);
+        }
+        function fit() { links.style.marginBottom = d.open ? (panel.offsetHeight + 12) + 'px' : ''; }
+        d.addEventListener('toggle', fit);
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(panel);
+        else window.addEventListener('resize', fit);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        bibs.forEach(function (d) {
+          if (!d.open) return;
+          var had = d.contains(document.activeElement);
+          d.open = false;
+          if (had) d.querySelector('summary').focus();
+        });
+      });
+    })();
   </script>
-  <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
   {% if site.google_analytics %}
   <script>
     (function (i, s, o, g, r, a, m) {

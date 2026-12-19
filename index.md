@@ -8,7 +8,7 @@ layout: homepage
 
 I am a Research Fellow at the <a href="https://www.uq.edu.au/" target="_blank">University of Queensland</a>, previously a visiting scientist at <a href="https://www.csiro.au/" target="_blank">CSIRO</a> (2022-2026). My research is in trustworthy AI, with a focus on AI safety and security. I work on <b>AI usage control</b>: enforcing how data and models are used after release.
 
-I hold a PhD from UQ, supervised by <a href="https://baigd.github.io/" target="_blank">Guangdong Bai</a>, <a href="https://people.csiro.au/x/j/jason-xue" target="_blank">Jason Xue</a>, and <a href="https://www.linkedin.com/in/naipeng-dong-ab082a166/" target="_blank">Naipeng Dong</a>. My work has been recognised with awards like the <a href="https://eecs.uq.edu.au/article/2025/01/phd-student-awarded-prestigious-google-fellowship" target="_blank">Google PhD Fellowship</a> (Security, Privacy, and Abuse Prevention). I publish at top venues such as IEEE S&P, USENIX Security, CCS, and NeurIPS. I serve on the program committees of USENIX Security, NDSS, NeurIPS, ICLR, CVPR, and AAAI.
+I hold a PhD from UQ, supervised by <a href="https://baigd.github.io/" target="_blank">Guangdong Bai</a>, <a href="https://people.csiro.au/x/j/jason-xue" target="_blank">Jason Xue</a>, and <a href="https://www.linkedin.com/in/naipeng-dong-ab082a166/" target="_blank">Naipeng Dong</a>. My work has been recognised with awards like the <a href="https://eecs.uq.edu.au/article/2025/01/phd-student-awarded-prestigious-google-fellowship" target="_blank">Google PhD Fellowship</a> (Security, Privacy, and Abuse Prevention). I publish at top venues such as IEEE S&P, USENIX Security, ACM CCS, and NeurIPS. I serve on program committees such as USENIX Security’27 and NDSS’27.
 
 </section>
 
